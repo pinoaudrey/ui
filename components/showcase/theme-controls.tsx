@@ -39,7 +39,6 @@ export function ThemeControls() {
         spacing={1}
         value={[palette]}
         onValueChange={choosePalette}
-        className="min-w-0 overflow-x-auto"
       >
         {palettes.map((p) => (
           <ToggleGroupItem key={p.name} value={p.name} aria-label={p.label}>

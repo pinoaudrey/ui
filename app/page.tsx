@@ -59,9 +59,9 @@ export default function ShowcasePage() {
       <SidebarInset>
         <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
           <SidebarTrigger />
-          <Separator orientation="vertical" className="my-auto h-4" />
-          <span className="truncate text-sm text-muted-foreground">pino ui showcase</span>
-          <div className="ml-auto min-w-0">
+          <Separator orientation="vertical" className="my-auto hidden h-4 sm:block" />
+          <span className="hidden truncate text-sm text-muted-foreground sm:inline">pino ui showcase</span>
+          <div className="ml-auto">
             <ThemeControls />
           </div>
         </header>
