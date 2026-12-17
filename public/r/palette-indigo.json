@@ -5,11 +5,11 @@
   "description": "Sets the accent colors to Slate/Indigo. Install after @pino/base.",
   "cssVars": {
     "light": {
-      "primary": "#4F46E5",
-      "ring": "#4F46E5",
-      "chart-1": "#4F46E5",
-      "sidebar-primary": "#4F46E5",
-      "sidebar-ring": "#4F46E5",
+      "primary": "#4940D3",
+      "ring": "#4940D3",
+      "chart-1": "#4940D3",
+      "sidebar-primary": "#4940D3",
+      "sidebar-ring": "#4940D3",
       "sidebar-accent": "#EEF2FF",
       "sidebar-accent-foreground": "#3730A3"
     },

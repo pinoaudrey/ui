@@ -12,11 +12,16 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Vendored by the shadcn CLI. `shadcn add` overwrites these files, so fixes belong upstream.
-    "components/ui/**",
-    "components/reui/**",
-    "hooks/use-mobile.ts",
   ]),
+  {
+    // The shadcn CLI writes these files and overwrites them on each `shadcn add`.
+    // Upstream code breaks these two React Compiler rules; every other rule stays on.
+    files: ["components/ui/**", "components/reui/**", "hooks/use-mobile.ts"],
+    rules: {
+      "react-hooks/refs": "off",
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

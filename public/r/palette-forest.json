@@ -5,11 +5,11 @@
   "description": "Sets the accent colors to Forest. Install after @pino/base.",
   "cssVars": {
     "light": {
-      "primary": "#15733A",
-      "ring": "#15733A",
-      "chart-1": "#15733A",
-      "sidebar-primary": "#15733A",
-      "sidebar-ring": "#15733A",
+      "primary": "#126332",
+      "ring": "#126332",
+      "chart-1": "#126332",
+      "sidebar-primary": "#126332",
+      "sidebar-ring": "#126332",
       "sidebar-accent": "#F0FDF4",
       "sidebar-accent-foreground": "#166534"
     },

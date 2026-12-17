@@ -5,11 +5,11 @@
   "description": "Sets the accent colors to Ember. Install after @pino/base.",
   "cssVars": {
     "light": {
-      "primary": "#B83D0B",
-      "ring": "#B83D0B",
-      "chart-1": "#B83D0B",
-      "sidebar-primary": "#B83D0B",
-      "sidebar-ring": "#B83D0B",
+      "primary": "#A0350A",
+      "ring": "#A0350A",
+      "chart-1": "#A0350A",
+      "sidebar-primary": "#A0350A",
+      "sidebar-ring": "#A0350A",
       "sidebar-accent": "#FFF7ED",
       "sidebar-accent-foreground": "#9A3412"
     },

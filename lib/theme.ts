@@ -18,9 +18,13 @@ export function applyTheme(palette: PaletteName, mode: Mode) {
   const root = document.documentElement
   root.dataset.palette = palette
   root.classList.toggle("dark", mode === "dark")
-  localStorage.setItem(paletteKey, palette)
-  localStorage.setItem(modeKey, mode)
   window.dispatchEvent(new Event(changeEvent))
+  try {
+    localStorage.setItem(paletteKey, palette)
+    localStorage.setItem(modeKey, mode)
+  } catch {
+    // Storage can be blocked or full. The choice then lasts until the page reloads.
+  }
 }
 
 export function subscribeTheme(onChange: () => void) {

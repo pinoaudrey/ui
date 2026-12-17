@@ -21,13 +21,15 @@ The base design system for personal projects. It is a shadcn registry with the b
 
    Palettes: `palette-indigo`, `palette-forest`, `palette-ember`, `palette-ocean`, `palette-plum`.
 
-3. Load Inter in the root layout with the `--font-inter` variable:
+3. Load Inter. In Next, use `next/font` with the `--font-inter` variable:
 
    ```tsx
    import { Inter } from "next/font/google"
    const inter = Inter({ variable: "--font-inter", subsets: ["latin"] })
    // <html className={inter.variable}>
    ```
+
+   In another framework, load the Inter font any way you like (for example `@fontsource-variable/inter`). The tokens use `var(--font-inter, "Inter")`, so the family name works with no variable. With no Inter at all, text falls back to the system sans font.
 
 4. Add components from ReUI and shadcn as usual (`shadcn add @reui/badge`, `shadcn add card`). They read the tokens.
 
@@ -40,7 +42,7 @@ The base design system for personal projects. It is a shadcn registry with the b
 - The ReUI state tokens (`success`, `info`, `warning`, `invert`, `destructive-foreground`).
 - One accent color. A palette changes only `primary`, `ring`, `chart-1`, and the sidebar accent.
 
-All text pairs pass 4.5:1 contrast in both modes for every palette. `scripts/tokens.mjs` checks this on each run.
+`scripts/tokens.mjs` checks 290 text pairs at 4.5:1, in both modes, for every palette. The pairs cover body and muted text on each surface, primary and destructive buttons at rest and on hover, the sidebar, and the light and outline badges. The check does not cover the solid ReUI state badges (`success`, `warning` with white text). They fail 4.5:1, so use the `-light` badge variants for states, as the ReUI rules say.
 
 ## Change the tokens
 
@@ -67,4 +69,4 @@ corepack pnpm lint
 corepack pnpm build
 ```
 
-Lint skips `components/ui`, `components/reui`, and `hooks/use-mobile.ts`. The shadcn CLI writes those files and overwrites them on each `shadcn add`.
+In `components/ui`, `components/reui`, and `hooks/use-mobile.ts`, lint turns off two React Compiler rules (`react-hooks/refs`, `react-hooks/set-state-in-effect`). The shadcn CLI writes those files, the upstream code breaks those rules, and each `shadcn add` overwrites a local fix. Every other rule stays on.

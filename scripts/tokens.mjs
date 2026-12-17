@@ -113,10 +113,18 @@ function contrastPairs(mode, vars) {
     ["sidebar-accent-foreground on sidebar-accent", c("sidebar-accent-foreground"), c("sidebar-accent")],
     ["sidebar-primary-foreground on sidebar-primary", c("sidebar-primary-foreground"), c("sidebar-primary")]
   )
+  for (const surface of ["background", "card"]) {
+    pairs.push(["primary button hover on " + surface, c("primary-foreground"), tint("primary", 0.8, surface)])
+  }
   pairs.push(
     ["destructive text on card", c("destructive"), c("card")],
-    ["destructive button text", c("destructive"), tint("destructive", mode === "light" ? 0.1 : 0.2, "card")]
+    ["destructive button text", c("destructive"), tint("destructive", mode === "light" ? 0.1 : 0.2, "card")],
+    ["destructive button hover", c("destructive"), tint("destructive", mode === "light" ? 0.2 : 0.3, "card")]
   )
+  const outlineBg = mode === "light" ? c("background") : tint("input", 0.3, "background")
+  for (const tone of ["success", "warning", "info", "destructive"]) {
+    pairs.push([`${tone}-outline badge`, c(`${tone}-foreground`), outlineBg])
+  }
   const tintAlpha = mode === "light" ? 0.1 : 0.15
   pairs.push(["primary-light badge on card", c("primary"), tint("primary", tintAlpha, "card")])
   for (const tone of ["success", "warning", "info", "destructive"]) {

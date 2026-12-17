@@ -3,22 +3,22 @@ export const palettes = [
   {
     "name": "indigo",
     "label": "Slate/Indigo",
-    "swatchClass": "bg-[#4F46E5]"
+    "swatchClass": "bg-[#4940D3]"
   },
   {
     "name": "forest",
     "label": "Forest",
-    "swatchClass": "bg-[#15733A]"
+    "swatchClass": "bg-[#126332]"
   },
   {
     "name": "ember",
     "label": "Ember",
-    "swatchClass": "bg-[#B83D0B]"
+    "swatchClass": "bg-[#A0350A]"
   },
   {
     "name": "ocean",
     "label": "Ocean",
-    "swatchClass": "bg-[#0369A1]"
+    "swatchClass": "bg-[#035B8C]"
   },
   {
     "name": "plum",

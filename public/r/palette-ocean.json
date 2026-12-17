@@ -5,11 +5,11 @@
   "description": "Sets the accent colors to Ocean. Install after @pino/base.",
   "cssVars": {
     "light": {
-      "primary": "#0369A1",
-      "ring": "#0369A1",
-      "chart-1": "#0369A1",
-      "sidebar-primary": "#0369A1",
-      "sidebar-ring": "#0369A1",
+      "primary": "#035B8C",
+      "ring": "#035B8C",
+      "chart-1": "#035B8C",
+      "sidebar-primary": "#035B8C",
+      "sidebar-ring": "#035B8C",
       "sidebar-accent": "#F0F9FF",
       "sidebar-accent-foreground": "#075985"
     },
