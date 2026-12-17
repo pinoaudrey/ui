@@ -7,11 +7,11 @@
     "light": {
       "primary": "#FFEB3B",
       "primary-foreground": "var(--foreground)",
-      "ring": "#FFEB3B",
-      "chart-1": "#FFEB3B",
+      "ring": "var(--foreground)",
+      "chart-1": "var(--foreground)",
       "sidebar-primary": "#FFEB3B",
       "sidebar-primary-foreground": "var(--foreground)",
-      "sidebar-ring": "#FFEB3B",
+      "sidebar-ring": "var(--foreground)",
       "sidebar-accent": "#FFFDE7",
       "sidebar-accent-foreground": "var(--foreground)"
     },

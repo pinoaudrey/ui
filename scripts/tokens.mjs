@@ -6,12 +6,14 @@ import { fileURLToPath } from "node:url"
 import {
   accents,
   darkButtonCandidates,
+  derivedSoftTint,
   defaultAccent,
   defaultGray,
   grayVars,
   grays,
   lightButtonCandidates,
   shared,
+  softSurfaceMinLuminance,
   statusVars,
   theme,
 } from "../registry/tokens.mjs"
@@ -19,6 +21,7 @@ import {
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const checkOnly = process.argv.includes("--check")
 const MIN_CONTRAST = 4.5
+const MIN_NON_TEXT_CONTRAST = 3
 const MODES = ["light", "dark"]
 
 const tailwindTheme = readFileSync(
@@ -121,25 +124,43 @@ function accentVars(name, picks) {
   }
   const c = accent.color
   const onColor = { light: { light: "#FFFFFF", dark: "var(--foreground)" }, dark: { light: "#FFFFFF", dark: "var(--background)" } }
-  const softText = [c(800), c(900)].find((text) => contrast(parseColor(text), parseColor(c(50))) >= MIN_CONTRAST) ?? "var(--foreground)"
-  const colored = (primary, onPrimary, soft, softText) => ({
+  const lightPrimary = c(picks.light.stop)
+  const darkPrimary = c(picks.dark.stop)
+  const softLight =
+    luminance(parseColor(c(50))) >= softSurfaceMinLuminance
+      ? c(50)
+      : `color-mix(in srgb, ${lightPrimary} ${derivedSoftTint.light}%, var(--sidebar))`
+  const passesOnEveryGray = (text) =>
+    Object.keys(grays).every((gray) => {
+      const vars = { ...grayVars(gray).light, soft: softLight }
+      return contrast(parseColor(text, vars), parseColor("var(--soft)", vars)) >= MIN_CONTRAST
+    })
+  const softText = [c(800), c(900)].find(passesOnEveryGray) ?? "var(--foreground)"
+  const visibleOnEveryPage = (color) =>
+    Object.keys(grays).every((gray) => {
+      const vars = grayVars(gray).light
+      return contrast(parseColor(color, vars), parseColor(vars.background, vars)) >= MIN_NON_TEXT_CONTRAST
+    })
+  const lightMark = [lightPrimary, c(900), c(800), c(700)].find(visibleOnEveryPage) ?? "var(--foreground)"
+  const colored = (primary, onPrimary, mark, soft, softText) => ({
     primary,
     "primary-foreground": onPrimary,
-    ring: primary,
-    "chart-1": primary,
+    ring: mark,
+    "chart-1": mark,
     "sidebar-primary": primary,
     "sidebar-primary-foreground": onPrimary,
-    "sidebar-ring": primary,
+    "sidebar-ring": mark,
     "sidebar-accent": soft,
     "sidebar-accent-foreground": softText,
   })
   return {
-    light: colored(c(picks.light.stop), onColor.light[picks.light.text], c(50), softText),
+    light: colored(lightPrimary, onColor.light[picks.light.text], lightMark, softLight, softText),
     dark: colored(
-      c(picks.dark.stop),
+      darkPrimary,
       onColor.dark[picks.dark.text],
-      `color-mix(in srgb, ${c(picks.dark.stop)} 15%, var(--sidebar))`,
-      c(picks.dark.stop)
+      darkPrimary,
+      `color-mix(in srgb, ${darkPrimary} ${derivedSoftTint.dark}%, var(--sidebar))`,
+      darkPrimary
     ),
   }
 }
@@ -174,6 +195,8 @@ function contrastPairs(mode, vars) {
   )
   for (const surface of ["background", "card"]) {
     pairs.push([`primary button hover on ${surface}`, c("primary-foreground"), tint("primary", 0.8, surface)])
+    pairs.push([`focus ring on ${surface}`, c("ring"), c(surface), MIN_NON_TEXT_CONTRAST])
+    pairs.push([`chart-1 on ${surface}`, c("chart-1"), c(surface), MIN_NON_TEXT_CONTRAST])
   }
   pairs.push(
     ["destructive text on card", c("destructive"), c("card")],
@@ -202,11 +225,11 @@ function failuresFor(accentName, mode, pick) {
   let count = 0
   const picks = { light: pick, dark: pick }
   for (const gray of Object.keys(grays)) {
-    for (const [label, fg, bg] of contrastPairs(mode, modeVars(mode, gray, accentName, picks))) {
+    for (const [label, fg, bg, min = MIN_CONTRAST] of contrastPairs(mode, modeVars(mode, gray, accentName, picks))) {
       if (!primaryIsText(mode, pick) && PRIMARY_TEXT_PAIRS.includes(label)) continue
       count += 1
       const ratio = contrast(fg, bg)
-      if (ratio < MIN_CONTRAST) failures.push(`${accentName} on ${gray}, ${mode}: ${label} is ${ratio.toFixed(2)}:1`)
+      if (ratio < min) failures.push(`${accentName} on ${gray}, ${mode}: ${label} is ${ratio.toFixed(2)}:1 (needs ${min}:1)`)
     }
   }
   return { failures, count }
@@ -351,7 +374,7 @@ const { picked, failures, count } = pickButtonStops()
 if (failures.length) {
   for (const { accent, mode, tried, list } of failures) {
     console.error(`tokens: ${accent} in ${mode} mode fails at every allowed button stop (${tried.join("; ")}).`)
-    console.error(`  At ${tried.at(-1)}, ${list.length} pair(s) are under ${MIN_CONTRAST}:1:`)
+    console.error(`  At ${tried.at(-1)}, ${list.length} pair(s) fail:`)
     for (const f of [...new Set(list)]) console.error(`    ${f}`)
   }
   console.error(
@@ -359,11 +382,12 @@ if (failures.length) {
   )
   process.exit(1)
 }
-console.log(`tokens: every accent passes ${MIN_CONTRAST}:1 on every gray, light and dark (${count} checks).`)
+console.log(`tokens: every accent passes on every gray, light and dark (${count} checks: ${MIN_CONTRAST}:1 for text, ${MIN_NON_TEXT_CONTRAST}:1 for the focus ring and chart-1).`)
 for (const [name, pick] of Object.entries(picked)) {
   console.log(`tokens: ${name} button = ${describePick(pick.light)} in light, ${describePick(pick.dark)} in dark`)
   if (!primaryIsText("light", pick.light)) {
     console.log(`tokens:   ${name} is too light for text in light mode. Not checked: ${PRIMARY_TEXT_PAIRS.join(", ")}.`)
+    console.log(`tokens:   With ${name}, do not use primary as text in light mode. The README section "Button shades" lists the uses to avoid.`)
   }
 }
 

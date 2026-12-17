@@ -27,6 +27,10 @@ export const accents = {
     label: "Yellow",
     color: ramp(["#FFFDE7", "#FFF9C4", "#FFF59D", "#FFF176", "#FFEE58", "#FFEB3B", "#FDD835", "#FBC02D", "#F9A825", "#F57F17"]),
   },
+  red: {
+    label: "Red",
+    color: ramp(["#FFCCCC", "#FFA3A3", "#FF7A7A", "#FF5252", "#FF2929", "#FF0000", "#E00000", "#C40000", "#A80000", "#8F0000"]),
+  },
   ink: { label: "Ink", mono: true },
 }
 
@@ -41,6 +45,11 @@ export const grays = {
 
 export const defaultGray = "zinc"
 
+// An accent uses its 50 stop as the soft surface only when that stop is this close to white.
+// Otherwise the soft surface is a tint of the button color, mixed into the sidebar color.
+export const softSurfaceMinLuminance = 0.85
+export const derivedSoftTint = { light: 10, dark: 15 }
+
 // The picker tries these in order and keeps the first that passes on every gray.
 // "light" text is white. "dark" text is the near-black of the gray in light mode and the page color in dark mode.
 export const lightButtonCandidates = [
@@ -48,12 +57,12 @@ export const lightButtonCandidates = [
   { stop: 700, text: "light" },
   { stop: 800, text: "light" },
   { stop: 500, text: "dark" },
-  { stop: 600, text: "dark" },
   { stop: 400, text: "dark" },
 ]
 export const darkButtonCandidates = [
   { stop: 400, text: "dark" },
   { stop: 300, text: "dark" },
+  { stop: 200, text: "dark" },
 ]
 
 export const theme = {

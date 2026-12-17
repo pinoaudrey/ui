@@ -41,6 +41,11 @@ export const accents = [
     "swatchClass": "bg-[#FFEB3B]"
   },
   {
+    "name": "red",
+    "label": "Red",
+    "swatchClass": "bg-[#C40000]"
+  },
+  {
     "name": "ink",
     "label": "Ink",
     "swatchClass": "bg-foreground"

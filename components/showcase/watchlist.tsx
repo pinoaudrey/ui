@@ -2,7 +2,16 @@
 
 import { useMemo, useState } from "react"
 import { useTable, type ColumnDef, type PaginationState } from "@tanstack/react-table"
-import { DownloadIcon, PlusIcon, RefreshCwIcon, SearchIcon, TriangleAlertIcon, TvIcon } from "lucide-react"
+import {
+  CircleXIcon,
+  DownloadIcon,
+  PlusIcon,
+  RefreshCwIcon,
+  SearchIcon,
+  TriangleAlertIcon,
+  TvIcon,
+  type LucideIcon,
+} from "lucide-react"
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/reui/alert"
 import { Badge } from "@/components/reui/badge"
@@ -17,7 +26,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
-type Status = "watching" | "finished" | "planned"
+type Status = "watching" | "finished" | "planned" | "dropped"
 
 interface Show {
   id: string
@@ -30,7 +39,7 @@ interface Show {
 const shows: Show[] = [
   { id: "1", title: "Severance", service: "Apple TV+", status: "watching", added: "Dec 12" },
   { id: "2", title: "The Traitors", service: "Peacock", status: "finished", added: "Dec 3" },
-  { id: "3", title: "Slow Horses", service: "Apple TV+", status: "planned", added: "Nov 28" },
+  { id: "3", title: "Slow Horses", service: "Apple TV+", status: "dropped", added: "Nov 28" },
   { id: "4", title: "Survivor", service: "Paramount+", status: "watching", added: "Nov 20" },
   { id: "5", title: "The Bear", service: "Hulu", status: "finished", added: "Nov 9" },
   { id: "6", title: "Shrinking", service: "Apple TV+", status: "planned", added: "Oct 30" },
@@ -38,10 +47,14 @@ const shows: Show[] = [
 
 const services = ["All services", ...Array.from(new Set(shows.map((s) => s.service)))]
 
-const statusBadge: Record<Status, { label: string; variant: "info-light" | "success-light" | "outline" }> = {
+const statusBadge: Record<
+  Status,
+  { label: string; variant: "info-light" | "success-light" | "destructive-light" | "outline"; icon?: LucideIcon }
+> = {
   watching: { label: "Watching", variant: "info-light" },
   finished: { label: "Finished", variant: "success-light" },
   planned: { label: "Planned", variant: "outline" },
+  dropped: { label: "Dropped", variant: "destructive-light", icon: CircleXIcon },
 }
 
 const kpis = [
@@ -59,7 +72,12 @@ const columns: ColumnDef<DataGridFeatures, Show>[] = [
     size: 120,
     cell: ({ row }) => {
       const badge = statusBadge[row.original.status]
-      return <Badge variant={badge.variant}>{badge.label}</Badge>
+      return (
+        <Badge variant={badge.variant}>
+          {badge.icon && <badge.icon aria-hidden />}
+          {badge.label}
+        </Badge>
+      )
     },
   },
   {
