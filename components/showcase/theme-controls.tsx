@@ -42,7 +42,7 @@ function ThemeSelect({
 }) {
   return (
     <Select value={value} onValueChange={(v) => v && onChange(v)}>
-      <SelectTrigger aria-label={label} size="sm" className="w-26 sm:w-32">
+      <SelectTrigger aria-label={label} size="sm" className="w-26 min-[390px]:w-28 sm:w-32">
         <SelectValue>{(v: string) => <OptionLabel option={options.find((o) => o.name === v)} />}</SelectValue>
       </SelectTrigger>
       <SelectContent>

@@ -54,4 +54,4 @@ export function parseTheme(state: ThemeState): Theme {
   return { accent, gray, mode }
 }
 
-export const themeBootScript = `(function(){try{var r=document.documentElement,s=localStorage,a=s.getItem("${keys.accent}"),g=s.getItem("${keys.gray}"),m=s.getItem("${keys.mode}");if(${JSON.stringify(accentNames)}.indexOf(a)>-1)r.dataset.accent=a;if(${JSON.stringify(grayNames)}.indexOf(g)>-1)r.dataset.gray=g;if(m==="dark"||(!m&&matchMedia("(prefers-color-scheme: dark)").matches))r.classList.add("dark")}catch(e){}})()`
+export const themeBootScript = `(function(){try{var r=document.documentElement,s=localStorage,a=s.getItem("${keys.accent}"),g=s.getItem("${keys.gray}"),m=s.getItem("${keys.mode}");if(${JSON.stringify(accentNames)}.indexOf(a)>-1)r.dataset.accent=a;if(${JSON.stringify(grayNames)}.indexOf(g)>-1)r.dataset.gray=g;if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))r.classList.add("dark")}catch(e){}})()`
