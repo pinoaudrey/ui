@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accent-yellow",
+  "title": "Yellow accent",
+  "description": "Sets the accent colors to Yellow. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "#FFEB3B",
+      "primary-foreground": "var(--foreground)",
+      "ring": "#FFEB3B",
+      "chart-1": "#FFEB3B",
+      "sidebar-primary": "#FFEB3B",
+      "sidebar-primary-foreground": "var(--foreground)",
+      "sidebar-ring": "#FFEB3B",
+      "sidebar-accent": "#FFFDE7",
+      "sidebar-accent-foreground": "var(--foreground)"
+    },
+    "dark": {
+      "primary": "#FFEE58",
+      "primary-foreground": "var(--background)",
+      "ring": "#FFEE58",
+      "chart-1": "#FFEE58",
+      "sidebar-primary": "#FFEE58",
+      "sidebar-primary-foreground": "var(--background)",
+      "sidebar-ring": "#FFEE58",
+      "sidebar-accent": "color-mix(in srgb, #FFEE58 15%, var(--sidebar))",
+      "sidebar-accent-foreground": "#FFEE58"
+    }
+  },
+  "type": "registry:theme"
+}

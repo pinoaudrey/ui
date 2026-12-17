@@ -517,6 +517,66 @@
       }
     },
     {
+      "name": "accent-orange",
+      "type": "registry:theme",
+      "title": "Orange accent",
+      "description": "Sets the accent colors to Orange. Install after @pino/base.",
+      "cssVars": {
+        "light": {
+          "primary": "#FF9800",
+          "primary-foreground": "var(--foreground)",
+          "ring": "#FF9800",
+          "chart-1": "#FF9800",
+          "sidebar-primary": "#FF9800",
+          "sidebar-primary-foreground": "var(--foreground)",
+          "sidebar-ring": "#FF9800",
+          "sidebar-accent": "#FFF3E0",
+          "sidebar-accent-foreground": "var(--foreground)"
+        },
+        "dark": {
+          "primary": "#FFA726",
+          "primary-foreground": "var(--background)",
+          "ring": "#FFA726",
+          "chart-1": "#FFA726",
+          "sidebar-primary": "#FFA726",
+          "sidebar-primary-foreground": "var(--background)",
+          "sidebar-ring": "#FFA726",
+          "sidebar-accent": "color-mix(in srgb, #FFA726 15%, var(--sidebar))",
+          "sidebar-accent-foreground": "#FFA726"
+        }
+      }
+    },
+    {
+      "name": "accent-yellow",
+      "type": "registry:theme",
+      "title": "Yellow accent",
+      "description": "Sets the accent colors to Yellow. Install after @pino/base.",
+      "cssVars": {
+        "light": {
+          "primary": "#FFEB3B",
+          "primary-foreground": "var(--foreground)",
+          "ring": "#FFEB3B",
+          "chart-1": "#FFEB3B",
+          "sidebar-primary": "#FFEB3B",
+          "sidebar-primary-foreground": "var(--foreground)",
+          "sidebar-ring": "#FFEB3B",
+          "sidebar-accent": "#FFFDE7",
+          "sidebar-accent-foreground": "var(--foreground)"
+        },
+        "dark": {
+          "primary": "#FFEE58",
+          "primary-foreground": "var(--background)",
+          "ring": "#FFEE58",
+          "chart-1": "#FFEE58",
+          "sidebar-primary": "#FFEE58",
+          "sidebar-primary-foreground": "var(--background)",
+          "sidebar-ring": "#FFEE58",
+          "sidebar-accent": "color-mix(in srgb, #FFEE58 15%, var(--sidebar))",
+          "sidebar-accent-foreground": "#FFEE58"
+        }
+      }
+    },
+    {
       "name": "accent-ink",
       "type": "registry:theme",
       "title": "Ink accent",

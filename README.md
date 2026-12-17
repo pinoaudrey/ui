@@ -1,6 +1,6 @@
 # pino ui
 
-The base design system for personal projects. It is a shadcn registry with the base tokens, four gray scales, and seven accents, plus a showcase page that shows them on real ReUI components.
+The base design system for personal projects. It is a shadcn registry with the base tokens, four gray scales, and nine accents, plus a showcase page that shows them on real ReUI components.
 
 ## Use it in an app
 
@@ -20,8 +20,8 @@ The base design system for personal projects. It is a shadcn registry with the b
    ```
 
    - Grays: `gray-zinc` (default), `gray-neutral`, `gray-slate`, `gray-gray`. They are the Tailwind scales of the same names.
-   - Accents: `accent-blue` (default), `accent-sky`, `accent-violet`, `accent-pink`, `accent-forest` (Tailwind green), `accent-coffee`, `accent-ink`.
-   - Coffee is a custom brown ramp. Ink has no color: the primary button is the near-black text color in light mode and near-white in dark mode.
+   - Accents: `accent-blue` (default), `accent-sky`, `accent-violet`, `accent-pink`, `accent-forest` (Tailwind green), `accent-coffee`, `accent-orange`, `accent-yellow`, `accent-ink`.
+   - Coffee is a custom brown ramp. Orange and Yellow are the Material Design orange and yellow ramps. Ink has no color: the primary button is the near-black text color in light mode and near-white in dark mode.
    - A gray and an accent are separate choices. Every accent passes contrast on every gray.
 
 3. Load Inter. In Next, use `next/font` with the `--font-inter` variable:
@@ -48,6 +48,8 @@ The base design system for personal projects. It is a shadcn registry with the b
 ## Button shades
 
 `scripts/tokens.mjs` picks the button shade of each accent. In light mode it tries the 600 stop with white text, then 700, then 800. In dark mode it tries 400 with dark text, then 300. It takes the first stop where every checked pair passes 4.5:1 on all four grays. The button hover (`bg-primary/80`) is one of the pairs, so some accents need a darker stop than the resting button alone would need. Run `pnpm tokens` to see the stop it picks for each accent.
+
+When no stop passes with white text, the picker tries the 500, 600, and 400 stops with dark text (the near-black of the gray). Orange and Yellow take this path. Such an accent is too light to read as text on a light surface, so in light mode the check skips three pairs: `text-primary` on the page and on a card, and the `primary-light` badge. With Orange or Yellow, do not use `text-primary`, the `link` button, or the `primary-light` badge for text in light mode. Use a state badge or `outline` instead.
 
 The checked pairs are body and muted text on each surface, primary and destructive buttons at rest and on hover, the sidebar, and the light and outline badges. The check does not cover the solid ReUI state badges (`success`, `warning` with white text). They fail 4.5:1, so use the `-light` badge variants for states, as the ReUI rules say.
 

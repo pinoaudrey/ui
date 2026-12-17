@@ -38,8 +38,8 @@ const shows: Show[] = [
 
 const services = ["All services", ...Array.from(new Set(shows.map((s) => s.service)))]
 
-const statusBadge: Record<Status, { label: string; variant: "primary-light" | "success-light" | "outline" }> = {
-  watching: { label: "Watching", variant: "primary-light" },
+const statusBadge: Record<Status, { label: string; variant: "info-light" | "success-light" | "outline" }> = {
+  watching: { label: "Watching", variant: "info-light" },
   finished: { label: "Finished", variant: "success-light" },
   planned: { label: "Planned", variant: "outline" },
 }

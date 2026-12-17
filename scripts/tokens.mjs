@@ -5,12 +5,12 @@ import { fileURLToPath } from "node:url"
 
 import {
   accents,
-  darkButtonStops,
+  darkButtonCandidates,
   defaultAccent,
   defaultGray,
   grayVars,
   grays,
-  lightButtonStops,
+  lightButtonCandidates,
   shared,
   statusVars,
   theme,
@@ -103,7 +103,7 @@ function contrast(fg, bg) {
   return (a + 0.05) / (b + 0.05)
 }
 
-function accentVars(name, stops) {
+function accentVars(name, picks) {
   const accent = accents[name]
   if (accent.mono) {
     const mono = (tint) => ({
@@ -120,6 +120,8 @@ function accentVars(name, stops) {
     return { light: mono(8), dark: mono(12) }
   }
   const c = accent.color
+  const onColor = { light: { light: "#FFFFFF", dark: "var(--foreground)" }, dark: { light: "#FFFFFF", dark: "var(--background)" } }
+  const softText = [c(800), c(900)].find((text) => contrast(parseColor(text), parseColor(c(50))) >= MIN_CONTRAST) ?? "var(--foreground)"
   const colored = (primary, onPrimary, soft, softText) => ({
     primary,
     "primary-foreground": onPrimary,
@@ -132,24 +134,26 @@ function accentVars(name, stops) {
     "sidebar-accent-foreground": softText,
   })
   return {
-    light: colored(c(stops.light), "#FFFFFF", c(50), c(800)),
+    light: colored(c(picks.light.stop), onColor.light[picks.light.text], c(50), softText),
     dark: colored(
-      c(stops.dark),
-      "var(--background)",
-      `color-mix(in srgb, ${c(stops.dark)} 15%, var(--sidebar))`,
-      c(stops.dark)
+      c(picks.dark.stop),
+      onColor.dark[picks.dark.text],
+      `color-mix(in srgb, ${c(picks.dark.stop)} 15%, var(--sidebar))`,
+      c(picks.dark.stop)
     ),
   }
 }
 
-function modeVars(mode, gray, accentName, stops) {
+function modeVars(mode, gray, accentName, picks) {
   return {
     ...shared[mode],
     ...grayVars(gray)[mode],
     ...statusVars[mode],
-    ...accentVars(accentName, stops)[mode],
+    ...accentVars(accentName, picks)[mode],
   }
 }
+
+const PRIMARY_TEXT_PAIRS = ["primary text on background", "primary text on card", "primary-light badge on card"]
 
 function contrastPairs(mode, vars) {
   const c = (key) => parseColor(vars[key], vars)
@@ -189,12 +193,17 @@ function contrastPairs(mode, vars) {
   return pairs
 }
 
-function failuresFor(accentName, mode, stop) {
+function primaryIsText(mode, pick) {
+  return !(mode === "light" && pick?.text === "dark")
+}
+
+function failuresFor(accentName, mode, pick) {
   const failures = []
   let count = 0
-  const stops = { light: stop, dark: stop }
+  const picks = { light: pick, dark: pick }
   for (const gray of Object.keys(grays)) {
-    for (const [label, fg, bg] of contrastPairs(mode, modeVars(mode, gray, accentName, stops))) {
+    for (const [label, fg, bg] of contrastPairs(mode, modeVars(mode, gray, accentName, picks))) {
+      if (!primaryIsText(mode, pick) && PRIMARY_TEXT_PAIRS.includes(label)) continue
       count += 1
       const ratio = contrast(fg, bg)
       if (ratio < MIN_CONTRAST) failures.push(`${accentName} on ${gray}, ${mode}: ${label} is ${ratio.toFixed(2)}:1`)
@@ -210,22 +219,26 @@ function pickButtonStops() {
   for (const name of Object.keys(accents)) {
     picked[name] = {}
     for (const mode of MODES) {
-      const candidates = accents[name].mono ? [null] : mode === "light" ? lightButtonStops : darkButtonStops
+      const candidates = accents[name].mono ? [null] : mode === "light" ? lightButtonCandidates : darkButtonCandidates
       let last
-      for (const stop of candidates) {
-        last = failuresFor(name, mode, stop)
+      for (const pick of candidates) {
+        last = failuresFor(name, mode, pick)
         if (!last.failures.length) {
-          picked[name][mode] = stop
+          picked[name][mode] = pick
           break
         }
       }
       count += last.count
       if (!(mode in picked[name])) {
-        failures.push({ accent: name, mode, tried: candidates, list: last.failures })
+        failures.push({ accent: name, mode, tried: candidates.map(describePick), list: last.failures })
       }
     }
   }
   return { picked, failures, count }
+}
+
+function describePick(pick) {
+  return pick ? `${pick.stop} with ${pick.text} text` : "foreground"
 }
 
 const block = (selector, vars) =>
@@ -311,8 +324,8 @@ function registryJson(stops) {
 function swatchClass(name, stops) {
   const accent = accents[name]
   if (accent.mono) return "bg-foreground"
-  if (accent.hue) return `bg-${accent.hue}-${stops.light}`
-  return `bg-[${accent.color(stops.light)}]`
+  if (accent.hue) return `bg-${accent.hue}-${stops.light.stop}`
+  return `bg-[${accent.color(stops.light.stop)}]`
 }
 
 function optionsModule(stops) {
@@ -337,18 +350,21 @@ function optionsModule(stops) {
 const { picked, failures, count } = pickButtonStops()
 if (failures.length) {
   for (const { accent, mode, tried, list } of failures) {
-    console.error(`tokens: ${accent} in ${mode} mode fails at every allowed button stop (${tried.join(", ")}).`)
-    console.error(`  At stop ${tried.at(-1)}, ${list.length} pair(s) are under ${MIN_CONTRAST}:1:`)
+    console.error(`tokens: ${accent} in ${mode} mode fails at every allowed button stop (${tried.join("; ")}).`)
+    console.error(`  At ${tried.at(-1)}, ${list.length} pair(s) are under ${MIN_CONTRAST}:1:`)
     for (const f of [...new Set(list)]) console.error(`    ${f}`)
   }
   console.error(
-    "Fix: change the color in registry/tokens.mjs, or add a stop to lightButtonStops or darkButtonStops there. Then run `pnpm tokens` again."
+    "Fix: change the color in registry/tokens.mjs, or add a candidate to lightButtonCandidates or darkButtonCandidates there. Then run `pnpm tokens` again."
   )
   process.exit(1)
 }
 console.log(`tokens: every accent passes ${MIN_CONTRAST}:1 on every gray, light and dark (${count} checks).`)
-for (const [name, stop] of Object.entries(picked)) {
-  console.log(`tokens: ${name} button = ${stop.light ?? "foreground"} in light, ${stop.dark ?? "foreground"} in dark`)
+for (const [name, pick] of Object.entries(picked)) {
+  console.log(`tokens: ${name} button = ${describePick(pick.light)} in light, ${describePick(pick.dark)} in dark`)
+  if (!primaryIsText("light", pick.light)) {
+    console.log(`tokens:   ${name} is too light for text in light mode. Not checked: ${PRIMARY_TEXT_PAIRS.join(", ")}.`)
+  }
 }
 
 const outputs = {

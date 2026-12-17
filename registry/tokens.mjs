@@ -19,6 +19,14 @@ export const accents = {
     label: "Coffee",
     color: ramp(["#F6F3F1", "#E9E1DC", "#D4C4B9", "#B9A08F", "#9C7D69", "#81624F", "#694F40", "#563F35", "#46352D", "#3A2C26"]),
   },
+  orange: {
+    label: "Orange",
+    color: ramp(["#FFF3E0", "#FFE0B2", "#FFCC80", "#FFB74D", "#FFA726", "#FF9800", "#FB8C00", "#F57C00", "#EF6C00", "#E65100"]),
+  },
+  yellow: {
+    label: "Yellow",
+    color: ramp(["#FFFDE7", "#FFF9C4", "#FFF59D", "#FFF176", "#FFEE58", "#FFEB3B", "#FDD835", "#FBC02D", "#F9A825", "#F57F17"]),
+  },
   ink: { label: "Ink", mono: true },
 }
 
@@ -33,8 +41,20 @@ export const grays = {
 
 export const defaultGray = "zinc"
 
-export const lightButtonStops = [600, 700, 800]
-export const darkButtonStops = [400, 300]
+// The picker tries these in order and keeps the first that passes on every gray.
+// "light" text is white. "dark" text is the near-black of the gray in light mode and the page color in dark mode.
+export const lightButtonCandidates = [
+  { stop: 600, text: "light" },
+  { stop: 700, text: "light" },
+  { stop: 800, text: "light" },
+  { stop: 500, text: "dark" },
+  { stop: 600, text: "dark" },
+  { stop: 400, text: "dark" },
+]
+export const darkButtonCandidates = [
+  { stop: 400, text: "dark" },
+  { stop: 300, text: "dark" },
+]
 
 export const theme = {
   "font-sans": 'var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif',
