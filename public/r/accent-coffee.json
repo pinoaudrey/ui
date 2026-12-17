@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accent-coffee",
+  "title": "Coffee accent",
+  "description": "Sets the accent colors to Coffee. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "#694F40",
+      "primary-foreground": "#FFFFFF",
+      "ring": "#694F40",
+      "chart-1": "#694F40",
+      "sidebar-primary": "#694F40",
+      "sidebar-primary-foreground": "#FFFFFF",
+      "sidebar-ring": "#694F40",
+      "sidebar-accent": "#F6F3F1",
+      "sidebar-accent-foreground": "#46352D"
+    },
+    "dark": {
+      "primary": "#B9A08F",
+      "primary-foreground": "var(--background)",
+      "ring": "#B9A08F",
+      "chart-1": "#B9A08F",
+      "sidebar-primary": "#B9A08F",
+      "sidebar-primary-foreground": "var(--background)",
+      "sidebar-ring": "#B9A08F",
+      "sidebar-accent": "color-mix(in srgb, #B9A08F 15%, var(--sidebar))",
+      "sidebar-accent-foreground": "#B9A08F"
+    }
+  },
+  "type": "registry:theme"
+}

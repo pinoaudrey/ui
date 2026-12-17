@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { defaultPalette } from "@/lib/palettes"
+import { defaultAccent, defaultGray } from "@/lib/palettes"
 import { themeBootScript } from "@/lib/theme"
 
 import "./globals.css"
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-palette={defaultPalette} className={inter.variable} suppressHydrationWarning>
+    <html lang="en" data-accent={defaultAccent} data-gray={defaultGray} className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>

@@ -3,11 +3,23 @@ import { createRequire } from "node:module"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { defaultPalette, neutrals, palettes, theme } from "../registry/tokens.mjs"
+import {
+  accents,
+  darkButtonStops,
+  defaultAccent,
+  defaultGray,
+  grayVars,
+  grays,
+  lightButtonStops,
+  shared,
+  statusVars,
+  theme,
+} from "../registry/tokens.mjs"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const checkOnly = process.argv.includes("--check")
 const MIN_CONTRAST = 4.5
+const MODES = ["light", "dark"]
 
 const tailwindTheme = readFileSync(
   createRequire(import.meta.url).resolve("tailwindcss/theme.css"),
@@ -38,27 +50,41 @@ function oklchToRgb(l, c, h) {
   })
 }
 
-function parseColor(value) {
-  const ref = value.match(/^var\(--color-([a-z]+-\d+)\)$/)
-  if (ref) return parseColor(tailwindColor(ref[1]))
-  const hex = value.match(/^#([0-9a-f]{6})([0-9a-f]{2})?$/i)
-  if (hex) {
-    const n = parseInt(hex[1], 16)
-    return { rgb: [n >> 16, (n >> 8) & 255, n & 255], alpha: hex[2] ? parseInt(hex[2], 16) / 255 : 1 }
-  }
-  const ok = value.match(/^oklch\(([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\)$/)
-  if (ok) {
-    const l = Number(ok[1]) / (ok[2] ? 100 : 1)
-    return { rgb: oklchToRgb(l, Number(ok[3]), Number(ok[4])), alpha: 1 }
-  }
-  throw new Error(`Cannot read color "${value}". Use a 6-digit hex or var(--color-<name>-<n>).`)
-}
-
 function over(top, bottom, alpha = top.alpha) {
   return {
     rgb: top.rgb.map((v, i) => Math.round(v * alpha + bottom.rgb[i] * (1 - alpha))),
     alpha: 1,
   }
+}
+
+function parseColor(value, vars = {}, seen = []) {
+  const v = value.trim()
+  const tailwind = v.match(/^var\(--color-([a-z]+-\d+)\)$/)
+  if (tailwind) return parseColor(tailwindColor(tailwind[1]))
+  const token = v.match(/^var\(--([a-z0-9-]+)\)$/)
+  if (token) {
+    const name = token[1]
+    if (seen.includes(name) || !(name in vars)) {
+      throw new Error(`Cannot resolve var(--${name}). Define --${name} in registry/tokens.mjs.`)
+    }
+    return parseColor(vars[name], vars, [...seen, name])
+  }
+  const mix = v.match(/^color-mix\(in srgb,\s*(.+?)\s+([\d.]+)%,\s*(.+)\)$/)
+  if (mix) return over(parseColor(mix[1], vars, seen), parseColor(mix[3], vars, seen), Number(mix[2]) / 100)
+  const hex = v.match(/^#([0-9a-f]{6})([0-9a-f]{2})?$/i)
+  if (hex) {
+    const n = parseInt(hex[1], 16)
+    return { rgb: [n >> 16, (n >> 8) & 255, n & 255], alpha: hex[2] ? parseInt(hex[2], 16) / 255 : 1 }
+  }
+  const ok = v.match(/^oklch\(([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+|none)\)$/)
+  if (ok) {
+    const l = Number(ok[1]) / (ok[2] ? 100 : 1)
+    const hue = ok[4] === "none" ? 0 : Number(ok[4])
+    return { rgb: oklchToRgb(l, Number(ok[3]), hue), alpha: 1 }
+  }
+  throw new Error(
+    `Cannot read color "${value}". Use a 6-digit hex, var(--color-<name>-<n>), var(--<token>), or color-mix(in srgb, ...).`
+  )
 }
 
 function luminance({ rgb }) {
@@ -74,30 +100,56 @@ function contrast(fg, bg) {
   return (a + 0.05) / (b + 0.05)
 }
 
-const toHex = ({ rgb }) => "#" + rgb.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase()
-
-function paletteVars(name) {
-  const { light, dark } = palettes[name]
-  const darkTint = toHex(over(parseColor(dark.primary), parseColor(neutrals.dark.sidebar), 0.15))
-  const shared = (primary) => ({
+function accentVars(name, stops) {
+  const accent = accents[name]
+  if (accent.mono) {
+    const mono = (tint) => ({
+      primary: "var(--foreground)",
+      "primary-foreground": "var(--background)",
+      ring: "var(--foreground)",
+      "chart-1": "var(--foreground)",
+      "sidebar-primary": "var(--foreground)",
+      "sidebar-primary-foreground": "var(--background)",
+      "sidebar-ring": "var(--foreground)",
+      "sidebar-accent": `color-mix(in srgb, var(--foreground) ${tint}%, var(--sidebar))`,
+      "sidebar-accent-foreground": "var(--foreground)",
+    })
+    return { light: mono(8), dark: mono(12) }
+  }
+  const c = accent.color
+  const colored = (primary, onPrimary, soft, softText) => ({
     primary,
+    "primary-foreground": onPrimary,
     ring: primary,
     "chart-1": primary,
     "sidebar-primary": primary,
+    "sidebar-primary-foreground": onPrimary,
     "sidebar-ring": primary,
+    "sidebar-accent": soft,
+    "sidebar-accent-foreground": softText,
   })
   return {
-    light: { ...shared(light.primary), "sidebar-accent": light.soft, "sidebar-accent-foreground": light.text },
-    dark: { ...shared(dark.primary), "sidebar-accent": darkTint, "sidebar-accent-foreground": dark.primary },
+    light: colored(c(stops.light), "#FFFFFF", c(50), c(800)),
+    dark: colored(
+      c(stops.dark),
+      "var(--background)",
+      `color-mix(in srgb, ${c(stops.dark)} 15%, var(--sidebar))`,
+      c(stops.dark)
+    ),
   }
 }
 
-function modeVars(mode, palette) {
-  return { ...neutrals[mode], ...paletteVars(palette)[mode] }
+function modeVars(mode, gray, accentName, stops) {
+  return {
+    ...shared[mode],
+    ...grayVars(gray)[mode],
+    ...statusVars[mode],
+    ...accentVars(accentName, stops)[mode],
+  }
 }
 
 function contrastPairs(mode, vars) {
-  const c = (key) => parseColor(vars[key])
+  const c = (key) => parseColor(vars[key], vars)
   const tint = (key, alpha, base) => over(c(key), c(base), alpha)
   const pairs = []
   for (const surface of ["background", "card", "muted", "sidebar"]) {
@@ -114,7 +166,7 @@ function contrastPairs(mode, vars) {
     ["sidebar-primary-foreground on sidebar-primary", c("sidebar-primary-foreground"), c("sidebar-primary")]
   )
   for (const surface of ["background", "card"]) {
-    pairs.push(["primary button hover on " + surface, c("primary-foreground"), tint("primary", 0.8, surface)])
+    pairs.push([`primary button hover on ${surface}`, c("primary-foreground"), tint("primary", 0.8, surface)])
   }
   pairs.push(
     ["destructive text on card", c("destructive"), c("card")],
@@ -134,27 +186,49 @@ function contrastPairs(mode, vars) {
   return pairs
 }
 
-function checkContrast() {
+function failuresFor(accentName, mode, stop) {
   const failures = []
   let count = 0
-  for (const palette of Object.keys(palettes)) {
-    for (const mode of ["light", "dark"]) {
-      for (const [label, fg, bg] of contrastPairs(mode, modeVars(mode, palette))) {
-        count += 1
-        const ratio = contrast(fg, bg)
-        if (ratio < MIN_CONTRAST) failures.push(`${palette} ${mode}: ${label} is ${ratio.toFixed(2)}:1`)
-      }
+  const stops = { light: stop, dark: stop }
+  for (const gray of Object.keys(grays)) {
+    for (const [label, fg, bg] of contrastPairs(mode, modeVars(mode, gray, accentName, stops))) {
+      count += 1
+      const ratio = contrast(fg, bg)
+      if (ratio < MIN_CONTRAST) failures.push(`${accentName} on ${gray}, ${mode}: ${label} is ${ratio.toFixed(2)}:1`)
     }
   }
   return { failures, count }
 }
 
+function pickButtonStops() {
+  const picked = {}
+  const failures = []
+  let count = 0
+  for (const name of Object.keys(accents)) {
+    picked[name] = {}
+    for (const mode of MODES) {
+      const candidates = accents[name].mono ? [null] : mode === "light" ? lightButtonStops : darkButtonStops
+      let last
+      for (const stop of candidates) {
+        last = failuresFor(name, mode, stop)
+        if (!last.failures.length) {
+          picked[name][mode] = stop
+          break
+        }
+      }
+      count += last.count
+      if (!(mode in picked[name])) failures.push(...last.failures)
+    }
+  }
+  return { picked, failures, count }
+}
+
 const block = (selector, vars) =>
   `${selector} {\n${Object.entries(vars).map(([k, v]) => `  --${k}: ${v};`).join("\n")}\n}\n`
 
-const colorTokens = Object.keys(modeVars("light", defaultPalette)).filter((k) => k !== "radius")
-
-function baseCss() {
+function baseCss(stops) {
+  const vars = (mode) => modeVars(mode, defaultGray, defaultAccent, stops[defaultAccent])
+  const colorTokens = Object.keys(vars("light")).filter((k) => k !== "radius")
   const themeInline = {
     ...Object.fromEntries(colorTokens.map((k) => [`color-${k}`, `var(--${k})`])),
     "radius-sm": "calc(var(--radius) * 0.6)",
@@ -174,71 +248,108 @@ function baseCss() {
     "@custom-variant dark (&:is(.dark *));",
     "",
     block("@theme inline", themeInline),
-    block(":root", modeVars("light", defaultPalette)),
-    block(".dark", modeVars("dark", defaultPalette)),
+    block(":root", vars("light")),
+    block(".dark", vars("dark")),
     "@layer base {\n  * {\n    @apply border-border outline-ring/50;\n  }\n  body {\n    @apply bg-background text-foreground antialiased;\n  }\n  html {\n    @apply font-sans;\n  }\n  button:not(:disabled),\n  [role=\"button\"]:not(:disabled) {\n    cursor: pointer;\n  }\n}\n",
   ].join("\n")
 }
 
-function paletteSwitchCss() {
-  const parts = ["/* Generated by scripts/tokens.mjs. The showcase uses it to switch palettes at run time. */\n"]
-  for (const name of Object.keys(palettes)) {
-    const vars = paletteVars(name)
-    parts.push(block(`html[data-palette="${name}"]:not(.dark)`, vars.light))
-    parts.push(block(`html.dark[data-palette="${name}"]`, vars.dark))
+function switchCss(stops) {
+  const parts = ["/* Generated by scripts/tokens.mjs. The showcase uses it to switch gray and accent at run time. */\n"]
+  for (const name of Object.keys(grays)) {
+    const vars = grayVars(name)
+    parts.push(block(`html[data-gray="${name}"]:not(.dark)`, vars.light))
+    parts.push(block(`html.dark[data-gray="${name}"]`, vars.dark))
+  }
+  for (const name of Object.keys(accents)) {
+    const vars = accentVars(name, stops[name])
+    parts.push(block(`html[data-accent="${name}"]:not(.dark)`, vars.light))
+    parts.push(block(`html.dark[data-accent="${name}"]`, vars.dark))
   }
   return parts.join("\n")
 }
 
-function registryJson() {
+function registryJson(stops) {
   const base = {
     name: "base",
     type: "registry:theme",
     title: "Base tokens",
-    description: `Neutral surfaces, Inter, an 8px control radius, a 12px card radius, soft shadows, light and dark. Ships the ${palettes[defaultPalette].label} palette.`,
-    cssVars: { theme, light: modeVars("light", defaultPalette), dark: modeVars("dark", defaultPalette) },
+    description: `Inter, an 8px control radius, a 12px card radius, soft shadows, status colors, light and dark. Ships the ${grays[defaultGray].label} grays and the ${accents[defaultAccent].label} accent.`,
+    cssVars: {
+      theme,
+      light: modeVars("light", defaultGray, defaultAccent, stops[defaultAccent]),
+      dark: modeVars("dark", defaultGray, defaultAccent, stops[defaultAccent]),
+    },
   }
-  const paletteItems = Object.entries(palettes).map(([name, { label }]) => ({
-    name: `palette-${name}`,
+  const grayItems = Object.entries(grays).map(([name, { label }]) => ({
+    name: `gray-${name}`,
     type: "registry:theme",
-    title: `${label} palette`,
+    title: `${label} grays`,
+    description: `Sets the surfaces, text, and borders to the Tailwind ${name} scale. Install after @pino/base.`,
+    cssVars: grayVars(name),
+  }))
+  const accentItems = Object.entries(accents).map(([name, { label }]) => ({
+    name: `accent-${name}`,
+    type: "registry:theme",
+    title: `${label} accent`,
     description: `Sets the accent colors to ${label}. Install after @pino/base.`,
-    cssVars: paletteVars(name),
+    cssVars: accentVars(name, stops[name]),
   }))
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "pino",
     homepage: "https://ui.audreyleepino.com",
-    items: [base, ...paletteItems],
+    items: [base, ...grayItems, ...accentItems],
   }
 }
 
-function paletteList() {
-  const list = Object.entries(palettes).map(([name, { label, light }]) => ({
+function swatchClass(name, stops) {
+  const accent = accents[name]
+  if (accent.mono) return "bg-foreground"
+  if (accent.hue) return `bg-${accent.hue}-${stops.light}`
+  return `bg-[${accent.color(stops.light)}]`
+}
+
+function optionsModule(stops) {
+  const accentList = Object.entries(accents).map(([name, { label }]) => ({
     name,
     label,
-    swatchClass: `bg-[${light.primary}]`,
+    swatchClass: swatchClass(name, stops[name]),
+    buttonStops: stops[name],
   }))
-  return `// Generated by scripts/tokens.mjs.\nexport const palettes = ${JSON.stringify(list, null, 2)} as const\n\nexport const defaultPalette = ${JSON.stringify(defaultPalette)}\n`
+  const grayList = Object.entries(grays).map(([name, { label }]) => ({ name, label, swatchClass: `bg-${name}-500` }))
+  return [
+    "// Generated by scripts/tokens.mjs.",
+    `export const accents = ${JSON.stringify(accentList, null, 2)} as const`,
+    "",
+    `export const grays = ${JSON.stringify(grayList, null, 2)} as const`,
+    "",
+    `export const defaultAccent = ${JSON.stringify(defaultAccent)}`,
+    `export const defaultGray = ${JSON.stringify(defaultGray)}`,
+    "",
+  ].join("\n")
 }
 
-const outputs = {
-  "registry/base/globals.css": baseCss(),
-  "app/palettes.css": paletteSwitchCss(),
-  "registry.json": JSON.stringify(registryJson(), null, 2) + "\n",
-  "lib/palettes.ts": paletteList(),
-}
-
-const { failures, count } = checkContrast()
+const { picked, failures, count } = pickButtonStops()
 if (failures.length) {
-  console.error(`tokens: ${failures.length} contrast pair(s) are under ${MIN_CONTRAST}:1.`)
+  console.error(`tokens: ${failures.length} contrast pair(s) are under ${MIN_CONTRAST}:1 at every allowed button shade.`)
   for (const f of failures) console.error(`  ${f}`)
   console.error("Fix: change the color in registry/tokens.mjs, then run `pnpm tokens` again.")
   process.exit(1)
 }
-console.log(`tokens: all ${count} contrast pairs pass ${MIN_CONTRAST}:1.`)
+console.log(`tokens: all ${count} contrast pairs pass ${MIN_CONTRAST}:1 (every accent on every gray, light and dark).`)
+for (const [name, stop] of Object.entries(picked)) {
+  console.log(`tokens: ${name} button = ${stop.light ?? "foreground"} in light, ${stop.dark ?? "foreground"} in dark`)
+}
 
-let stale = []
+const outputs = {
+  "registry/base/globals.css": baseCss(picked),
+  "app/palettes.css": switchCss(picked),
+  "registry.json": JSON.stringify(registryJson(picked), null, 2) + "\n",
+  "lib/palettes.ts": optionsModule(picked),
+}
+
+const stale = []
 for (const [rel, content] of Object.entries(outputs)) {
   const path = join(root, rel)
   let current = null

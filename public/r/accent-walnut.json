@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accent-walnut",
+  "title": "Walnut accent",
+  "description": "Sets the accent colors to Walnut. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "#614634",
+      "primary-foreground": "#FFFFFF",
+      "ring": "#614634",
+      "chart-1": "#614634",
+      "sidebar-primary": "#614634",
+      "sidebar-primary-foreground": "#FFFFFF",
+      "sidebar-ring": "#614634",
+      "sidebar-accent": "#F8F5F2",
+      "sidebar-accent-foreground": "#4F3A2C"
+    },
+    "dark": {
+      "primary": "#C6AA91",
+      "primary-foreground": "var(--background)",
+      "ring": "#C6AA91",
+      "chart-1": "#C6AA91",
+      "sidebar-primary": "#C6AA91",
+      "sidebar-primary-foreground": "var(--background)",
+      "sidebar-ring": "#C6AA91",
+      "sidebar-accent": "color-mix(in srgb, #C6AA91 15%, var(--sidebar))",
+      "sidebar-accent-foreground": "#C6AA91"
+    }
+  },
+  "type": "registry:theme"
+}

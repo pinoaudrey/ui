@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accent-ink",
+  "title": "Ink accent",
+  "description": "Sets the accent colors to Ink. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "var(--foreground)",
+      "primary-foreground": "var(--background)",
+      "ring": "var(--foreground)",
+      "chart-1": "var(--foreground)",
+      "sidebar-primary": "var(--foreground)",
+      "sidebar-primary-foreground": "var(--background)",
+      "sidebar-ring": "var(--foreground)",
+      "sidebar-accent": "color-mix(in srgb, var(--foreground) 8%, var(--sidebar))",
+      "sidebar-accent-foreground": "var(--foreground)"
+    },
+    "dark": {
+      "primary": "var(--foreground)",
+      "primary-foreground": "var(--background)",
+      "ring": "var(--foreground)",
+      "chart-1": "var(--foreground)",
+      "sidebar-primary": "var(--foreground)",
+      "sidebar-primary-foreground": "var(--background)",
+      "sidebar-ring": "var(--foreground)",
+      "sidebar-accent": "color-mix(in srgb, var(--foreground) 12%, var(--sidebar))",
+      "sidebar-accent-foreground": "var(--foreground)"
+    }
+  },
+  "type": "registry:theme"
+}
