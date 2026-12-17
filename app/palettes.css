@@ -408,20 +408,20 @@ html[data-accent="red"]:not(.dark) {
   --sidebar-primary: #C40000;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-ring: #C40000;
-  --sidebar-accent: color-mix(in srgb, #C40000 10%, var(--sidebar));
+  --sidebar-accent: #FFF0F0;
   --sidebar-accent-foreground: #A80000;
 }
 
 html.dark[data-accent="red"] {
-  --primary: #FF7A7A;
+  --primary: #FF8A8A;
   --primary-foreground: var(--background);
-  --ring: #FF7A7A;
-  --chart-1: #FF7A7A;
-  --sidebar-primary: #FF7A7A;
+  --ring: #FF8A8A;
+  --chart-1: #FF8A8A;
+  --sidebar-primary: #FF8A8A;
   --sidebar-primary-foreground: var(--background);
-  --sidebar-ring: #FF7A7A;
-  --sidebar-accent: color-mix(in srgb, #FF7A7A 15%, var(--sidebar));
-  --sidebar-accent-foreground: #FF7A7A;
+  --sidebar-ring: #FF8A8A;
+  --sidebar-accent: color-mix(in srgb, #FF8A8A 15%, var(--sidebar));
+  --sidebar-accent-foreground: #FF8A8A;
 }
 
 html[data-accent="ink"]:not(.dark) {

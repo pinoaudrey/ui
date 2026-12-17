@@ -6,14 +6,12 @@ import { fileURLToPath } from "node:url"
 import {
   accents,
   darkButtonCandidates,
-  derivedSoftTint,
   defaultAccent,
   defaultGray,
   grayVars,
   grays,
   lightButtonCandidates,
   shared,
-  softSurfaceMinLuminance,
   statusVars,
   theme,
 } from "../registry/tokens.mjs"
@@ -126,10 +124,7 @@ function accentVars(name, picks) {
   const onColor = { light: { light: "#FFFFFF", dark: "var(--foreground)" }, dark: { light: "#FFFFFF", dark: "var(--background)" } }
   const lightPrimary = c(picks.light.stop)
   const darkPrimary = c(picks.dark.stop)
-  const softLight =
-    luminance(parseColor(c(50))) >= softSurfaceMinLuminance
-      ? c(50)
-      : `color-mix(in srgb, ${lightPrimary} ${derivedSoftTint.light}%, var(--sidebar))`
+  const softLight = c(50)
   const passesOnEveryGray = (text) =>
     Object.keys(grays).every((gray) => {
       const vars = { ...grayVars(gray).light, soft: softLight }
@@ -159,7 +154,7 @@ function accentVars(name, picks) {
       darkPrimary,
       onColor.dark[picks.dark.text],
       darkPrimary,
-      `color-mix(in srgb, ${darkPrimary} ${derivedSoftTint.dark}%, var(--sidebar))`,
+      `color-mix(in srgb, ${darkPrimary} 15%, var(--sidebar))`,
       darkPrimary
     ),
   }
