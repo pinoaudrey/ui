@@ -64,7 +64,10 @@ function parseColor(value, vars = {}, seen = []) {
   const token = v.match(/^var\(--([a-z0-9-]+)\)$/)
   if (token) {
     const name = token[1]
-    if (seen.includes(name) || !(name in vars)) {
+    if (seen.includes(name)) {
+      throw new Error(`--${name} refers to itself through ${seen.join(" -> ")}. Point one of them at a color in registry/tokens.mjs.`)
+    }
+    if (!(name in vars)) {
       throw new Error(`Cannot resolve var(--${name}). Define --${name} in registry/tokens.mjs.`)
     }
     return parseColor(vars[name], vars, [...seen, name])
@@ -217,7 +220,9 @@ function pickButtonStops() {
         }
       }
       count += last.count
-      if (!(mode in picked[name])) failures.push(...last.failures)
+      if (!(mode in picked[name])) {
+        failures.push({ accent: name, mode, tried: candidates, list: last.failures })
+      }
     }
   }
   return { picked, failures, count }
@@ -315,7 +320,6 @@ function optionsModule(stops) {
     name,
     label,
     swatchClass: swatchClass(name, stops[name]),
-    buttonStops: stops[name],
   }))
   const grayList = Object.entries(grays).map(([name, { label }]) => ({ name, label, swatchClass: `bg-${name}-500` }))
   return [
@@ -332,12 +336,17 @@ function optionsModule(stops) {
 
 const { picked, failures, count } = pickButtonStops()
 if (failures.length) {
-  console.error(`tokens: ${failures.length} contrast pair(s) are under ${MIN_CONTRAST}:1 at every allowed button shade.`)
-  for (const f of failures) console.error(`  ${f}`)
-  console.error("Fix: change the color in registry/tokens.mjs, then run `pnpm tokens` again.")
+  for (const { accent, mode, tried, list } of failures) {
+    console.error(`tokens: ${accent} in ${mode} mode fails at every allowed button stop (${tried.join(", ")}).`)
+    console.error(`  At stop ${tried.at(-1)}, ${list.length} pair(s) are under ${MIN_CONTRAST}:1:`)
+    for (const f of [...new Set(list)]) console.error(`    ${f}`)
+  }
+  console.error(
+    "Fix: change the color in registry/tokens.mjs, or add a stop to lightButtonStops or darkButtonStops there. Then run `pnpm tokens` again."
+  )
   process.exit(1)
 }
-console.log(`tokens: all ${count} contrast pairs pass ${MIN_CONTRAST}:1 (every accent on every gray, light and dark).`)
+console.log(`tokens: every accent passes ${MIN_CONTRAST}:1 on every gray, light and dark (${count} checks).`)
 for (const [name, stop] of Object.entries(picked)) {
   console.log(`tokens: ${name} button = ${stop.light ?? "foreground"} in light, ${stop.dark ?? "foreground"} in dark`)
 }

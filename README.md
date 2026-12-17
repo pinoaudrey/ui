@@ -47,20 +47,9 @@ The base design system for personal projects. It is a shadcn registry with the b
 
 ## Button shades
 
-`scripts/tokens.mjs` picks the button shade of each accent. In light mode it tries the 600 stop with white text, then 700, then 800. In dark mode it tries 400 with dark text, then 300. It takes the first stop where every pair passes 4.5:1 on all four grays. The button hover (`bg-primary/80`) is one of the pairs, so some accents need a darker stop than the resting button alone would need.
+`scripts/tokens.mjs` picks the button shade of each accent. In light mode it tries the 600 stop with white text, then 700, then 800. In dark mode it tries 400 with dark text, then 300. It takes the first stop where every checked pair passes 4.5:1 on all four grays. The button hover (`bg-primary/80`) is one of the pairs, so some accents need a darker stop than the resting button alone would need. Run `pnpm tokens` to see the stop it picks for each accent.
 
-| Accent | Light | Dark |
-|---|---|---|
-| Blue | 700 | 400 |
-| Sky | 800 | 400 |
-| Violet | 700 | 400 |
-| Pink | 700 | 400 |
-| Forest | 800 | 400 |
-| Walnut | 700 | 300 |
-| Coffee | 600 | 300 |
-| Ink | foreground | foreground |
-
-The check covers 1,856 pairs: body and muted text on each surface, primary and destructive buttons at rest and on hover, the sidebar, and the light and outline badges. It does not cover the solid ReUI state badges (`success`, `warning` with white text). They fail 4.5:1, so use the `-light` badge variants for states, as the ReUI rules say.
+The checked pairs are body and muted text on each surface, primary and destructive buttons at rest and on hover, the sidebar, and the light and outline badges. The check does not cover the solid ReUI state badges (`success`, `warning` with white text). They fail 4.5:1, so use the `-light` badge variants for states, as the ReUI rules say.
 
 ## Change the tokens
 

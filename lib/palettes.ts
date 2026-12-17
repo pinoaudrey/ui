@@ -3,74 +3,42 @@ export const accents = [
   {
     "name": "blue",
     "label": "Blue",
-    "swatchClass": "bg-blue-700",
-    "buttonStops": {
-      "light": 700,
-      "dark": 400
-    }
+    "swatchClass": "bg-blue-700"
   },
   {
     "name": "sky",
     "label": "Sky",
-    "swatchClass": "bg-sky-800",
-    "buttonStops": {
-      "light": 800,
-      "dark": 400
-    }
+    "swatchClass": "bg-sky-800"
   },
   {
     "name": "violet",
     "label": "Violet",
-    "swatchClass": "bg-violet-700",
-    "buttonStops": {
-      "light": 700,
-      "dark": 400
-    }
+    "swatchClass": "bg-violet-700"
   },
   {
     "name": "pink",
     "label": "Pink",
-    "swatchClass": "bg-pink-700",
-    "buttonStops": {
-      "light": 700,
-      "dark": 400
-    }
+    "swatchClass": "bg-pink-700"
   },
   {
     "name": "forest",
     "label": "Forest",
-    "swatchClass": "bg-green-800",
-    "buttonStops": {
-      "light": 800,
-      "dark": 400
-    }
+    "swatchClass": "bg-green-800"
   },
   {
     "name": "walnut",
     "label": "Walnut",
-    "swatchClass": "bg-[#614634]",
-    "buttonStops": {
-      "light": 700,
-      "dark": 300
-    }
+    "swatchClass": "bg-[#614634]"
   },
   {
     "name": "coffee",
     "label": "Coffee",
-    "swatchClass": "bg-[#694F40]",
-    "buttonStops": {
-      "light": 600,
-      "dark": 300
-    }
+    "swatchClass": "bg-[#694F40]"
   },
   {
     "name": "ink",
     "label": "Ink",
-    "swatchClass": "bg-foreground",
-    "buttonStops": {
-      "light": null,
-      "dark": null
-    }
+    "swatchClass": "bg-foreground"
   }
 ] as const
 
