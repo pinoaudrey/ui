@@ -46,7 +46,7 @@ The base design system for personal projects. It is a shadcn registry with the b
 - One accent color. An accent changes only `primary`, `ring`, `chart-1`, and the sidebar accent. The focus ring and `chart-1` use the button color when it holds 3:1 on the page. If not, they use a darker stop of the accent, or the text color.
 - The soft surface of an accent (the selected sidebar item) is its 50 stop in light mode, and a 15% tint of the button color in dark mode.
 
-With the Red accent, the danger status is red too. Always give a danger message its icon and its words, so it does not read as a primary action: the ReUI `Alert` with an alert icon, and a `destructive-light` badge with an icon. The showcase shows both (the Dropped badge and the Discover error).
+With the Red accent, the danger status is red too. Always give a danger message its icon and its words, so it does not read as a primary action: the ReUI `Alert` with an alert icon, and a `destructive-light` badge with an icon. The showcase shows both (the Dropped badge and the Discover error). Form fields need the same care: with Red, a focused field and an invalid field both show a red border, so always show the error text next to an invalid field.
 
 ## Button shades
 

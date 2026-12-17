@@ -136,7 +136,7 @@ function accentVars(name, picks) {
       const vars = grayVars(gray).light
       return contrast(parseColor(color, vars), parseColor(vars.background, vars)) >= MIN_NON_TEXT_CONTRAST
     })
-  const lightMark = [lightPrimary, c(900), c(800), c(700)].find(visibleOnEveryPage) ?? "var(--foreground)"
+  const lightMark = [lightPrimary, c(900)].find(visibleOnEveryPage) ?? "var(--foreground)"
   const colored = (primary, onPrimary, mark, soft, softText) => ({
     primary,
     "primary-foreground": onPrimary,
