@@ -15,10 +15,6 @@ export const accents = {
   violet: { label: "Violet", hue: "violet", color: tw("violet") },
   pink: { label: "Pink", hue: "pink", color: tw("pink") },
   forest: { label: "Forest", hue: "green", color: tw("green") },
-  walnut: {
-    label: "Walnut",
-    color: ramp(["#F8F5F2", "#EDE5DD", "#DCCBBB", "#C6AA91", "#AE8868", "#946C4D", "#79573E", "#614634", "#4F3A2C", "#403025"]),
-  },
   coffee: {
     label: "Coffee",
     color: ramp(["#F6F3F1", "#E9E1DC", "#D4C4B9", "#B9A08F", "#9C7D69", "#81624F", "#694F40", "#563F35", "#46352D", "#3A2C26"]),

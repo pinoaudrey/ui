@@ -1,6 +1,6 @@
 # pino ui
 
-The base design system for personal projects. It is a shadcn registry with the base tokens, four gray scales, and eight accents, plus a showcase page that shows them on real ReUI components.
+The base design system for personal projects. It is a shadcn registry with the base tokens, four gray scales, and seven accents, plus a showcase page that shows them on real ReUI components.
 
 ## Use it in an app
 
@@ -20,8 +20,8 @@ The base design system for personal projects. It is a shadcn registry with the b
    ```
 
    - Grays: `gray-zinc` (default), `gray-neutral`, `gray-slate`, `gray-gray`. They are the Tailwind scales of the same names.
-   - Accents: `accent-blue` (default), `accent-sky`, `accent-violet`, `accent-pink`, `accent-forest` (Tailwind green), `accent-walnut`, `accent-coffee`, `accent-ink`.
-   - Walnut and Coffee are custom brown ramps. Ink has no color: the primary button is the near-black text color in light mode and near-white in dark mode.
+   - Accents: `accent-blue` (default), `accent-sky`, `accent-violet`, `accent-pink`, `accent-forest` (Tailwind green), `accent-coffee`, `accent-ink`.
+   - Coffee is a custom brown ramp. Ink has no color: the primary button is the near-black text color in light mode and near-white in dark mode.
    - A gray and an accent are separate choices. Every accent passes contrast on every gray.
 
 3. Load Inter. In Next, use `next/font` with the `--font-inter` variable:

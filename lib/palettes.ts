@@ -26,11 +26,6 @@ export const accents = [
     "swatchClass": "bg-green-800"
   },
   {
-    "name": "walnut",
-    "label": "Walnut",
-    "swatchClass": "bg-[#614634]"
-  },
-  {
     "name": "coffee",
     "label": "Coffee",
     "swatchClass": "bg-[#694F40]"
