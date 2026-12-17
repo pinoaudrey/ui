@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "palette-plum",
+  "title": "Plum palette",
+  "description": "Sets the accent colors to Plum. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "#7E22CE",
+      "ring": "#7E22CE",
+      "chart-1": "#7E22CE",
+      "sidebar-primary": "#7E22CE",
+      "sidebar-ring": "#7E22CE",
+      "sidebar-accent": "#FAF5FF",
+      "sidebar-accent-foreground": "#6B21A8"
+    },
+    "dark": {
+      "primary": "#C084FC",
+      "ring": "#C084FC",
+      "chart-1": "#C084FC",
+      "sidebar-primary": "#C084FC",
+      "sidebar-ring": "#C084FC",
+      "sidebar-accent": "#2B2239",
+      "sidebar-accent-foreground": "#C084FC"
+    }
+  },
+  "type": "registry:theme"
+}

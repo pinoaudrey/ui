@@ -1,0 +1,238 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "pino",
+  "homepage": "https://ui.audreyleepino.com",
+  "items": [
+    {
+      "name": "base",
+      "type": "registry:theme",
+      "title": "Base tokens",
+      "description": "Neutral surfaces, Inter, an 8px control radius, a 12px card radius, soft shadows, light and dark. Ships the Slate/Indigo palette.",
+      "cssVars": {
+        "theme": {
+          "font-sans": "var(--font-inter), \"Inter\", ui-sans-serif, system-ui, sans-serif",
+          "font-heading": "var(--font-inter), \"Inter\", ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+          "radius-xl": "0.75rem",
+          "shadow-xs": "0 1px 2px 0 rgb(0 0 0 / 0.04)",
+          "shadow-sm": "0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06)"
+        },
+        "light": {
+          "radius": "0.5rem",
+          "background": "#FAFAFA",
+          "foreground": "#18181B",
+          "card": "#FFFFFF",
+          "card-foreground": "#18181B",
+          "popover": "#FFFFFF",
+          "popover-foreground": "#18181B",
+          "primary-foreground": "#FFFFFF",
+          "secondary": "#F4F4F5",
+          "secondary-foreground": "#18181B",
+          "muted": "#F4F4F5",
+          "muted-foreground": "#63636B",
+          "accent": "#F4F4F5",
+          "accent-foreground": "#18181B",
+          "destructive": "#C11F1F",
+          "border": "#E4E4E7",
+          "input": "#E4E4E7",
+          "chart-2": "#A1A1AA",
+          "chart-3": "#71717A",
+          "chart-4": "#52525B",
+          "chart-5": "#3F3F46",
+          "sidebar": "#F4F4F5",
+          "sidebar-foreground": "#18181B",
+          "sidebar-primary-foreground": "#FFFFFF",
+          "sidebar-border": "#E4E4E7",
+          "destructive-foreground": "var(--color-red-800)",
+          "success": "var(--color-emerald-500)",
+          "success-foreground": "var(--color-emerald-900)",
+          "info": "var(--color-violet-500)",
+          "info-foreground": "var(--color-violet-900)",
+          "warning": "var(--color-yellow-500)",
+          "warning-foreground": "var(--color-yellow-900)",
+          "invert": "var(--color-zinc-900)",
+          "invert-foreground": "var(--color-zinc-50)",
+          "primary": "#4F46E5",
+          "ring": "#4F46E5",
+          "chart-1": "#4F46E5",
+          "sidebar-primary": "#4F46E5",
+          "sidebar-ring": "#4F46E5",
+          "sidebar-accent": "#EEF2FF",
+          "sidebar-accent-foreground": "#3730A3"
+        },
+        "dark": {
+          "background": "#0B0B0F",
+          "foreground": "#EDEDF0",
+          "card": "#16161C",
+          "card-foreground": "#EDEDF0",
+          "popover": "#16161C",
+          "popover-foreground": "#EDEDF0",
+          "primary-foreground": "#0B0B0F",
+          "secondary": "#222229",
+          "secondary-foreground": "#EDEDF0",
+          "muted": "#1C1C22",
+          "muted-foreground": "#9A9AA5",
+          "accent": "#222229",
+          "accent-foreground": "#EDEDF0",
+          "destructive": "#F87171",
+          "border": "#2A2A33",
+          "input": "#2A2A33",
+          "chart-2": "#71717A",
+          "chart-3": "#A1A1AA",
+          "chart-4": "#D4D4D8",
+          "chart-5": "#52525B",
+          "sidebar": "#111116",
+          "sidebar-foreground": "#EDEDF0",
+          "sidebar-primary-foreground": "#0B0B0F",
+          "sidebar-border": "#2A2A33",
+          "destructive-foreground": "var(--color-red-600)",
+          "success": "var(--color-emerald-500)",
+          "success-foreground": "var(--color-emerald-600)",
+          "info": "var(--color-violet-400)",
+          "info-foreground": "var(--color-violet-600)",
+          "warning": "var(--color-yellow-500)",
+          "warning-foreground": "var(--color-yellow-600)",
+          "invert": "var(--color-zinc-700)",
+          "invert-foreground": "var(--color-zinc-50)",
+          "primary": "#818CF8",
+          "ring": "#818CF8",
+          "chart-1": "#818CF8",
+          "sidebar-primary": "#818CF8",
+          "sidebar-ring": "#818CF8",
+          "sidebar-accent": "#222338",
+          "sidebar-accent-foreground": "#818CF8"
+        }
+      }
+    },
+    {
+      "name": "palette-indigo",
+      "type": "registry:theme",
+      "title": "Slate/Indigo palette",
+      "description": "Sets the accent colors to Slate/Indigo. Install after @pino/base.",
+      "cssVars": {
+        "light": {
+          "primary": "#4F46E5",
+          "ring": "#4F46E5",
+          "chart-1": "#4F46E5",
+          "sidebar-primary": "#4F46E5",
+          "sidebar-ring": "#4F46E5",
+          "sidebar-accent": "#EEF2FF",
+          "sidebar-accent-foreground": "#3730A3"
+        },
+        "dark": {
+          "primary": "#818CF8",
+          "ring": "#818CF8",
+          "chart-1": "#818CF8",
+          "sidebar-primary": "#818CF8",
+          "sidebar-ring": "#818CF8",
+          "sidebar-accent": "#222338",
+          "sidebar-accent-foreground": "#818CF8"
+        }
+      }
+    },
+    {
+      "name": "palette-forest",
+      "type": "registry:theme",
+      "title": "Forest palette",
+      "description": "Sets the accent colors to Forest. Install after @pino/base.",
+      "cssVars": {
+        "light": {
+          "primary": "#15733A",
+          "ring": "#15733A",
+          "chart-1": "#15733A",
+          "sidebar-primary": "#15733A",
+          "sidebar-ring": "#15733A",
+          "sidebar-accent": "#F0FDF4",
+          "sidebar-accent-foreground": "#166534"
+        },
+        "dark": {
+          "primary": "#4ADE80",
+          "ring": "#4ADE80",
+          "chart-1": "#4ADE80",
+          "sidebar-primary": "#4ADE80",
+          "sidebar-ring": "#4ADE80",
+          "sidebar-accent": "#1A3026",
+          "sidebar-accent-foreground": "#4ADE80"
+        }
+      }
+    },
+    {
+      "name": "palette-ember",
+      "type": "registry:theme",
+      "title": "Ember palette",
+      "description": "Sets the accent colors to Ember. Install after @pino/base.",
+      "cssVars": {
+        "light": {
+          "primary": "#B83D0B",
+          "ring": "#B83D0B",
+          "chart-1": "#B83D0B",
+          "sidebar-primary": "#B83D0B",
+          "sidebar-ring": "#B83D0B",
+          "sidebar-accent": "#FFF7ED",
+          "sidebar-accent-foreground": "#9A3412"
+        },
+        "dark": {
+          "primary": "#FB923C",
+          "ring": "#FB923C",
+          "chart-1": "#FB923C",
+          "sidebar-primary": "#FB923C",
+          "sidebar-ring": "#FB923C",
+          "sidebar-accent": "#34241C",
+          "sidebar-accent-foreground": "#FB923C"
+        }
+      }
+    },
+    {
+      "name": "palette-ocean",
+      "type": "registry:theme",
+      "title": "Ocean palette",
+      "description": "Sets the accent colors to Ocean. Install after @pino/base.",
+      "cssVars": {
+        "light": {
+          "primary": "#0369A1",
+          "ring": "#0369A1",
+          "chart-1": "#0369A1",
+          "sidebar-primary": "#0369A1",
+          "sidebar-ring": "#0369A1",
+          "sidebar-accent": "#F0F9FF",
+          "sidebar-accent-foreground": "#075985"
+        },
+        "dark": {
+          "primary": "#38BDF8",
+          "ring": "#38BDF8",
+          "chart-1": "#38BDF8",
+          "sidebar-primary": "#38BDF8",
+          "sidebar-ring": "#38BDF8",
+          "sidebar-accent": "#172B38",
+          "sidebar-accent-foreground": "#38BDF8"
+        }
+      }
+    },
+    {
+      "name": "palette-plum",
+      "type": "registry:theme",
+      "title": "Plum palette",
+      "description": "Sets the accent colors to Plum. Install after @pino/base.",
+      "cssVars": {
+        "light": {
+          "primary": "#7E22CE",
+          "ring": "#7E22CE",
+          "chart-1": "#7E22CE",
+          "sidebar-primary": "#7E22CE",
+          "sidebar-ring": "#7E22CE",
+          "sidebar-accent": "#FAF5FF",
+          "sidebar-accent-foreground": "#6B21A8"
+        },
+        "dark": {
+          "primary": "#C084FC",
+          "ring": "#C084FC",
+          "chart-1": "#C084FC",
+          "sidebar-primary": "#C084FC",
+          "sidebar-ring": "#C084FC",
+          "sidebar-accent": "#2B2239",
+          "sidebar-accent-foreground": "#C084FC"
+        }
+      }
+    }
+  ]
+}

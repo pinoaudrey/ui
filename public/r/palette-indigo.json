@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "palette-indigo",
+  "title": "Slate/Indigo palette",
+  "description": "Sets the accent colors to Slate/Indigo. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "#4F46E5",
+      "ring": "#4F46E5",
+      "chart-1": "#4F46E5",
+      "sidebar-primary": "#4F46E5",
+      "sidebar-ring": "#4F46E5",
+      "sidebar-accent": "#EEF2FF",
+      "sidebar-accent-foreground": "#3730A3"
+    },
+    "dark": {
+      "primary": "#818CF8",
+      "ring": "#818CF8",
+      "chart-1": "#818CF8",
+      "sidebar-primary": "#818CF8",
+      "sidebar-ring": "#818CF8",
+      "sidebar-accent": "#222338",
+      "sidebar-accent-foreground": "#818CF8"
+    }
+  },
+  "type": "registry:theme"
+}

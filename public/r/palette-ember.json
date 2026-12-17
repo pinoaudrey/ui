@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "palette-ember",
+  "title": "Ember palette",
+  "description": "Sets the accent colors to Ember. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "#B83D0B",
+      "ring": "#B83D0B",
+      "chart-1": "#B83D0B",
+      "sidebar-primary": "#B83D0B",
+      "sidebar-ring": "#B83D0B",
+      "sidebar-accent": "#FFF7ED",
+      "sidebar-accent-foreground": "#9A3412"
+    },
+    "dark": {
+      "primary": "#FB923C",
+      "ring": "#FB923C",
+      "chart-1": "#FB923C",
+      "sidebar-primary": "#FB923C",
+      "sidebar-ring": "#FB923C",
+      "sidebar-accent": "#34241C",
+      "sidebar-accent-foreground": "#FB923C"
+    }
+  },
+  "type": "registry:theme"
+}

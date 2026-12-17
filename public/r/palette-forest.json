@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "palette-forest",
+  "title": "Forest palette",
+  "description": "Sets the accent colors to Forest. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "#15733A",
+      "ring": "#15733A",
+      "chart-1": "#15733A",
+      "sidebar-primary": "#15733A",
+      "sidebar-ring": "#15733A",
+      "sidebar-accent": "#F0FDF4",
+      "sidebar-accent-foreground": "#166534"
+    },
+    "dark": {
+      "primary": "#4ADE80",
+      "ring": "#4ADE80",
+      "chart-1": "#4ADE80",
+      "sidebar-primary": "#4ADE80",
+      "sidebar-ring": "#4ADE80",
+      "sidebar-accent": "#1A3026",
+      "sidebar-accent-foreground": "#4ADE80"
+    }
+  },
+  "type": "registry:theme"
+}

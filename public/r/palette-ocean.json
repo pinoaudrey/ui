@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "palette-ocean",
+  "title": "Ocean palette",
+  "description": "Sets the accent colors to Ocean. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "#0369A1",
+      "ring": "#0369A1",
+      "chart-1": "#0369A1",
+      "sidebar-primary": "#0369A1",
+      "sidebar-ring": "#0369A1",
+      "sidebar-accent": "#F0F9FF",
+      "sidebar-accent-foreground": "#075985"
+    },
+    "dark": {
+      "primary": "#38BDF8",
+      "ring": "#38BDF8",
+      "chart-1": "#38BDF8",
+      "sidebar-primary": "#38BDF8",
+      "sidebar-ring": "#38BDF8",
+      "sidebar-accent": "#172B38",
+      "sidebar-accent-foreground": "#38BDF8"
+    }
+  },
+  "type": "registry:theme"
+}
