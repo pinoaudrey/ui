@@ -685,6 +685,99 @@
       ]
     },
     {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "The shadcn Input with a solid 2px focus outline in the ring color, which holds 3:1 on every gray and accent. Replaces the shadcn input.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "The shadcn Select with a solid 2px focus outline in the ring color, which holds 3:1 on every gray and accent on the trigger. Replaces the shadcn select.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "The shadcn Checkbox with a solid 2px focus outline in the ring color, which holds 3:1 on every gray and accent. Replaces the shadcn checkbox.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "The shadcn Toggle with a solid 2px focus outline in the ring color, which holds 3:1 on every gray and accent. Replaces the shadcn toggle, and the shadcn toggle-group reads its variants.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "The shadcn Empty with the link hover in primary-text, which holds 4.5:1 on every accent. Replaces the shadcn empty.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App shell",
@@ -747,7 +840,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "empty"
+        "@pino/empty"
       ],
       "files": [
         {
@@ -765,7 +858,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "empty"
+        "@pino/empty"
       ],
       "files": [
         {
