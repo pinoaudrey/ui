@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accent-red",
+  "title": "Red accent",
+  "description": "Sets the accent colors to Red. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "#C40000",
+      "primary-foreground": "#FFFFFF",
+      "ring": "#C40000",
+      "chart-1": "#C40000",
+      "sidebar-primary": "#C40000",
+      "sidebar-primary-foreground": "#FFFFFF",
+      "sidebar-ring": "#C40000",
+      "sidebar-accent": "#FFF0F0",
+      "sidebar-accent-foreground": "#A80000"
+    },
+    "dark": {
+      "primary": "#FF8A8A",
+      "primary-foreground": "var(--background)",
+      "ring": "#FF8A8A",
+      "chart-1": "#FF8A8A",
+      "sidebar-primary": "#FF8A8A",
+      "sidebar-primary-foreground": "var(--background)",
+      "sidebar-ring": "#FF8A8A",
+      "sidebar-accent": "color-mix(in srgb, #FF8A8A 15%, var(--sidebar))",
+      "sidebar-accent-foreground": "#FF8A8A"
+    }
+  },
+  "type": "registry:theme"
+}

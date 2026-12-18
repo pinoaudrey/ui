@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accent-pink",
+  "title": "Pink accent",
+  "description": "Sets the accent colors to Pink. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "var(--color-pink-700)",
+      "primary-foreground": "#FFFFFF",
+      "ring": "var(--color-pink-700)",
+      "chart-1": "var(--color-pink-700)",
+      "sidebar-primary": "var(--color-pink-700)",
+      "sidebar-primary-foreground": "#FFFFFF",
+      "sidebar-ring": "var(--color-pink-700)",
+      "sidebar-accent": "var(--color-pink-50)",
+      "sidebar-accent-foreground": "var(--color-pink-800)"
+    },
+    "dark": {
+      "primary": "var(--color-pink-400)",
+      "primary-foreground": "var(--background)",
+      "ring": "var(--color-pink-400)",
+      "chart-1": "var(--color-pink-400)",
+      "sidebar-primary": "var(--color-pink-400)",
+      "sidebar-primary-foreground": "var(--background)",
+      "sidebar-ring": "var(--color-pink-400)",
+      "sidebar-accent": "color-mix(in srgb, var(--color-pink-400) 15%, var(--sidebar))",
+      "sidebar-accent-foreground": "var(--color-pink-400)"
+    }
+  },
+  "type": "registry:theme"
+}

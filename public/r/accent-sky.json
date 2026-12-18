@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accent-sky",
+  "title": "Sky accent",
+  "description": "Sets the accent colors to Sky. Install after @pino/base.",
+  "cssVars": {
+    "light": {
+      "primary": "var(--color-sky-800)",
+      "primary-foreground": "#FFFFFF",
+      "ring": "var(--color-sky-800)",
+      "chart-1": "var(--color-sky-800)",
+      "sidebar-primary": "var(--color-sky-800)",
+      "sidebar-primary-foreground": "#FFFFFF",
+      "sidebar-ring": "var(--color-sky-800)",
+      "sidebar-accent": "var(--color-sky-50)",
+      "sidebar-accent-foreground": "var(--color-sky-800)"
+    },
+    "dark": {
+      "primary": "var(--color-sky-400)",
+      "primary-foreground": "var(--background)",
+      "ring": "var(--color-sky-400)",
+      "chart-1": "var(--color-sky-400)",
+      "sidebar-primary": "var(--color-sky-400)",
+      "sidebar-primary-foreground": "var(--background)",
+      "sidebar-ring": "var(--color-sky-400)",
+      "sidebar-accent": "color-mix(in srgb, var(--color-sky-400) 15%, var(--sidebar))",
+      "sidebar-accent-foreground": "var(--color-sky-400)"
+    }
+  },
+  "type": "registry:theme"
+}
