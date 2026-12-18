@@ -1,6 +1,6 @@
 # next-starter
 
-A Next app on the pino design system: Next 16, React 19, TypeScript strict, Tailwind v4, and the `@pino` registry. The base tokens, Zinc grays, the Blue accent, the pino Button, and the five layout blocks are already installed, so a new app needs no registry fetch.
+A Next app on the pino design system: Next 16, React 19, TypeScript strict, Tailwind v4, and the `@pino` registry. It comes with the base tokens, Zinc grays, the Blue accent, the pino Button, and the five layout blocks. A new app needs no registry fetch.
 
 ## Create an app
 
@@ -70,7 +70,7 @@ Install `@pino/app-shell` after `@pino/button`, or with `--overwrite`, so the pi
 corepack pnpm check
 ```
 
-It runs the typecheck, lint, and the production build, and stops at the first failure. No CI is needed.
+It runs the typecheck, lint, and the production build, and stops at the first failure. It needs no CI.
 
 ## What the template sets
 
