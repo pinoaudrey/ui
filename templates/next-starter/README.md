@@ -2,7 +2,7 @@
 
 A Next app on the pino design system: Next 16, React 19, TypeScript strict, Tailwind v4, and the `@pino` registry. It comes with the base tokens, Zinc grays, the Blue accent, the pino Button, and the five layout blocks. A new app needs no registry fetch.
 
-Run the shadcn commands below with plain `pnpm`, not `corepack pnpm`. The shadcn CLI runs `pnpm add` itself, and under corepack that nested `pnpm` cannot switch to the version that `package.json` pins.
+Run the shadcn commands below with plain `pnpm`, not `corepack pnpm`. The shadcn CLI runs `pnpm add` itself, and under corepack that nested `pnpm` cannot switch to the version that `package.json` pins. Plain `pnpm` needs a global pnpm. With corepack only, run `corepack enable pnpm` once.
 
 ## Create an app
 

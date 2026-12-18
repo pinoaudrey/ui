@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { CheckCircle2Icon, RefreshCwIcon } from "lucide-react"
 
 import { EmptyState } from "@/components/empty-state"
@@ -15,8 +15,14 @@ function syncOnce() {
 
 export function SyncPanel() {
   const [status, setStatus] = useState<SyncStatus>("failed")
+  const statusRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (status === "synced") statusRef.current?.focus()
+  }, [status])
 
   async function retry() {
+    if (status === "syncing") return
     setStatus("syncing")
     try {
       await syncOnce()
@@ -29,7 +35,7 @@ export function SyncPanel() {
   if (status === "synced") {
     // The Retry button that had focus is gone, so focus moves here and the status is read out.
     return (
-      <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="outline-none">
+      <div role="status" tabIndex={-1} ref={statusRef} className="outline-none">
         <EmptyState
           icon={CheckCircle2Icon}
           title="Synced"
@@ -46,7 +52,8 @@ export function SyncPanel() {
       description="We could not reach the server. Check your connection, then retry."
       className="border"
       action={
-        <Button onClick={retry} disabled={status === "syncing"}>
+        // aria-disabled, not disabled: a disabled button drops focus, and a failed retry must keep it.
+        <Button onClick={retry} aria-disabled={status === "syncing"}>
           <RefreshCwIcon aria-hidden className={status === "syncing" ? "animate-spin" : undefined} />
           {status === "syncing" ? "Retrying" : "Retry"}
         </Button>
