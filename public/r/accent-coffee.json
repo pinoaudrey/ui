@@ -13,7 +13,8 @@
       "sidebar-primary-foreground": "#FFFFFF",
       "sidebar-ring": "#694F40",
       "sidebar-accent": "#F6F3F1",
-      "sidebar-accent-foreground": "#46352D"
+      "sidebar-accent-foreground": "#46352D",
+      "primary-text": "#694F40"
     },
     "dark": {
       "primary": "#B9A08F",
@@ -24,7 +25,8 @@
       "sidebar-primary-foreground": "var(--background)",
       "sidebar-ring": "#B9A08F",
       "sidebar-accent": "color-mix(in srgb, #B9A08F 15%, var(--sidebar))",
-      "sidebar-accent-foreground": "#B9A08F"
+      "sidebar-accent-foreground": "#B9A08F",
+      "primary-text": "#B9A08F"
     }
   },
   "type": "registry:theme"

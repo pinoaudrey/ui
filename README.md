@@ -1,17 +1,19 @@
 # pino ui
 
-The base design system for personal projects. It is a shadcn registry with the base tokens, four gray scales, and ten accents, plus a showcase page that shows them on real ReUI components.
+The base design system for personal projects. It is a shadcn registry with the base tokens, four gray scales, ten accents, a Button, and five layout blocks. A showcase page shows them on real ReUI components.
 
 ## Use it in an app
 
-1. Add the registry to the app's `components.json`:
+1. Add the registry to the app's `components.json`. Pin `@pino` to a commit, so a push here never changes an app by surprise:
 
    ```json
    "registries": {
-     "@pino": "https://ui.audreyleepino.com/r/{name}.json",
+     "@pino": "https://raw.githubusercontent.com/pinoaudrey/ui/<commit>/public/r/{name}.json",
      "@reui": "https://reui.io/r/{style}/{name}.json"
    }
    ```
+
+   The blocks name their `@pino` dependencies (such as `@pino/button`) through this namespace, so they install from the same commit. `https://ui.audreyleepino.com/r/{name}.json` serves the latest `main`, for a quick look.
 
 2. Install the base tokens. Add a gray scale and an accent only when you want to change the defaults (Zinc grays and the Blue accent).
 
@@ -34,7 +36,33 @@ The base design system for personal projects. It is a shadcn registry with the b
 
    In another framework, load the Inter font any way you like (for example `@fontsource-variable/inter`). The tokens use `var(--font-inter, "Inter")`, so the family name works with no variable. With no Inter at all, text falls back to the system sans font.
 
-4. Add components from ReUI and shadcn as usual (`shadcn add @reui/badge`, `shadcn add card`). They read the tokens.
+4. Install the pino Button. It replaces the shadcn Button and gives it a solid 2px focus outline (see "Focus outline"):
+
+   ```bash
+   pnpm dlx shadcn@latest add @pino/button --overwrite
+   ```
+
+5. Add components from ReUI and shadcn as usual (`shadcn add @reui/badge`, `shadcn add card`). They read the tokens.
+
+## Blocks
+
+| Block | What it is | Installs |
+|---|---|---|
+| `@pino/app-shell` | Sidebar nav, header (sidebar toggle, title, actions slot), content area | `sidebar`, `separator`, `@pino/button` |
+| `@pino/page-header` | Page title (`h1`), optional description, actions slot | none |
+| `@pino/stat-card` | Label, value, optional change badge, optional hint, on one card | `card`, `@reui/badge` |
+| `@pino/empty-state` | Icon, title, body, optional action | `empty` |
+| `@pino/error-state` | Icon, title, body, and a required fix action | `empty` |
+
+```bash
+pnpm dlx shadcn@latest add @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state
+```
+
+- The CLI writes each block to `components/<name>.tsx` (for example `components/app-shell.tsx`). Import it from there.
+- `ErrorState` needs `action`, and the type is a `ReactElement`, so `null` and a missing action fail the typecheck. Every problem message carries its fix: give it a Retry button, or a link to the exact setting. `registry/checks/error-state-api.tsx` keeps this rule in the typecheck.
+- `AppShell` takes a `linkComponent` for the nav links. Pass Next's `Link` in a Next app. The default is a plain `a`.
+- A `StatCard` change badge reads only its `label` to a screen reader, so put the direction in the words ("+3 this week"). Its color follows `tone`, which defaults to up = good and down = bad.
+- Install `@pino/app-shell` after `@pino/button`, or with `--overwrite`, so the pino Button wins over the shadcn Button that `sidebar` asks for.
 
 ## What the base sets
 
@@ -43,10 +71,10 @@ The base design system for personal projects. It is a shadcn registry with the b
 - An 8px control radius (`--radius: 0.5rem`) and a 12px card and frame radius (`--radius-xl`).
 - Soft `shadow-xs` and `shadow-sm`.
 - Status colors that do not change with the accent: danger is red, warning is amber, success is green, and info is sky.
-- One accent color. An accent changes only `primary`, `ring`, `chart-1`, and the sidebar accent. The focus ring and `chart-1` use the button color when it holds 3:1 on the page. If not, they use a darker stop of the accent, or the text color.
+- One accent color. An accent changes only `primary`, `primary-text`, `ring`, `chart-1`, and the sidebar accent. The focus ring and `chart-1` use the button color when it holds 3:1 on the page. If not, they use a darker stop of the accent, or the text color.
 - The soft surface of an accent (the selected sidebar item) is its 50 stop in light mode, and a 15% tint of the button color in dark mode.
 
-With the Red accent, the danger status is red too. Always give a danger message its icon and its words, so it does not read as a primary action: the ReUI `Alert` with an alert icon, and a `destructive-light` badge with an icon. The showcase shows both (the Dropped badge and the Discover error). Form fields need the same care: with Red, a focused field and an invalid field both show a red border, so always show the error text next to an invalid field.
+With the Red accent, the danger status is red too. Always give a danger message its icon and its words, so it does not read as a primary action. Use the `@pino/error-state` block or the ReUI `Alert` with an alert icon. Use a `destructive-light` badge with an icon. The showcase shows the Dropped badge and the Discover error state. Form fields need the same care: with Red, a focused field and an invalid field both show a red border, so always show the error text next to an invalid field.
 
 ## Button shades
 
@@ -54,17 +82,37 @@ With the Red accent, the danger status is red too. Always give a danger message 
 
 When no stop passes with white text, the picker tries the 500 and 400 stops with dark text (the near-black of the gray). Orange and Yellow take this path. Such an accent is too light to read as text on a light surface, so in light mode the check skips three pairs: `text-primary` on the page and on a card, and the `primary-light` badge. With Orange or Yellow in light mode, these installed parts draw text or marks too faint to read:
 
-- The `link` button, and the `primary-light` and `primary-outline` badges.
+- The `primary-light` and `primary-outline` badges.
 - Link hover in `EmptyDescription`.
 - The data grid: sort and pin check marks, the pinned-row icon, the cell selection outline, and its accent borders and bars.
 - The edge of a checked checkbox (its check mark stays readable).
 
-Use a state badge or an `outline` badge in their place, and do not use `text-primary` for text.
+Use `text-primary-text` in their place (see "Accent text"), or a state badge or an `outline` badge.
 
 The checked pairs:
 
 - At 4.5:1: body and muted text on each surface, primary and destructive buttons at rest and on hover, the sidebar, and the light and outline badges.
-- At 3:1: the focus ring and `chart-1` on the page and on a card.
+- At 4.5:1: `primary-text` on the page, a card, `muted`, the sidebar, the selected sidebar item, and the `primary-light` badge tint.
+- At 3:1: the focus ring and the destructive focus ring on the page, a card, and `muted`.
+- At 3:1: the sidebar focus ring on the sidebar, and `chart-1` on the page and on a card.
+
+## Accent text
+
+`--primary-text` (`text-primary-text`) is the accent color for text: links, an accent label, a `primary-light` badge. Use it, not `text-primary`, whenever an accent color is text. `primary` is a fill, and on Orange and Yellow in light mode it fails 4.5:1 as text.
+
+The picker keeps the first color that holds 4.5:1 on every surface above, on all four grays. In light mode it tries the button color (when the button has white text), then the 600 to 900 stops. Last, it tries the accent's own `text` list in `registry/tokens.mjs`. In dark mode it tries the button color, then 300 and 200. Run `pnpm tokens` to see each pick and its lowest ratio.
+
+| Accent | Light | Dark |
+|---|---|---|
+| Orange | `#9A3412`, 6.64:1 lowest | `#FFA726` (its 400 stop), 6.84:1 lowest |
+| Yellow | `#854D0E`, 6.23:1 lowest | `#FFEE58` (its 400 stop), 9.92:1 lowest |
+| Every other accent | the button color, or a darker stop of the accent | the button color |
+
+The Material orange and yellow ramps have no stop dark enough for text. So each has a `text` color: the Tailwind v3 800 stop, as a fixed hex value. Orange matches the text color of challenge-42. Tailwind v4 changed its 800 stops, so the hex value keeps the match.
+
+## Focus outline
+
+The pino Button draws a solid 2px outline in the `ring` color, 2px off the button, when it has keyboard focus. The destructive Button draws it in the `destructive` color. `@pino/base` also sets the default outline color to `ring` at full strength, in place of the shadcn `outline-ring/50`. The shadcn default (a 3px ring at 50% `ring`) measured 2.39:1, below the 3:1 that a focus mark needs. The contrast check holds `ring` and `destructive` at 3:1 on every surface that a button sits on, for every gray and accent.
 
 The check does not cover the solid ReUI state badges (`success`, `warning` with white text). They fail 4.5:1, so use the `-light` badge variants for states, as the ReUI rules say.
 

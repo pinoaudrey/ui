@@ -22,10 +22,12 @@ export const accents = {
   orange: {
     label: "Orange",
     color: ramp(["#FFF3E0", "#FFE0B2", "#FFCC80", "#FFB74D", "#FFA726", "#FF9800", "#FB8C00", "#F57C00", "#EF6C00", "#E65100"]),
+    text: ["#9A3412"],
   },
   yellow: {
     label: "Yellow",
     color: ramp(["#FFFDE7", "#FFF9C4", "#FFF59D", "#FFF176", "#FFEE58", "#FFEB3B", "#FDD835", "#FBC02D", "#F9A825", "#F57F17"]),
+    text: ["#854D0E"],
   },
   red: {
     label: "Red",
@@ -54,6 +56,11 @@ export const lightButtonCandidates = [
   { stop: 500, text: "dark" },
   { stop: 400, text: "dark" },
 ]
+// The text color of an accent (--primary-text). The picker keeps the first stop that holds 4.5:1 on every surface and gray.
+// An accent's own `text` list goes after these stops, for a ramp with no dark enough stop.
+export const lightTextStops = [600, 700, 800, 900]
+export const darkTextStops = [400, 300, 200]
+
 export const darkButtonCandidates = [
   { stop: 400, text: "dark" },
   { stop: 300, text: "dark" },

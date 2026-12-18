@@ -8,23 +8,23 @@ import {
   PlusIcon,
   RefreshCwIcon,
   SearchIcon,
-  TriangleAlertIcon,
   TvIcon,
   type LucideIcon,
 } from "lucide-react"
 
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/reui/alert"
 import { Badge } from "@/components/reui/badge"
 import { DataGrid, DataGridContainer, dataGridFeatures, type DataGridFeatures } from "@/components/reui/data-grid/data-grid"
 import { DataGridPagination } from "@/components/reui/data-grid/data-grid-pagination"
 import { DataGridScrollArea } from "@/components/reui/data-grid/data-grid-scroll-area"
 import { DataGridTable } from "@/components/reui/data-grid/data-grid-table"
-import { Frame, FrameDescription, FrameHeader, FramePanel, FrameTitle } from "@/components/reui/frame"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { EmptyState } from "@/registry/blocks/empty-state"
+import { ErrorState } from "@/registry/blocks/error-state"
+import { PageHeader } from "@/registry/blocks/page-header"
+import { StatCard, type StatCardProps } from "@/registry/blocks/stat-card"
 
 type Status = "watching" | "finished" | "planned" | "dropped"
 
@@ -57,10 +57,19 @@ const statusBadge: Record<
   dropped: { label: "Dropped", variant: "destructive-light", icon: CircleXIcon },
 }
 
-const kpis = [
-  { label: "On watchlist", value: "24" },
-  { label: "Watching now", value: "5" },
-  { label: "Finished this year", value: "31" },
+const stats: StatCardProps[] = [
+  { label: "On watchlist", value: "24", change: { label: "+3 this week", direction: "up" } },
+  { label: "Watching now", value: "5", change: { label: "No change", direction: "flat" } },
+  {
+    label: "Finished this year",
+    value: "31",
+    change: { label: "-2 vs last year", direction: "down" },
+    hint: (
+      <a href="#diary" className="font-medium text-primary-text underline-offset-4 hover:underline">
+        Open the diary
+      </a>
+    ),
+  },
 ]
 
 const columns: ColumnDef<DataGridFeatures, Show>[] = [
@@ -119,34 +128,27 @@ export function Watchlist() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-col gap-0.5">
-          <h1 className="text-xl font-semibold tracking-tight">Watchlist</h1>
-          <p className="text-sm text-muted-foreground">Shows you plan to start next.</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline">
-            <DownloadIcon data-icon="inline-start" />
-            Export
-          </Button>
-          <Button>
-            <PlusIcon data-icon="inline-start" />
-            Add show
-          </Button>
-        </div>
-      </header>
+    <div id="watchlist" className="flex flex-col gap-8">
+      <PageHeader
+        title="Watchlist"
+        description="Shows you plan to start next."
+        actions={
+          <>
+            <Button variant="outline">
+              <DownloadIcon data-icon="inline-start" />
+              Export
+            </Button>
+            <Button>
+              <PlusIcon data-icon="inline-start" />
+              Add show
+            </Button>
+          </>
+        }
+      />
 
       <section aria-label="Totals" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {kpis.map((kpi) => (
-          <Card key={kpi.label} size="sm">
-            <CardHeader>
-              <CardTitle>{kpi.label}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold tracking-tight tabular-nums">{kpi.value}</p>
-            </CardContent>
-          </Card>
+        {stats.map((stat) => (
+          <StatCard key={String(stat.label)} {...stat} />
         ))}
       </section>
 
@@ -162,11 +164,13 @@ export function Watchlist() {
           </div>
         }
       >
-      <Frame spacing="default">
-        <FramePanel className="flex flex-col gap-3">
-          <div className="flex min-w-0 items-center gap-2">
+        <section aria-label="Shows" className="overflow-hidden rounded-xl border bg-card shadow-xs">
+          <div className="flex min-w-0 items-center gap-2 border-b p-3">
             <div className="relative min-w-0 flex-1">
-              <SearchIcon aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <SearchIcon
+                aria-hidden
+                className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+              />
               <Input
                 aria-label="Search shows"
                 placeholder="Search shows"
@@ -178,11 +182,14 @@ export function Watchlist() {
                 className="pl-8"
               />
             </div>
-            <Select value={service} onValueChange={(v) => {
+            <Select
+              value={service}
+              onValueChange={(v) => {
                 if (!v) return
                 setService(v)
                 setPagination((p) => ({ ...p, pageIndex: 0 }))
-              }}>
+              }}
+            >
               <SelectTrigger aria-label="Service" className="w-36 shrink-0">
                 <SelectValue />
               </SelectTrigger>
@@ -195,60 +202,50 @@ export function Watchlist() {
               </SelectContent>
             </Select>
           </div>
-        </FramePanel>
-        <FramePanel className="p-0">
           <DataGridContainer>
             <DataGridScrollArea>
               <DataGridTable />
             </DataGridScrollArea>
           </DataGridContainer>
-        </FramePanel>
-        <FramePanel>
-          <DataGridPagination sizes={[5, 10]} />
-        </FramePanel>
-      </Frame>
+          <div className="border-t px-3 py-2">
+            <DataGridPagination sizes={[5, 10]} />
+          </div>
+        </section>
       </DataGrid>
 
       <section aria-label="States" className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Frame spacing="default">
-          <FramePanel>
-            <FrameHeader>
-              <FrameTitle>Diary</FrameTitle>
-              <FrameDescription>Empty state</FrameDescription>
-            </FrameHeader>
-            <Empty>
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <TvIcon />
-                </EmptyMedia>
-                <EmptyTitle>Start your diary</EmptyTitle>
-                <EmptyDescription>Log an episode to see it here.</EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                <Button variant="outline">Log an episode</Button>
-              </EmptyContent>
-            </Empty>
-          </FramePanel>
-        </Frame>
-        <Frame spacing="default">
-          <FramePanel>
-            <FrameHeader>
-              <FrameTitle>Discover</FrameTitle>
-              <FrameDescription>Error state</FrameDescription>
-            </FrameHeader>
-            <Alert variant="destructive">
-              <TriangleAlertIcon />
-              <AlertTitle>Couldn&apos;t load Discover</AlertTitle>
-              <AlertDescription>The TMDB request timed out. Your list is safe.</AlertDescription>
-              <AlertAction>
-                <Button variant="outline" size="xs">
+        <Card id="diary">
+          <CardHeader>
+            <CardTitle>Diary</CardTitle>
+            <CardDescription>Empty state</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <EmptyState
+              icon={TvIcon}
+              title="Start your diary"
+              description="Log an episode to see it here."
+              action={<Button variant="outline">Log an episode</Button>}
+            />
+          </CardContent>
+        </Card>
+        <Card id="discover">
+          <CardHeader>
+            <CardTitle>Discover</CardTitle>
+            <CardDescription>Error state</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ErrorState
+              title="Couldn't load Discover"
+              description="The TMDB request timed out. Your list is safe. Retry to load it again."
+              action={
+                <Button variant="outline">
                   <RefreshCwIcon data-icon="inline-start" />
                   Retry
                 </Button>
-              </AlertAction>
-            </Alert>
-          </FramePanel>
-        </Frame>
+              }
+            />
+          </CardContent>
+        </Card>
       </section>
     </div>
   )

@@ -6,15 +6,18 @@ import { fileURLToPath } from "node:url"
 import {
   accents,
   darkButtonCandidates,
+  darkTextStops,
   defaultAccent,
   defaultGray,
   grayVars,
   grays,
   lightButtonCandidates,
+  lightTextStops,
   shared,
   statusVars,
   theme,
 } from "../registry/tokens.mjs"
+import { items as componentItems } from "../registry/items.mjs"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const checkOnly = process.argv.includes("--check")
@@ -117,6 +120,7 @@ function accentVars(name, picks) {
       "sidebar-ring": "var(--foreground)",
       "sidebar-accent": `color-mix(in srgb, var(--foreground) ${tint}%, var(--sidebar))`,
       "sidebar-accent-foreground": "var(--foreground)",
+      "primary-text": "var(--foreground)",
     })
     return { light: mono(8), dark: mono(12) }
   }
@@ -137,7 +141,14 @@ function accentVars(name, picks) {
       return contrast(parseColor(color, vars), parseColor(vars.background, vars)) >= MIN_NON_TEXT_CONTRAST
     })
   const lightMark = [lightPrimary, c(900)].find(visibleOnEveryPage) ?? "var(--foreground)"
-  const colored = (primary, onPrimary, mark, soft, softText) => ({
+  const darkSoft = `color-mix(in srgb, ${darkPrimary} 15%, var(--sidebar))`
+  const lightText = pickText("light", lightPrimary, softLight, [
+    ...(picks.light.text === "light" ? [lightPrimary] : []),
+    ...lightTextStops.map(c),
+    ...(accent.text ?? []),
+  ])
+  const darkText = pickText("dark", darkPrimary, darkSoft, [darkPrimary, ...darkTextStops.map(c)])
+  const colored = (primary, onPrimary, mark, soft, softText, text) => ({
     primary,
     "primary-foreground": onPrimary,
     ring: mark,
@@ -147,17 +158,30 @@ function accentVars(name, picks) {
     "sidebar-ring": mark,
     "sidebar-accent": soft,
     "sidebar-accent-foreground": softText,
+    "primary-text": text,
   })
   return {
-    light: colored(lightPrimary, onColor.light[picks.light.text], lightMark, softLight, softText),
-    dark: colored(
-      darkPrimary,
-      onColor.dark[picks.dark.text],
-      darkPrimary,
-      `color-mix(in srgb, ${darkPrimary} 15%, var(--sidebar))`,
-      darkPrimary
-    ),
+    light: colored(lightPrimary, onColor.light[picks.light.text], lightMark, softLight, softText, lightText),
+    dark: colored(darkPrimary, onColor.dark[picks.dark.text], darkPrimary, darkSoft, darkPrimary, darkText),
   }
+}
+
+// The surfaces that --primary-text must hold 4.5:1 on. The primary-light badge tint is the last one.
+function primaryTextSurfaces(mode, vars) {
+  const c = (key) => parseColor(vars[key], vars)
+  return [
+    ...["background", "card", "muted", "sidebar", "sidebar-accent"].map((key) => [key, c(key)]),
+    ["primary-light badge", over(c("primary"), c("card"), mode === "light" ? 0.1 : 0.15)],
+  ]
+}
+
+function pickText(mode, primary, sidebarAccent, candidates) {
+  const passes = (color) =>
+    Object.keys(grays).every((gray) => {
+      const vars = { ...grayVars(gray)[mode], primary, "sidebar-accent": sidebarAccent }
+      return primaryTextSurfaces(mode, vars).every(([, bg]) => contrast(parseColor(color, vars), bg) >= MIN_CONTRAST)
+    })
+  return candidates.find(passes) ?? "var(--foreground)"
 }
 
 function modeVars(mode, gray, accentName, picks) {
@@ -190,8 +214,15 @@ function contrastPairs(mode, vars) {
   )
   for (const surface of ["background", "card"]) {
     pairs.push([`primary button hover on ${surface}`, c("primary-foreground"), tint("primary", 0.8, surface)])
-    pairs.push([`focus ring on ${surface}`, c("ring"), c(surface), MIN_NON_TEXT_CONTRAST])
     pairs.push([`chart-1 on ${surface}`, c("chart-1"), c(surface), MIN_NON_TEXT_CONTRAST])
+  }
+  for (const surface of ["background", "card", "muted"]) {
+    pairs.push([`focus ring on ${surface}`, c("ring"), c(surface), MIN_NON_TEXT_CONTRAST])
+    pairs.push([`destructive focus ring on ${surface}`, c("destructive"), c(surface), MIN_NON_TEXT_CONTRAST])
+  }
+  pairs.push(["sidebar focus ring on sidebar", c("sidebar-ring"), c("sidebar"), MIN_NON_TEXT_CONTRAST])
+  for (const [label, bg] of primaryTextSurfaces(mode, vars)) {
+    pairs.push([`primary-text on ${label}`, c("primary-text"), bg])
   }
   pairs.push(
     ["destructive text on card", c("destructive"), c("card")],
@@ -286,7 +317,7 @@ function baseCss(stops) {
     block("@theme inline", themeInline),
     block(":root", vars("light")),
     block(".dark", vars("dark")),
-    "@layer base {\n  * {\n    @apply border-border outline-ring/50;\n  }\n  body {\n    @apply bg-background text-foreground antialiased;\n  }\n  html {\n    @apply font-sans;\n  }\n  button:not(:disabled),\n  [role=\"button\"]:not(:disabled) {\n    cursor: pointer;\n  }\n}\n",
+    "@layer base {\n  * {\n    @apply border-border outline-ring;\n  }\n  body {\n    @apply bg-background text-foreground antialiased;\n  }\n  html {\n    @apply font-sans;\n  }\n  button:not(:disabled),\n  [role=\"button\"]:not(:disabled) {\n    cursor: pointer;\n  }\n}\n",
   ].join("\n")
 }
 
@@ -316,6 +347,7 @@ function registryJson(stops) {
       light: modeVars("light", defaultGray, defaultAccent, stops[defaultAccent]),
       dark: modeVars("dark", defaultGray, defaultAccent, stops[defaultAccent]),
     },
+    css: { "@layer base": { "*": { "@apply border-border outline-ring": {} } } },
   }
   const grayItems = Object.entries(grays).map(([name, { label }]) => ({
     name: `gray-${name}`,
@@ -335,7 +367,7 @@ function registryJson(stops) {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "pino",
     homepage: "https://ui.audreyleepino.com",
-    items: [base, ...grayItems, ...accentItems],
+    items: [base, ...grayItems, ...accentItems, ...componentItems],
   }
 }
 
@@ -377,12 +409,24 @@ if (failures.length) {
   )
   process.exit(1)
 }
-console.log(`tokens: every accent passes on every gray, light and dark (${count} checks: ${MIN_CONTRAST}:1 for text, ${MIN_NON_TEXT_CONTRAST}:1 for the focus ring and chart-1).`)
+console.log(`tokens: every accent passes on every gray, light and dark (${count} checks: ${MIN_CONTRAST}:1 for text, ${MIN_NON_TEXT_CONTRAST}:1 for the focus rings and chart-1).`)
+function lowestTextContrast(name, mode) {
+  return Math.min(
+    ...Object.keys(grays).flatMap((gray) => {
+      const vars = modeVars(mode, gray, name, picked[name])
+      const text = parseColor(vars["primary-text"], vars)
+      return primaryTextSurfaces(mode, vars).map(([, bg]) => contrast(text, bg))
+    })
+  )
+}
+
 for (const [name, pick] of Object.entries(picked)) {
   console.log(`tokens: ${name} button = ${describePick(pick.light)} in light, ${describePick(pick.dark)} in dark`)
+  const text = (mode) => `${accentVars(name, pick)[mode]["primary-text"]} (lowest ${lowestTextContrast(name, mode).toFixed(2)}:1)`
+  console.log(`tokens:   ${name} primary-text = ${text("light")} in light, ${text("dark")} in dark`)
   if (!primaryIsText("light", pick.light)) {
     console.log(`tokens:   ${name} is too light for text in light mode. Not checked: ${PRIMARY_TEXT_PAIRS.join(", ")}.`)
-    console.log(`tokens:   With ${name}, do not use primary as text in light mode. The README section "Button shades" lists the uses to avoid.`)
+    console.log(`tokens:   With ${name}, use text-primary-text, not text-primary, for text. The README section "Button shades" lists the uses to avoid.`)
   }
 }
 
