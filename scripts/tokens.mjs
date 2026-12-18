@@ -347,6 +347,7 @@ function registryJson(stops) {
       light: modeVars("light", defaultGray, defaultAccent, stops[defaultAccent]),
       dark: modeVars("dark", defaultGray, defaultAccent, stops[defaultAccent]),
     },
+    css: { "@layer base": { "*": { "@apply border-border outline-ring": {} } } },
   }
   const grayItems = Object.entries(grays).map(([name, { label }]) => ({
     name: `gray-${name}`,
