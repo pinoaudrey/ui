@@ -167,14 +167,14 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
-  /* Tailwind's reset removes list markers and link underlines. Plain lists and links in text get them back; styled components keep the reset. */
-  :where(ul:not([class])) {
+  /* Tailwind's reset removes list markers and link underlines. A plain list or link with no class gets them back. Utilities still win, because they sit in a later layer. */
+  ul:not([class]) {
     @apply list-disc pl-5;
   }
-  :where(ol:not([class])) {
+  ol:not([class]) {
     @apply list-decimal pl-5;
   }
-  :where(a:not([class])) {
+  a:not([class]) {
     @apply text-primary-text underline underline-offset-4 hover:decoration-2;
   }
 }
