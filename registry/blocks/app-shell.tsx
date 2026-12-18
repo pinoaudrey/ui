@@ -49,7 +49,7 @@ export function AppShell({
   children,
 }: AppShellProps) {
   return (
-    <SidebarProvider defaultOpen={defaultOpen}>
+    <SidebarProvider defaultOpen={defaultOpen} className="[html:has(&)]:scroll-pt-16">
       <Sidebar>
         <SidebarHeader>{brand}</SidebarHeader>
         <SidebarContent>

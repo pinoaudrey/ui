@@ -25,7 +25,11 @@ const brand = (
 
 export default function ShowcasePage() {
   return (
-    <AppShell brand={brand} nav={nav} title="pino ui showcase" actions={<ThemeControls />}>
+    <AppShell brand={brand} nav={nav} title="pino ui showcase" actions={
+        <div id="settings">
+          <ThemeControls />
+        </div>
+      }>
       <Watchlist />
     </AppShell>
   )

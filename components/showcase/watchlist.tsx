@@ -128,7 +128,7 @@ export function Watchlist() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div id="watchlist" className="flex flex-col gap-8">
       <PageHeader
         title="Watchlist"
         description="Shows you plan to start next."

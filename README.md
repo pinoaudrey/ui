@@ -82,7 +82,7 @@ With the Red accent, the danger status is red too. Always give a danger message 
 
 When no stop passes with white text, the picker tries the 500 and 400 stops with dark text (the near-black of the gray). Orange and Yellow take this path. Such an accent is too light to read as text on a light surface, so in light mode the check skips three pairs: `text-primary` on the page and on a card, and the `primary-light` badge. With Orange or Yellow in light mode, these installed parts draw text or marks too faint to read:
 
-- The `link` button, and the `primary-light` and `primary-outline` badges.
+- The `primary-light` and `primary-outline` badges.
 - Link hover in `EmptyDescription`.
 - The data grid: sort and pin check marks, the pinned-row icon, the cell selection outline, and its accent borders and bars.
 - The edge of a checked checkbox (its check mark stays readable).

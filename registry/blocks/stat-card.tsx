@@ -27,8 +27,17 @@ const directionIcon = { up: TrendingUpIcon, down: TrendingDownIcon, flat: MinusI
 const defaultTone: Record<Direction, Tone> = { up: "positive", down: "negative", flat: "neutral" }
 const toneVariant = { positive: "success-light", negative: "destructive-light", neutral: "outline" } as const
 
+function ChangeBadge({ change }: { change: StatCardChange }) {
+  const Icon = directionIcon[change.direction]
+  return (
+    <Badge variant={toneVariant[change.tone ?? defaultTone[change.direction]]}>
+      <Icon aria-hidden />
+      {change.label}
+    </Badge>
+  )
+}
+
 export function StatCard({ label, value, change, hint, className }: StatCardProps) {
-  const ChangeIcon = change && directionIcon[change.direction]
   return (
     <Card size="sm" className={className}>
       <CardHeader>
@@ -37,12 +46,7 @@ export function StatCard({ label, value, change, hint, className }: StatCardProp
       <CardContent className="flex flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
-          {change && ChangeIcon && (
-            <Badge variant={toneVariant[change.tone ?? defaultTone[change.direction]]}>
-              <ChangeIcon aria-hidden />
-              {change.label}
-            </Badge>
-          )}
+          {change && <ChangeBadge change={change} />}
         </div>
         {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
       </CardContent>
