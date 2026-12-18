@@ -23,6 +23,6 @@
   "menuAccent": "subtle",
   "registries": {
     "@pino": "https://raw.githubusercontent.com/pinoaudrey/ui/4daa0e475e2e324e37d00f87a5e1ff45976283b0/public/r/{name}.json",
-    "@reui": "https://reui.io/r/{style}/{name}.json"
+    "@reui": "https://raw.githubusercontent.com/keenthemes/reui/34c839ca20c576c99b1eb16739509431f1e5e1aa/public/r/styles/{style}/{name}.json"
   }
 }

@@ -18,18 +18,25 @@ export function SyncPanel() {
 
   async function retry() {
     setStatus("syncing")
-    await syncOnce()
-    setStatus("synced")
+    try {
+      await syncOnce()
+      setStatus("synced")
+    } catch {
+      setStatus("failed")
+    }
   }
 
   if (status === "synced") {
+    // The Retry button that had focus is gone, so focus moves here and the status is read out.
     return (
-      <EmptyState
-        icon={CheckCircle2Icon}
-        title="Synced"
-        description="Your data is up to date."
-        className="border"
-      />
+      <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="outline-none">
+        <EmptyState
+          icon={CheckCircle2Icon}
+          title="Synced"
+          description="Your data is up to date."
+          className="border"
+        />
+      </div>
     )
   }
 

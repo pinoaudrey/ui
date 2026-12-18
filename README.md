@@ -7,7 +7,7 @@ The base design system for personal projects. It is a shadcn registry with the b
 Start every new app from the Next starter. It has the base, Zinc, Blue, the Button, and the five blocks installed, with `@pino` pinned to a commit:
 
 ```bash
-npx degit pinoaudrey/ui/templates/next-starter my-app
+corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
 ```
 
 `templates/next-starter/README.md` has the rest: change the accent or gray, add a block, bump the pin.

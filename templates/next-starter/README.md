@@ -2,14 +2,20 @@
 
 A Next app on the pino design system: Next 16, React 19, TypeScript strict, Tailwind v4, and the `@pino` registry. It comes with the base tokens, Zinc grays, the Blue accent, the pino Button, and the five layout blocks. A new app needs no registry fetch.
 
+Run the shadcn commands below with plain `pnpm`, not `corepack pnpm`. The shadcn CLI runs `pnpm add` itself, and under corepack that nested `pnpm` cannot switch to the version that `package.json` pins.
+
 ## Create an app
 
 ```bash
-npx degit pinoaudrey/ui/templates/next-starter my-app
+corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
 ```
 
 ```bash
-cd my-app && corepack pnpm install && corepack pnpm dev
+cd my-app && git init -q && git add -A && git commit -qm "Start from next-starter"
+```
+
+```bash
+corepack pnpm install && corepack pnpm dev
 ```
 
 Open `http://localhost:3000`. The example page is `app/page.tsx`. Light and dark mode follow the system setting.
@@ -17,7 +23,7 @@ Open `http://localhost:3000`. The example page is `app/page.tsx`. Light and dark
 ## Change the accent
 
 ```bash
-corepack pnpm exec shadcn add @pino/accent-violet --overwrite
+pnpm exec shadcn add @pino/accent-violet --overwrite -y
 ```
 
 Accents: `blue`, `sky`, `violet`, `pink`, `forest`, `coffee`, `orange`, `yellow`, `red`, `ink`. The [registry README](https://github.com/pinoaudrey/ui#use-it-in-an-app) says what each one does.
@@ -25,7 +31,7 @@ Accents: `blue`, `sky`, `violet`, `pink`, `forest`, `coffee`, `orange`, `yellow`
 ## Change the gray
 
 ```bash
-corepack pnpm exec shadcn add @pino/gray-slate --overwrite
+pnpm exec shadcn add @pino/gray-slate --overwrite -y
 ```
 
 Grays: `zinc`, `neutral`, `slate`, `gray`.
@@ -33,21 +39,36 @@ Grays: `zinc`, `neutral`, `slate`, `gray`.
 ## Add a block or a component
 
 ```bash
-corepack pnpm exec shadcn add @reui/alert
+pnpm exec shadcn add @reui/alert -y
 ```
 
-After each add, do these checks. The shadcn CLI can bring these problems back:
+Then run the check:
 
-1. Run `git diff lib/utils.ts`. If the CLI changed it to `export { cn } from "cn"`, restore it with `git checkout HEAD -- lib/utils.ts`.
-2. Run `grep -rn 'from "cn"' components hooks`. Change each match to `from "@/lib/utils"`, then run `corepack pnpm remove cn`.
-3. Look in the `@theme inline` block of `app/globals.css` for a line that points at itself, such as `--color-primary: var(--color-primary)`. Delete that line.
-4. Run `corepack pnpm check`.
+```bash
+corepack pnpm check
+```
+
+The shadcn CLI can bring back two problems. The check finds the first one, and you look for the second one:
+
+1. **An import of the npm `cn` package.** Lint fails with "Import cn from @/lib/utils". Change each `from "cn"` import to `from "@/lib/utils"`. If `lib/utils.ts` now holds `export { cn } from "cn"`, write it back as:
+
+   ```ts
+   import { clsx, type ClassValue } from "clsx"
+   import { twMerge } from "tailwind-merge"
+
+   export function cn(...inputs: ClassValue[]) {
+     return twMerge(clsx(inputs))
+   }
+   ```
+
+   Then run `corepack pnpm remove cn`.
+2. **A CSS variable that points at itself**, such as `--color-primary: var(--color-primary)` in the `@theme inline` block of `app/globals.css`. Find one with `git diff app/globals.css`, and delete that line.
 
 Install `@pino/app-shell` after `@pino/button`, or with `--overwrite`, so the pino Button wins over the shadcn Button.
 
 ## Bump the registry pin
 
-`components.json` pins `@pino` to one commit of `pinoaudrey/ui`, so a push there never changes this app by surprise. To move to a newer commit:
+`components.json` pins `@pino` to one commit of `pinoaudrey/ui`, and `@reui` to one commit of `keenthemes/reui`. The pins hold the item files of those two registries. They do not hold the shadcn items that an item pulls in (such as `sidebar` or `card`), or npm package versions. To move `@pino` to a newer commit:
 
 1. Get the new commit SHA:
 
@@ -59,10 +80,10 @@ Install `@pino/app-shell` after `@pino/button`, or with `--overwrite`, so the pi
 3. Install the items again from the new commit. Put your own gray and accent in place of `gray-zinc` and `accent-blue`:
 
    ```bash
-   corepack pnpm exec shadcn add @pino/base @pino/gray-zinc @pino/accent-blue @pino/button --overwrite
+   pnpm exec shadcn add @pino/base @pino/gray-zinc @pino/accent-blue @pino/button @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state --overwrite -y
    ```
 
-4. Do the checks in "Add a block or a component".
+4. Run `corepack pnpm check`, and do the two fixes in "Add a block or a component".
 
 ## Check
 
@@ -74,8 +95,9 @@ It runs the typecheck, lint, and the production build, and stops at the first fa
 
 ## What the template sets
 
-- `lib/utils.ts` holds `cn` (clsx and tailwind-merge). Import it from `@/lib/utils`, never from the npm `cn` package.
+- `lib/utils.ts` holds `cn` (clsx and tailwind-merge). Lint stops an import of the npm `cn` package.
 - `app/globals.css` puts back list markers and link underlines for a plain `ul`, `ol`, or `a` with no class. A styled component keeps the Tailwind reset.
-- `app/layout.tsx` loads Inter and sets the `.dark` class from the system setting before the first paint.
+- `app/layout.tsx` loads Inter and sets the `.dark` class from the system setting before the first paint. A strict Content Security Policy must allow that script by its hash.
+- `next.config.ts` sends `nosniff`, `DENY` framing, and a strict referrer policy on every response, and drops the `X-Powered-By` header.
 - `app/icon.svg` is a placeholder favicon. Replace it.
 - Lint turns off two React Compiler rules in `components/ui`, `components/reui`, and `hooks/use-mobile.ts`, because each `shadcn add` writes those files again.
