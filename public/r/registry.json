@@ -58,7 +58,8 @@
           "sidebar-primary-foreground": "#FFFFFF",
           "sidebar-ring": "var(--color-blue-700)",
           "sidebar-accent": "var(--color-blue-50)",
-          "sidebar-accent-foreground": "var(--color-blue-800)"
+          "sidebar-accent-foreground": "var(--color-blue-800)",
+          "primary-text": "var(--color-blue-700)"
         },
         "dark": {
           "background": "var(--color-zinc-950)",
@@ -100,7 +101,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "var(--color-blue-400)",
           "sidebar-accent": "color-mix(in srgb, var(--color-blue-400) 15%, var(--sidebar))",
-          "sidebar-accent-foreground": "var(--color-blue-400)"
+          "sidebar-accent-foreground": "var(--color-blue-400)",
+          "primary-text": "var(--color-blue-400)"
         }
       }
     },
@@ -351,7 +353,8 @@
           "sidebar-primary-foreground": "#FFFFFF",
           "sidebar-ring": "var(--color-blue-700)",
           "sidebar-accent": "var(--color-blue-50)",
-          "sidebar-accent-foreground": "var(--color-blue-800)"
+          "sidebar-accent-foreground": "var(--color-blue-800)",
+          "primary-text": "var(--color-blue-700)"
         },
         "dark": {
           "primary": "var(--color-blue-400)",
@@ -362,7 +365,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "var(--color-blue-400)",
           "sidebar-accent": "color-mix(in srgb, var(--color-blue-400) 15%, var(--sidebar))",
-          "sidebar-accent-foreground": "var(--color-blue-400)"
+          "sidebar-accent-foreground": "var(--color-blue-400)",
+          "primary-text": "var(--color-blue-400)"
         }
       }
     },
@@ -381,7 +385,8 @@
           "sidebar-primary-foreground": "#FFFFFF",
           "sidebar-ring": "var(--color-sky-800)",
           "sidebar-accent": "var(--color-sky-50)",
-          "sidebar-accent-foreground": "var(--color-sky-800)"
+          "sidebar-accent-foreground": "var(--color-sky-800)",
+          "primary-text": "var(--color-sky-800)"
         },
         "dark": {
           "primary": "var(--color-sky-400)",
@@ -392,7 +397,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "var(--color-sky-400)",
           "sidebar-accent": "color-mix(in srgb, var(--color-sky-400) 15%, var(--sidebar))",
-          "sidebar-accent-foreground": "var(--color-sky-400)"
+          "sidebar-accent-foreground": "var(--color-sky-400)",
+          "primary-text": "var(--color-sky-400)"
         }
       }
     },
@@ -411,7 +417,8 @@
           "sidebar-primary-foreground": "#FFFFFF",
           "sidebar-ring": "var(--color-violet-700)",
           "sidebar-accent": "var(--color-violet-50)",
-          "sidebar-accent-foreground": "var(--color-violet-800)"
+          "sidebar-accent-foreground": "var(--color-violet-800)",
+          "primary-text": "var(--color-violet-700)"
         },
         "dark": {
           "primary": "var(--color-violet-400)",
@@ -422,7 +429,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "var(--color-violet-400)",
           "sidebar-accent": "color-mix(in srgb, var(--color-violet-400) 15%, var(--sidebar))",
-          "sidebar-accent-foreground": "var(--color-violet-400)"
+          "sidebar-accent-foreground": "var(--color-violet-400)",
+          "primary-text": "var(--color-violet-400)"
         }
       }
     },
@@ -441,7 +449,8 @@
           "sidebar-primary-foreground": "#FFFFFF",
           "sidebar-ring": "var(--color-pink-700)",
           "sidebar-accent": "var(--color-pink-50)",
-          "sidebar-accent-foreground": "var(--color-pink-800)"
+          "sidebar-accent-foreground": "var(--color-pink-800)",
+          "primary-text": "var(--color-pink-700)"
         },
         "dark": {
           "primary": "var(--color-pink-400)",
@@ -452,7 +461,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "var(--color-pink-400)",
           "sidebar-accent": "color-mix(in srgb, var(--color-pink-400) 15%, var(--sidebar))",
-          "sidebar-accent-foreground": "var(--color-pink-400)"
+          "sidebar-accent-foreground": "var(--color-pink-400)",
+          "primary-text": "var(--color-pink-400)"
         }
       }
     },
@@ -471,7 +481,8 @@
           "sidebar-primary-foreground": "#FFFFFF",
           "sidebar-ring": "var(--color-green-800)",
           "sidebar-accent": "var(--color-green-50)",
-          "sidebar-accent-foreground": "var(--color-green-800)"
+          "sidebar-accent-foreground": "var(--color-green-800)",
+          "primary-text": "var(--color-green-800)"
         },
         "dark": {
           "primary": "var(--color-green-400)",
@@ -482,7 +493,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "var(--color-green-400)",
           "sidebar-accent": "color-mix(in srgb, var(--color-green-400) 15%, var(--sidebar))",
-          "sidebar-accent-foreground": "var(--color-green-400)"
+          "sidebar-accent-foreground": "var(--color-green-400)",
+          "primary-text": "var(--color-green-400)"
         }
       }
     },
@@ -501,7 +513,8 @@
           "sidebar-primary-foreground": "#FFFFFF",
           "sidebar-ring": "#694F40",
           "sidebar-accent": "#F6F3F1",
-          "sidebar-accent-foreground": "#46352D"
+          "sidebar-accent-foreground": "#46352D",
+          "primary-text": "#694F40"
         },
         "dark": {
           "primary": "#B9A08F",
@@ -512,7 +525,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "#B9A08F",
           "sidebar-accent": "color-mix(in srgb, #B9A08F 15%, var(--sidebar))",
-          "sidebar-accent-foreground": "#B9A08F"
+          "sidebar-accent-foreground": "#B9A08F",
+          "primary-text": "#B9A08F"
         }
       }
     },
@@ -531,7 +545,8 @@
           "sidebar-primary-foreground": "var(--foreground)",
           "sidebar-ring": "#E65100",
           "sidebar-accent": "#FFF3E0",
-          "sidebar-accent-foreground": "var(--foreground)"
+          "sidebar-accent-foreground": "var(--foreground)",
+          "primary-text": "#9A3412"
         },
         "dark": {
           "primary": "#FFA726",
@@ -542,7 +557,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "#FFA726",
           "sidebar-accent": "color-mix(in srgb, #FFA726 15%, var(--sidebar))",
-          "sidebar-accent-foreground": "#FFA726"
+          "sidebar-accent-foreground": "#FFA726",
+          "primary-text": "#FFA726"
         }
       }
     },
@@ -561,7 +577,8 @@
           "sidebar-primary-foreground": "var(--foreground)",
           "sidebar-ring": "var(--foreground)",
           "sidebar-accent": "#FFFDE7",
-          "sidebar-accent-foreground": "var(--foreground)"
+          "sidebar-accent-foreground": "var(--foreground)",
+          "primary-text": "#854D0E"
         },
         "dark": {
           "primary": "#FFEE58",
@@ -572,7 +589,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "#FFEE58",
           "sidebar-accent": "color-mix(in srgb, #FFEE58 15%, var(--sidebar))",
-          "sidebar-accent-foreground": "#FFEE58"
+          "sidebar-accent-foreground": "#FFEE58",
+          "primary-text": "#FFEE58"
         }
       }
     },
@@ -591,7 +609,8 @@
           "sidebar-primary-foreground": "#FFFFFF",
           "sidebar-ring": "#C40000",
           "sidebar-accent": "#FFF0F0",
-          "sidebar-accent-foreground": "#A80000"
+          "sidebar-accent-foreground": "#A80000",
+          "primary-text": "#C40000"
         },
         "dark": {
           "primary": "#FF8A8A",
@@ -602,7 +621,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "#FF8A8A",
           "sidebar-accent": "color-mix(in srgb, #FF8A8A 15%, var(--sidebar))",
-          "sidebar-accent-foreground": "#FF8A8A"
+          "sidebar-accent-foreground": "#FF8A8A",
+          "primary-text": "#FF8A8A"
         }
       }
     },
@@ -621,7 +641,8 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "var(--foreground)",
           "sidebar-accent": "color-mix(in srgb, var(--foreground) 8%, var(--sidebar))",
-          "sidebar-accent-foreground": "var(--foreground)"
+          "sidebar-accent-foreground": "var(--foreground)",
+          "primary-text": "var(--foreground)"
         },
         "dark": {
           "primary": "var(--foreground)",
@@ -632,9 +653,119 @@
           "sidebar-primary-foreground": "var(--background)",
           "sidebar-ring": "var(--foreground)",
           "sidebar-accent": "color-mix(in srgb, var(--foreground) 12%, var(--sidebar))",
-          "sidebar-accent-foreground": "var(--foreground)"
+          "sidebar-accent-foreground": "var(--foreground)",
+          "primary-text": "var(--foreground)"
         }
       }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "The shadcn Button with a solid 2px focus outline in the ring color, which holds 3:1 on every gray and accent. Replaces the shadcn button.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App shell",
+      "description": "A sidebar with the nav, a header with the sidebar toggle, a title and an actions slot, and the content area.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sidebar",
+        "separator",
+        "@pino/button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/app-shell.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:block",
+      "title": "Page header",
+      "description": "The page title, an optional description, and an actions slot.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/page-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:block",
+      "title": "Stat card",
+      "description": "A label, a value, an optional change badge, and an optional hint, on one card.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "card",
+        "@reui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/stat-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:block",
+      "title": "Empty state",
+      "description": "An icon, a title, a body, and an optional action, for a list with nothing in it yet.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "empty"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/empty-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "error-state",
+      "type": "registry:block",
+      "title": "Error state",
+      "description": "An icon, a title, a body, and a required fix action such as Retry. The type does not allow an error with no action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "empty"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/error-state.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

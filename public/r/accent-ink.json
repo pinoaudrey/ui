@@ -13,7 +13,8 @@
       "sidebar-primary-foreground": "var(--background)",
       "sidebar-ring": "var(--foreground)",
       "sidebar-accent": "color-mix(in srgb, var(--foreground) 8%, var(--sidebar))",
-      "sidebar-accent-foreground": "var(--foreground)"
+      "sidebar-accent-foreground": "var(--foreground)",
+      "primary-text": "var(--foreground)"
     },
     "dark": {
       "primary": "var(--foreground)",
@@ -24,7 +25,8 @@
       "sidebar-primary-foreground": "var(--background)",
       "sidebar-ring": "var(--foreground)",
       "sidebar-accent": "color-mix(in srgb, var(--foreground) 12%, var(--sidebar))",
-      "sidebar-accent-foreground": "var(--foreground)"
+      "sidebar-accent-foreground": "var(--foreground)",
+      "primary-text": "var(--foreground)"
     }
   },
   "type": "registry:theme"

@@ -13,7 +13,8 @@
       "sidebar-primary-foreground": "#FFFFFF",
       "sidebar-ring": "var(--color-pink-700)",
       "sidebar-accent": "var(--color-pink-50)",
-      "sidebar-accent-foreground": "var(--color-pink-800)"
+      "sidebar-accent-foreground": "var(--color-pink-800)",
+      "primary-text": "var(--color-pink-700)"
     },
     "dark": {
       "primary": "var(--color-pink-400)",
@@ -24,7 +25,8 @@
       "sidebar-primary-foreground": "var(--background)",
       "sidebar-ring": "var(--color-pink-400)",
       "sidebar-accent": "color-mix(in srgb, var(--color-pink-400) 15%, var(--sidebar))",
-      "sidebar-accent-foreground": "var(--color-pink-400)"
+      "sidebar-accent-foreground": "var(--color-pink-400)",
+      "primary-text": "var(--color-pink-400)"
     }
   },
   "type": "registry:theme"

@@ -218,6 +218,7 @@ html[data-accent="blue"]:not(.dark) {
   --sidebar-ring: var(--color-blue-700);
   --sidebar-accent: var(--color-blue-50);
   --sidebar-accent-foreground: var(--color-blue-800);
+  --primary-text: var(--color-blue-700);
 }
 
 html.dark[data-accent="blue"] {
@@ -230,6 +231,7 @@ html.dark[data-accent="blue"] {
   --sidebar-ring: var(--color-blue-400);
   --sidebar-accent: color-mix(in srgb, var(--color-blue-400) 15%, var(--sidebar));
   --sidebar-accent-foreground: var(--color-blue-400);
+  --primary-text: var(--color-blue-400);
 }
 
 html[data-accent="sky"]:not(.dark) {
@@ -242,6 +244,7 @@ html[data-accent="sky"]:not(.dark) {
   --sidebar-ring: var(--color-sky-800);
   --sidebar-accent: var(--color-sky-50);
   --sidebar-accent-foreground: var(--color-sky-800);
+  --primary-text: var(--color-sky-800);
 }
 
 html.dark[data-accent="sky"] {
@@ -254,6 +257,7 @@ html.dark[data-accent="sky"] {
   --sidebar-ring: var(--color-sky-400);
   --sidebar-accent: color-mix(in srgb, var(--color-sky-400) 15%, var(--sidebar));
   --sidebar-accent-foreground: var(--color-sky-400);
+  --primary-text: var(--color-sky-400);
 }
 
 html[data-accent="violet"]:not(.dark) {
@@ -266,6 +270,7 @@ html[data-accent="violet"]:not(.dark) {
   --sidebar-ring: var(--color-violet-700);
   --sidebar-accent: var(--color-violet-50);
   --sidebar-accent-foreground: var(--color-violet-800);
+  --primary-text: var(--color-violet-700);
 }
 
 html.dark[data-accent="violet"] {
@@ -278,6 +283,7 @@ html.dark[data-accent="violet"] {
   --sidebar-ring: var(--color-violet-400);
   --sidebar-accent: color-mix(in srgb, var(--color-violet-400) 15%, var(--sidebar));
   --sidebar-accent-foreground: var(--color-violet-400);
+  --primary-text: var(--color-violet-400);
 }
 
 html[data-accent="pink"]:not(.dark) {
@@ -290,6 +296,7 @@ html[data-accent="pink"]:not(.dark) {
   --sidebar-ring: var(--color-pink-700);
   --sidebar-accent: var(--color-pink-50);
   --sidebar-accent-foreground: var(--color-pink-800);
+  --primary-text: var(--color-pink-700);
 }
 
 html.dark[data-accent="pink"] {
@@ -302,6 +309,7 @@ html.dark[data-accent="pink"] {
   --sidebar-ring: var(--color-pink-400);
   --sidebar-accent: color-mix(in srgb, var(--color-pink-400) 15%, var(--sidebar));
   --sidebar-accent-foreground: var(--color-pink-400);
+  --primary-text: var(--color-pink-400);
 }
 
 html[data-accent="forest"]:not(.dark) {
@@ -314,6 +322,7 @@ html[data-accent="forest"]:not(.dark) {
   --sidebar-ring: var(--color-green-800);
   --sidebar-accent: var(--color-green-50);
   --sidebar-accent-foreground: var(--color-green-800);
+  --primary-text: var(--color-green-800);
 }
 
 html.dark[data-accent="forest"] {
@@ -326,6 +335,7 @@ html.dark[data-accent="forest"] {
   --sidebar-ring: var(--color-green-400);
   --sidebar-accent: color-mix(in srgb, var(--color-green-400) 15%, var(--sidebar));
   --sidebar-accent-foreground: var(--color-green-400);
+  --primary-text: var(--color-green-400);
 }
 
 html[data-accent="coffee"]:not(.dark) {
@@ -338,6 +348,7 @@ html[data-accent="coffee"]:not(.dark) {
   --sidebar-ring: #694F40;
   --sidebar-accent: #F6F3F1;
   --sidebar-accent-foreground: #46352D;
+  --primary-text: #694F40;
 }
 
 html.dark[data-accent="coffee"] {
@@ -350,6 +361,7 @@ html.dark[data-accent="coffee"] {
   --sidebar-ring: #B9A08F;
   --sidebar-accent: color-mix(in srgb, #B9A08F 15%, var(--sidebar));
   --sidebar-accent-foreground: #B9A08F;
+  --primary-text: #B9A08F;
 }
 
 html[data-accent="orange"]:not(.dark) {
@@ -362,6 +374,7 @@ html[data-accent="orange"]:not(.dark) {
   --sidebar-ring: #E65100;
   --sidebar-accent: #FFF3E0;
   --sidebar-accent-foreground: var(--foreground);
+  --primary-text: #9A3412;
 }
 
 html.dark[data-accent="orange"] {
@@ -374,6 +387,7 @@ html.dark[data-accent="orange"] {
   --sidebar-ring: #FFA726;
   --sidebar-accent: color-mix(in srgb, #FFA726 15%, var(--sidebar));
   --sidebar-accent-foreground: #FFA726;
+  --primary-text: #FFA726;
 }
 
 html[data-accent="yellow"]:not(.dark) {
@@ -386,6 +400,7 @@ html[data-accent="yellow"]:not(.dark) {
   --sidebar-ring: var(--foreground);
   --sidebar-accent: #FFFDE7;
   --sidebar-accent-foreground: var(--foreground);
+  --primary-text: #854D0E;
 }
 
 html.dark[data-accent="yellow"] {
@@ -398,6 +413,7 @@ html.dark[data-accent="yellow"] {
   --sidebar-ring: #FFEE58;
   --sidebar-accent: color-mix(in srgb, #FFEE58 15%, var(--sidebar));
   --sidebar-accent-foreground: #FFEE58;
+  --primary-text: #FFEE58;
 }
 
 html[data-accent="red"]:not(.dark) {
@@ -410,6 +426,7 @@ html[data-accent="red"]:not(.dark) {
   --sidebar-ring: #C40000;
   --sidebar-accent: #FFF0F0;
   --sidebar-accent-foreground: #A80000;
+  --primary-text: #C40000;
 }
 
 html.dark[data-accent="red"] {
@@ -422,6 +439,7 @@ html.dark[data-accent="red"] {
   --sidebar-ring: #FF8A8A;
   --sidebar-accent: color-mix(in srgb, #FF8A8A 15%, var(--sidebar));
   --sidebar-accent-foreground: #FF8A8A;
+  --primary-text: #FF8A8A;
 }
 
 html[data-accent="ink"]:not(.dark) {
@@ -434,6 +452,7 @@ html[data-accent="ink"]:not(.dark) {
   --sidebar-ring: var(--foreground);
   --sidebar-accent: color-mix(in srgb, var(--foreground) 8%, var(--sidebar));
   --sidebar-accent-foreground: var(--foreground);
+  --primary-text: var(--foreground);
 }
 
 html.dark[data-accent="ink"] {
@@ -446,4 +465,5 @@ html.dark[data-accent="ink"] {
   --sidebar-ring: var(--foreground);
   --sidebar-accent: color-mix(in srgb, var(--foreground) 12%, var(--sidebar));
   --sidebar-accent-foreground: var(--foreground);
+  --primary-text: var(--foreground);
 }

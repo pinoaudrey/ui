@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty state",
+  "description": "An icon, a title, a body, and an optional action, for a list with nothing in it yet.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "empty"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/empty-state.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport type { LucideIcon } from \"lucide-react\"\n\nimport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from \"@/components/ui/empty\"\n\nexport interface EmptyStateProps {\n  icon: LucideIcon\n  title: ReactNode\n  description?: ReactNode\n  action?: ReactNode\n  className?: string\n}\n\nexport function EmptyState({ icon: Icon, title, description, action, className }: EmptyStateProps) {\n  return (\n    <Empty className={className}>\n      <EmptyHeader>\n        <EmptyMedia variant=\"icon\">\n          <Icon aria-hidden />\n        </EmptyMedia>\n        <EmptyTitle>{title}</EmptyTitle>\n        {description && <EmptyDescription>{description}</EmptyDescription>}\n      </EmptyHeader>\n      {action && <EmptyContent>{action}</EmptyContent>}\n    </Empty>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

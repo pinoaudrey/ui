@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "error-state",
+  "title": "Error state",
+  "description": "An icon, a title, a body, and a required fix action such as Retry. The type does not allow an error with no action.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "empty"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/error-state.tsx",
+      "content": "import type { ReactElement, ReactNode } from \"react\"\nimport { TriangleAlertIcon, type LucideIcon } from \"lucide-react\"\n\nimport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from \"@/components/ui/empty\"\n\nexport interface ErrorStateProps {\n  title: ReactNode\n  /** What went wrong and what the action does. */\n  description: ReactNode\n  /** The fix, for example a Retry button. Every problem message carries its fix, so it is required and cannot be null. */\n  action: ReactElement\n  secondaryAction?: ReactElement\n  icon?: LucideIcon\n  className?: string\n}\n\nexport function ErrorState({\n  title,\n  description,\n  action,\n  secondaryAction,\n  icon: Icon = TriangleAlertIcon,\n  className,\n}: ErrorStateProps) {\n  return (\n    <Empty role=\"alert\" className={className}>\n      <EmptyHeader>\n        <EmptyMedia variant=\"icon\" className=\"bg-destructive/10 text-destructive dark:bg-destructive/20\">\n          <Icon aria-hidden />\n        </EmptyMedia>\n        <EmptyTitle>{title}</EmptyTitle>\n        <EmptyDescription>{description}</EmptyDescription>\n      </EmptyHeader>\n      <EmptyContent className=\"flex-row flex-wrap justify-center\">\n        {action}\n        {secondaryAction}\n      </EmptyContent>\n    </Empty>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

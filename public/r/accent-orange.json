@@ -13,7 +13,8 @@
       "sidebar-primary-foreground": "var(--foreground)",
       "sidebar-ring": "#E65100",
       "sidebar-accent": "#FFF3E0",
-      "sidebar-accent-foreground": "var(--foreground)"
+      "sidebar-accent-foreground": "var(--foreground)",
+      "primary-text": "#9A3412"
     },
     "dark": {
       "primary": "#FFA726",
@@ -24,7 +25,8 @@
       "sidebar-primary-foreground": "var(--background)",
       "sidebar-ring": "#FFA726",
       "sidebar-accent": "color-mix(in srgb, #FFA726 15%, var(--sidebar))",
-      "sidebar-accent-foreground": "#FFA726"
+      "sidebar-accent-foreground": "#FFA726",
+      "primary-text": "#FFA726"
     }
   },
   "type": "registry:theme"
