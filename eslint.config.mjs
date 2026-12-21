@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Each template is its own app with its own lint config.
+    "templates/**",
   ]),
   {
     // The shadcn CLI writes these files and overwrites them on each `shadcn add`.

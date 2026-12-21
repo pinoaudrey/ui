@@ -2,6 +2,16 @@
 
 The base design system for personal projects. It is a shadcn registry with the base tokens, four gray scales, and ten accents. It also has five form controls with a 3:1 focus outline, an Empty, and five layout blocks. A showcase page shows them on real ReUI components.
 
+## Start a new app
+
+Start every new app from the Next starter. It has the base, Zinc, Blue, the Button, Input, Empty, and the five blocks installed, with `@pino` pinned to a commit:
+
+```bash
+corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
+```
+
+`templates/next-starter/README.md` has the rest: change the accent or gray, add a block, bump the pin.
+
 ## Use it in an app
 
 1. Add the registry to the app's `components.json`. Pin `@pino` to a commit, so a push here never changes an app by surprise:
