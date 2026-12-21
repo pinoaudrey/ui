@@ -19,7 +19,13 @@ export const accents = {
   sky: { label: "Sky", hue: "sky", color: tw("sky") },
   violet: { label: "Violet", hue: "violet", color: tw("violet") },
   pink: { label: "Pink", hue: "pink", color: tw("pink") },
-  forest: { label: "Forest", hue: "green", color: tw("green") },
+  forest: {
+    label: "Forest",
+    hue: "green",
+    color: tw("green"),
+    // The green 400 stop is too bright for a button on a dark page. `mark` is for text, outlines, and soft surfaces.
+    dark: { button: "#15803D", mark: "#4CC381" },
+  },
   coffee: {
     label: "Coffee",
     color: ramp(["#F6F3F1", "#E9E1DC", "#D4C4B9", "#B9A08F", "#9C7D69", "#81624F", "#694F40", "#563F35", "#46352D", "#3A2C26"]),
@@ -70,6 +76,8 @@ export const darkButtonCandidates = [
   { stop: 400, text: "dark" },
   { stop: 300, text: "dark" },
 ]
+// An accent with its own `dark` colors skips the picker in dark mode. Its button has white text.
+export const ownDarkButton = { own: true, text: "light" }
 
 // The hover of the primary button, as a mix over the live --primary, so an app theme gets a hover of its own color.
 // It moves away from the text color, so the hover never lowers the text contrast.

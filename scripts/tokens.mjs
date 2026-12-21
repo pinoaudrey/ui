@@ -14,6 +14,7 @@ import {
   grays,
   lightButtonCandidates,
   lightTextStops,
+  ownDarkButton,
   pageColor,
   primaryHover,
   shared,
@@ -113,6 +114,8 @@ function contrast(fg, bg) {
   return (a + 0.05) / (b + 0.05)
 }
 
+const hoverFor = (pick) => (pick.text === "light" ? primaryHover.light : primaryHover.dark)
+
 function accentVars(name, picks) {
   const accent = accents[name]
   if (accent.mono) {
@@ -134,7 +137,8 @@ function accentVars(name, picks) {
   const c = accent.color
   const onColor = { light: { light: "#FFFFFF", dark: textColor }, dark: { light: "#FFFFFF", dark: "var(--background)" } }
   const lightPrimary = c(picks.light.stop)
-  const darkPrimary = c(picks.dark.stop)
+  const darkPrimary = accent.dark?.button ?? c(picks.dark.stop)
+  const darkMark = accent.dark?.mark ?? darkPrimary
   const softLight = c(50)
   const passesOnEveryGray = (text) =>
     Object.keys(grays).every((gray) => {
@@ -148,13 +152,13 @@ function accentVars(name, picks) {
       return contrast(parseColor(color, vars), parseColor(vars.background, vars)) >= MIN_NON_TEXT_CONTRAST
     })
   const lightMark = [lightPrimary, c(900)].find(visibleOnEveryPage) ?? textColor
-  const darkSoft = `color-mix(in srgb, ${darkPrimary} 15%, var(--sidebar))`
+  const darkSoft = `color-mix(in srgb, ${darkMark} 15%, var(--sidebar))`
   const lightText = pickText("light", lightPrimary, softLight, [
     ...(picks.light.text === "light" ? [lightPrimary] : []),
     ...lightTextStops.map(c),
     ...(accent.text ?? []),
   ])
-  const darkText = pickText("dark", darkPrimary, darkSoft, [darkPrimary, ...darkTextStops.map(c)])
+  const darkText = pickText("dark", darkPrimary, darkSoft, [darkMark, ...darkTextStops.map(c)])
   const colored = (primary, onPrimary, hover, mark, soft, softText, text) => ({
     primary,
     "primary-foreground": onPrimary,
@@ -169,8 +173,8 @@ function accentVars(name, picks) {
     "primary-text": text,
   })
   return {
-    light: colored(lightPrimary, onColor.light[picks.light.text], picks.light.text === "light" ? primaryHover.light : primaryHover.dark, lightMark, softLight, softText, lightText),
-    dark: colored(darkPrimary, onColor.dark[picks.dark.text], primaryHover.dark, darkPrimary, darkSoft, darkPrimary, darkText),
+    light: colored(lightPrimary, onColor.light[picks.light.text], hoverFor(picks.light), lightMark, softLight, softText, lightText),
+    dark: colored(darkPrimary, onColor.dark[picks.dark.text], hoverFor(picks.dark), darkMark, darkSoft, darkMark, darkText),
   }
 }
 
@@ -252,14 +256,16 @@ function contrastPairs(mode, vars) {
   return pairs
 }
 
+// A button color reads as text only when it stands out from the page: dark under white text in light mode, or
+// bright under dark text in dark mode.
 function primaryIsText(mode, pick) {
-  return !(mode === "light" && pick?.text === "dark")
+  return !pick || pick.text === mode
 }
 
 function failuresFor(accentName, mode, pick) {
   const failures = []
   let count = 0
-  const picks = { light: pick, dark: pick }
+  const picks = { light: lightButtonCandidates[0], dark: darkButtonCandidates[0], [mode]: pick }
   for (const gray of Object.keys(grays)) {
     for (const [label, fg, bg, min = MIN_CONTRAST] of contrastPairs(mode, modeVars(mode, gray, accentName, picks))) {
       if (!primaryIsText(mode, pick) && PRIMARY_TEXT_PAIRS.includes(label)) continue
@@ -271,6 +277,12 @@ function failuresFor(accentName, mode, pick) {
   return { failures, count }
 }
 
+function buttonCandidates(accent, mode) {
+  if (accent.mono) return [null]
+  if (mode === "light") return lightButtonCandidates
+  return accent.dark ? [ownDarkButton] : darkButtonCandidates
+}
+
 function pickButtonStops() {
   const picked = {}
   const failures = []
@@ -278,7 +290,7 @@ function pickButtonStops() {
   for (const name of Object.keys(accents)) {
     picked[name] = {}
     for (const mode of MODES) {
-      const candidates = accents[name].mono ? [null] : mode === "light" ? lightButtonCandidates : darkButtonCandidates
+      const candidates = buttonCandidates(accents[name], mode)
       let last
       for (const pick of candidates) {
         last = failuresFor(name, mode, pick)
@@ -297,7 +309,7 @@ function pickButtonStops() {
 }
 
 function describePick(pick) {
-  return pick ? `${pick.stop} with ${pick.text} text` : "foreground"
+  return pick ? `${pick.own ? "own color" : pick.stop} with ${pick.text} text` : "foreground"
 }
 
 const layerCss = (rules) =>
@@ -439,10 +451,13 @@ if (failures.length) {
     console.error(`tokens: ${accent} in ${mode} mode fails at every allowed button stop (${tried.join("; ")}).`)
     console.error(`  At ${tried.at(-1)}, ${list.length} pair(s) fail:`)
     for (const f of [...new Set(list)]) console.error(`    ${f}`)
+    console.error(
+      mode === "dark" && accents[accent].dark
+        ? `  Fix: change dark.button or dark.mark of ${accent} in registry/tokens.mjs.`
+        : `  Fix: change the color of ${accent} in registry/tokens.mjs, or add a candidate to ${mode}ButtonCandidates there.`
+    )
   }
-  console.error(
-    "Fix: change the color in registry/tokens.mjs, or add a candidate to lightButtonCandidates or darkButtonCandidates there. Then run `pnpm tokens` again."
-  )
+  console.error("Then run `pnpm tokens` again.")
   process.exit(1)
 }
 console.log(`tokens: every accent passes on every gray, light and dark (${count} checks: ${MIN_CONTRAST}:1 for text, ${MIN_NON_TEXT_CONTRAST}:1 for the focus rings and chart-1).`)
@@ -460,8 +475,8 @@ for (const [name, pick] of Object.entries(picked)) {
   console.log(`tokens: ${name} button = ${describePick(pick.light)} in light, ${describePick(pick.dark)} in dark`)
   const text = (mode) => `${accentVars(name, pick)[mode]["primary-text"]} (lowest ${lowestTextContrast(name, mode).toFixed(2)}:1)`
   console.log(`tokens:   ${name} primary-text = ${text("light")} in light, ${text("dark")} in dark`)
-  if (!primaryIsText("light", pick.light)) {
-    console.log(`tokens:   ${name} is too light for text in light mode. Not checked: ${PRIMARY_TEXT_PAIRS.join(", ")}.`)
+  for (const mode of MODES.filter((m) => !primaryIsText(m, pick[m]))) {
+    console.log(`tokens:   the ${name} button color is too faint for text in ${mode} mode. Not checked: ${PRIMARY_TEXT_PAIRS.join(", ")}.`)
     console.log(`tokens:   With ${name}, use text-primary-text, not text-primary, for text. The README section "Button shades" lists the uses to avoid.`)
   }
 }
