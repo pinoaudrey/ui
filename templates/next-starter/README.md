@@ -1,6 +1,6 @@
 # next-starter
 
-A Next app on the pino design system: Next 16, React 19, TypeScript strict, Tailwind v4, and the `@pino` registry. It comes with the base tokens, Zinc grays, the Blue accent, the pino Button, and the five layout blocks. A new app needs no registry fetch.
+A Next app on the pino design system: Next 16, React 19, TypeScript strict, Tailwind v4, and the `@pino` registry. It comes with the base tokens, Zinc grays, the Blue accent, the pino Button, Input, and Empty, and the five layout blocks. A new app needs no registry fetch.
 
 Run the shadcn commands below with plain `pnpm`, not `corepack pnpm`. The shadcn CLI runs `pnpm add` itself, and under corepack that nested `pnpm` cannot switch to the version that `package.json` pins. Plain `pnpm` needs a global pnpm. With corepack only, run `corepack enable pnpm` once.
 
@@ -64,7 +64,7 @@ The shadcn CLI can bring back two problems. The check finds the first one, and y
    Then run `corepack pnpm remove cn`.
 2. **A CSS variable that points at itself**, such as `--color-primary: var(--color-primary)` in the `@theme inline` block of `app/globals.css`. Find one with `git diff app/globals.css`, and delete that line.
 
-Install `@pino/app-shell` after `@pino/button`, or with `--overwrite`, so the pino Button wins over the shadcn Button.
+Do not add `--overwrite` to a `@reui` or shadcn item. It can put back the shadcn copy of a pino control, or replace the pino status colors.
 
 ## Bump the registry pin
 
@@ -77,13 +77,19 @@ Install `@pino/app-shell` after `@pino/button`, or with `--overwrite`, so the pi
    ```
 
 2. Replace the SHA in the `@pino` URL in `components.json`.
-3. Install the items again from the new commit. Put your own gray and accent in place of `gray-zinc` and `accent-blue`:
+3. Install the controls and the blocks again from the new commit:
 
    ```bash
-   pnpm exec shadcn add @pino/base @pino/gray-zinc @pino/accent-blue @pino/button @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state --overwrite -y
+   pnpm exec shadcn add @pino/button @pino/input @pino/empty @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state --overwrite -y
    ```
 
-4. Run `corepack pnpm check`, and do the two fixes in "Add a block or a component".
+4. Install the tokens last. The ReUI badge in `stat-card` brings its own status colors, and this step puts the pino colors back. Put your own gray and accent in place of `gray-zinc` and `accent-blue`:
+
+   ```bash
+   pnpm exec shadcn add @pino/base @pino/gray-zinc @pino/accent-blue --overwrite -y
+   ```
+
+5. Run `corepack pnpm check`, and do the two fixes in "Add a block or a component".
 
 ## Check
 
