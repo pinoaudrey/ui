@@ -62,11 +62,19 @@ Look for two problems:
    ```
 
    Then run `corepack pnpm remove cn`.
-2. **A component file that is not there.** `-y` does not answer the question "The file card.tsx already exists. Would you like to overwrite?". With no terminal (an agent or a script), the CLI stops there, writes no more files, and exits 0. Run `git status` and look for the new file. If it is not there, do one of these:
-   - For a `@pino` item, run the command again with `--overwrite`. With `@pino/app-shell`, also name `@pino/input`, because `sidebar` brings the shadcn Input.
-   - For a `@reui` or shadcn item, run the command in a terminal and answer `n` for each file that you want to keep.
+2. **A component file that the CLI did not write.** `-y` does not answer the question "The file card.tsx already exists. Would you like to overwrite?". With no terminal (an agent or a script), the CLI stops there and exits 0. It writes no more files and no CSS variables. A run that finishes prints how many files it created, updated, or skipped. If there is no such count, commit your work and run the same command with `--overwrite`:
 
-Do not add `--overwrite` to a `@reui` or shadcn item. It can put back the shadcn copy of a pino control. Do not name a token item (`@pino/base`, a gray, or an accent) and a `@reui` item in one command, with or without `--overwrite`. The ReUI colors then replace the pino status colors. A token item and a `@pino` block in one command are safe.
+   ```bash
+   pnpm exec shadcn add @reui/alert --overwrite -y
+   ```
+
+   This can put back the shadcn copy of a pino control. So install the controls again after it, and read `git diff` for your own edits. Name each pino control that the app has:
+
+   ```bash
+   pnpm exec shadcn add @pino/button @pino/input @pino/empty --overwrite -y
+   ```
+
+Do not name a token item (`@pino/base`, a gray, or an accent) and a `@reui` item in one command, with or without `--overwrite`. The ReUI colors then replace the pino status colors. A token item and a `@pino` block in one command are safe.
 
 ## Bump the registry pin
 
@@ -85,7 +93,8 @@ Do not add `--overwrite` to a `@reui` or shadcn item. It can put back the shadcn
    pnpm exec shadcn add @pino/base @pino/gray-zinc @pino/accent-blue @pino/button @pino/input @pino/empty @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state --overwrite -y
    ```
 
-4. Run `corepack pnpm check`, and fix the `cn` imports as in "Add a block or a component".
+4. If the app took an accent before the pin `cdcb1eb`, `app/globals.css` can have lines such as `--primary-foreground: var(--primary-foreground)` in `@theme inline`. Delete them once.
+5. Run `corepack pnpm check`, and fix the `cn` imports as in "Add a block or a component".
 
 ## Check
 

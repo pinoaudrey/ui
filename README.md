@@ -74,7 +74,7 @@ corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
 pnpm dlx shadcn@4.24.1 add @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state
 ```
 
-- With no terminal (an agent or a script), `shadcn add ... -y` can stop at "The file card.tsx already exists" and exit 0 with no block file written. `-y` does not answer that question. Look for the new file after each add. If it is not there, run the command again with `--overwrite`, and name `@pino/input` next to `@pino/app-shell`. In a terminal, answer the question.
+- With no terminal (an agent or a script), `shadcn add ... -y` can stop at "The file card.tsx already exists" and exit 0. `-y` does not answer that question, and the CLI then writes no more files and no CSS variables. A run that finishes prints how many files it created, updated, or skipped. If there is no such count, commit your work and run the command again with `--overwrite`. Then run the command of step 4 above again, so that the pino controls win. In a terminal, answer `n` for each pino control, such as `input.tsx`.
 - The CLI writes each block to `components/<name>.tsx` (for example `components/app-shell.tsx`). Import it from there.
 - `ErrorState` needs `action`, and the type is a `ReactElement`, so `null` and a missing action fail the typecheck. Every problem message carries its fix: give it a Retry button, or a link to the exact setting. `registry/checks/error-state-api.tsx` keeps this rule in the typecheck.
 - `AppShell` takes a `linkComponent` for the nav links. Pass Next's `Link` in a Next app. The default is a plain `a`.
