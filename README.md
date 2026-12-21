@@ -30,7 +30,7 @@ corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
 2. Install the base tokens. Add a gray scale and an accent only when you want to change the defaults (Zinc grays and the Blue accent).
 
    ```bash
-   pnpm dlx shadcn@latest add @pino/base @pino/gray-slate @pino/accent-violet
+   pnpm dlx shadcn@4.24.1 add @pino/base @pino/gray-slate @pino/accent-violet
    ```
 
    `@pino/base` also adds the `tw-animate-css` and `shadcn/tailwind.css` imports, their packages, and the page rules (see "What the base sets"). A second install adds nothing twice. In a new `create-next-app`, first delete everything in `app/globals.css` after the Tailwind import. Its default `body` and dark mode rules win over the tokens.
@@ -53,7 +53,7 @@ corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
 4. Install the pino controls. They replace the shadcn Button, Input, Select, Checkbox, and Toggle and give each a solid 2px focus outline (see "Focus outline"). `@pino/empty` replaces the shadcn Empty and draws its link hover in the accent text color:
 
    ```bash
-   pnpm dlx shadcn@latest add @pino/button @pino/input @pino/select @pino/checkbox @pino/toggle @pino/empty --overwrite
+   pnpm dlx shadcn@4.24.1 add @pino/button @pino/input @pino/select @pino/checkbox @pino/toggle @pino/empty --overwrite
    ```
 
    A later `shadcn add` of a shadcn part that needs one of these (for example `toggle-group` needs `toggle`) can put the shadcn copy back. Run the command above again after it.
@@ -71,9 +71,10 @@ corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
 | `@pino/error-state` | Icon, title, body, and a required fix action | `@pino/empty` |
 
 ```bash
-pnpm dlx shadcn@latest add @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state
+pnpm dlx shadcn@4.24.1 add @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state
 ```
 
+- With no terminal (an agent or a script), `shadcn add ... -y` can stop at "The file card.tsx already exists" and exit 0 with no block file written. `-y` does not answer that question. Look for the new file after each add. If it is not there, run the command again with `--overwrite`, and name `@pino/input` next to `@pino/app-shell`. In a terminal, answer the question.
 - The CLI writes each block to `components/<name>.tsx` (for example `components/app-shell.tsx`). Import it from there.
 - `ErrorState` needs `action`, and the type is a `ReactElement`, so `null` and a missing action fail the typecheck. Every problem message carries its fix: give it a Retry button, or a link to the exact setting. `registry/checks/error-state-api.tsx` keeps this rule in the typecheck.
 - `AppShell` takes a `linkComponent` for the nav links. Pass Next's `Link` in a Next app. The default is a plain `a`.
