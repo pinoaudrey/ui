@@ -26,7 +26,7 @@ Open `http://localhost:3000`. The example page is `app/page.tsx`. Light and dark
 pnpm exec shadcn add @pino/accent-violet --overwrite -y
 ```
 
-Accents: `blue`, `sky`, `violet`, `pink`, `forest`, `coffee`, `orange`, `yellow`, `red`, `ink`. The [registry README](https://github.com/pinoaudrey/ui#use-it-in-an-app) says what each one does.
+Accents: `blue`, `sky`, `violet`, `pink`, `forest`, `coffee`, `orange`, `yellow`, `red`, `ink`. The [registry README](https://github.com/pinoaudrey/ui#use-it-in-an-app) says what each one does. Some accents write a variable that points at itself: do item 2 of "Add a block or a component".
 
 ## Change the gray
 
@@ -64,7 +64,7 @@ The shadcn CLI can bring back two problems. The check finds the first one, and y
    Then run `corepack pnpm remove cn`.
 2. **A CSS variable that points at itself**, such as `--color-primary: var(--color-primary)` in the `@theme inline` block of `app/globals.css`. Find one with `git diff app/globals.css`, and delete that line.
 
-Do not add `--overwrite` to a `@reui` or shadcn item. It can put back the shadcn copy of a pino control, or replace the pino status colors.
+Do not add `--overwrite` to a `@reui` or shadcn item. It can put back the shadcn copy of a pino control. Do not put a token item (`@pino/base`, a gray, or an accent) in the same `--overwrite` command as a block or a `@reui` item. The ReUI badge then replaces the pino status colors.
 
 ## Bump the registry pin
 
@@ -83,7 +83,7 @@ Do not add `--overwrite` to a `@reui` or shadcn item. It can put back the shadcn
    pnpm exec shadcn add @pino/button @pino/input @pino/empty @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state --overwrite -y
    ```
 
-4. Install the tokens last. The ReUI badge in `stat-card` brings its own status colors, and this step puts the pino colors back. Put your own gray and accent in place of `gray-zinc` and `accent-blue`:
+4. Install the tokens in a separate command. In one command with `stat-card`, the ReUI badge replaces the pino status colors. Put your own gray and accent in place of `gray-zinc` and `accent-blue`:
 
    ```bash
    pnpm exec shadcn add @pino/base @pino/gray-zinc @pino/accent-blue --overwrite -y
