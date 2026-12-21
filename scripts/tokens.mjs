@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url"
 
 import {
   accents,
+  baseLayer,
   darkButtonCandidates,
   darkTextStops,
   defaultAccent,
@@ -13,8 +14,11 @@ import {
   grays,
   lightButtonCandidates,
   lightTextStops,
+  pageColor,
+  primaryHover,
   shared,
   statusVars,
+  textColor,
   theme,
 } from "../registry/tokens.mjs"
 import { items as componentItems } from "../registry/items.mjs"
@@ -63,9 +67,9 @@ function over(top, bottom, alpha = top.alpha) {
 
 function parseColor(value, vars = {}, seen = []) {
   const v = value.trim()
-  const tailwind = v.match(/^var\(--color-([a-z]+-\d+)\)$/)
+  const tailwind = v.match(/^var\(--color-([a-z]+-\d+|black|white)\)$/)
   if (tailwind) return parseColor(tailwindColor(tailwind[1]))
-  const token = v.match(/^var\(--([a-z0-9-]+)\)$/)
+  const token = v.match(/^var\(--([a-z0-9-]+)(?:,\s*var\(--color-[a-z]+-\d+\))?\)$/)
   if (token) {
     const name = token[1]
     if (seen.includes(name)) {
@@ -78,6 +82,8 @@ function parseColor(value, vars = {}, seen = []) {
   }
   const mix = v.match(/^color-mix\(in srgb,\s*(.+?)\s+([\d.]+)%,\s*(.+)\)$/)
   if (mix) return over(parseColor(mix[1], vars, seen), parseColor(mix[3], vars, seen), Number(mix[2]) / 100)
+  const short = v.match(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i)
+  if (short) return parseColor(`#${short.slice(1).map((d) => d + d).join("")}`)
   const hex = v.match(/^#([0-9a-f]{6})([0-9a-f]{2})?$/i)
   if (hex) {
     const n = parseInt(hex[1], 16)
@@ -111,21 +117,22 @@ function accentVars(name, picks) {
   const accent = accents[name]
   if (accent.mono) {
     const mono = (tint) => ({
-      primary: "var(--foreground)",
-      "primary-foreground": "var(--background)",
-      ring: "var(--foreground)",
-      "chart-1": "var(--foreground)",
-      "sidebar-primary": "var(--foreground)",
-      "sidebar-primary-foreground": "var(--background)",
-      "sidebar-ring": "var(--foreground)",
-      "sidebar-accent": `color-mix(in srgb, var(--foreground) ${tint}%, var(--sidebar))`,
-      "sidebar-accent-foreground": "var(--foreground)",
-      "primary-text": "var(--foreground)",
+      primary: textColor,
+      "primary-foreground": pageColor,
+      "primary-hover": primaryHover.mono,
+      ring: textColor,
+      "chart-1": textColor,
+      "sidebar-primary": textColor,
+      "sidebar-primary-foreground": pageColor,
+      "sidebar-ring": textColor,
+      "sidebar-accent": `color-mix(in srgb, ${textColor} ${tint}%, var(--sidebar))`,
+      "sidebar-accent-foreground": textColor,
+      "primary-text": textColor,
     })
     return { light: mono(8), dark: mono(12) }
   }
   const c = accent.color
-  const onColor = { light: { light: "#FFFFFF", dark: "var(--foreground)" }, dark: { light: "#FFFFFF", dark: "var(--background)" } }
+  const onColor = { light: { light: "#FFFFFF", dark: textColor }, dark: { light: "#FFFFFF", dark: "var(--background)" } }
   const lightPrimary = c(picks.light.stop)
   const darkPrimary = c(picks.dark.stop)
   const softLight = c(50)
@@ -134,13 +141,13 @@ function accentVars(name, picks) {
       const vars = { ...grayVars(gray).light, soft: softLight }
       return contrast(parseColor(text, vars), parseColor("var(--soft)", vars)) >= MIN_CONTRAST
     })
-  const softText = [c(800), c(900)].find(passesOnEveryGray) ?? "var(--foreground)"
+  const softText = [c(800), c(900)].find(passesOnEveryGray) ?? textColor
   const visibleOnEveryPage = (color) =>
     Object.keys(grays).every((gray) => {
       const vars = grayVars(gray).light
       return contrast(parseColor(color, vars), parseColor(vars.background, vars)) >= MIN_NON_TEXT_CONTRAST
     })
-  const lightMark = [lightPrimary, c(900)].find(visibleOnEveryPage) ?? "var(--foreground)"
+  const lightMark = [lightPrimary, c(900)].find(visibleOnEveryPage) ?? textColor
   const darkSoft = `color-mix(in srgb, ${darkPrimary} 15%, var(--sidebar))`
   const lightText = pickText("light", lightPrimary, softLight, [
     ...(picks.light.text === "light" ? [lightPrimary] : []),
@@ -148,9 +155,10 @@ function accentVars(name, picks) {
     ...(accent.text ?? []),
   ])
   const darkText = pickText("dark", darkPrimary, darkSoft, [darkPrimary, ...darkTextStops.map(c)])
-  const colored = (primary, onPrimary, mark, soft, softText, text) => ({
+  const colored = (primary, onPrimary, hover, mark, soft, softText, text) => ({
     primary,
     "primary-foreground": onPrimary,
+    "primary-hover": hover,
     ring: mark,
     "chart-1": mark,
     "sidebar-primary": primary,
@@ -161,8 +169,8 @@ function accentVars(name, picks) {
     "primary-text": text,
   })
   return {
-    light: colored(lightPrimary, onColor.light[picks.light.text], lightMark, softLight, softText, lightText),
-    dark: colored(darkPrimary, onColor.dark[picks.dark.text], darkPrimary, darkSoft, darkPrimary, darkText),
+    light: colored(lightPrimary, onColor.light[picks.light.text], picks.light.text === "light" ? primaryHover.light : primaryHover.dark, lightMark, softLight, softText, lightText),
+    dark: colored(darkPrimary, onColor.dark[picks.dark.text], primaryHover.dark, darkPrimary, darkSoft, darkPrimary, darkText),
   }
 }
 
@@ -181,7 +189,7 @@ function pickText(mode, primary, sidebarAccent, candidates) {
       const vars = { ...grayVars(gray)[mode], primary, "sidebar-accent": sidebarAccent }
       return primaryTextSurfaces(mode, vars).every(([, bg]) => contrast(parseColor(color, vars), bg) >= MIN_CONTRAST)
     })
-  return candidates.find(passes) ?? "var(--foreground)"
+  return candidates.find(passes) ?? textColor
 }
 
 function modeVars(mode, gray, accentName, picks) {
@@ -205,6 +213,8 @@ function contrastPairs(mode, vars) {
   }
   pairs.push(
     ["primary-foreground on primary", c("primary-foreground"), c("primary")],
+    ["primary button hover", c("primary-foreground"), c("primary-hover")],
+    ["invert-foreground on invert", c("invert-foreground"), c("invert")],
     ["primary text on background", c("primary"), c("background")],
     ["primary text on card", c("primary"), c("card")],
     ["secondary-foreground on secondary", c("secondary-foreground"), c("secondary")],
@@ -213,7 +223,7 @@ function contrastPairs(mode, vars) {
     ["sidebar-primary-foreground on sidebar-primary", c("sidebar-primary-foreground"), c("sidebar-primary")]
   )
   for (const surface of ["background", "card"]) {
-    pairs.push([`primary button hover on ${surface}`, c("primary-foreground"), tint("primary", 0.8, surface)])
+    pairs.push([`shadcn primary hover (80% fade) on ${surface}`, c("primary-foreground"), tint("primary", 0.8, surface)])
     pairs.push([`chart-1 on ${surface}`, c("chart-1"), c(surface), MIN_NON_TEXT_CONTRAST])
   }
   for (const surface of ["background", "card", "muted"]) {
@@ -290,6 +300,14 @@ function describePick(pick) {
   return pick ? `${pick.stop} with ${pick.text} text` : "foreground"
 }
 
+const layerCss = (rules) =>
+  Object.entries(rules)
+    .map(([selector, body]) => {
+      const lines = Object.entries(body).map(([k, v]) => (typeof v === "string" ? `    ${k}: ${v};` : `    ${k};`))
+      return `  ${selector} {\n${lines.join("\n")}\n  }`
+    })
+    .join("\n")
+
 const block = (selector, vars) =>
   `${selector} {\n${Object.entries(vars).map(([k, v]) => `  --${k}: ${v};`).join("\n")}\n}\n`
 
@@ -317,7 +335,7 @@ function baseCss(stops) {
     block("@theme inline", themeInline),
     block(":root", vars("light")),
     block(".dark", vars("dark")),
-    "@layer base {\n  * {\n    @apply border-border outline-ring;\n  }\n  body {\n    @apply bg-background text-foreground antialiased;\n  }\n  html {\n    @apply font-sans;\n  }\n  button:not(:disabled),\n  [role=\"button\"]:not(:disabled) {\n    cursor: pointer;\n  }\n}\n",
+    `@layer base {\n${layerCss(baseLayer)}\n}\n`,
   ].join("\n")
 }
 
@@ -347,7 +365,12 @@ function registryJson(stops) {
       light: modeVars("light", defaultGray, defaultAccent, stops[defaultAccent]),
       dark: modeVars("dark", defaultGray, defaultAccent, stops[defaultAccent]),
     },
-    css: { "@layer base": { "*": { "@apply border-border outline-ring": {} } } },
+    devDependencies: ["shadcn", "tw-animate-css"],
+    css: {
+      '@import "tw-animate-css"': {},
+      '@import "shadcn/tailwind.css"': {},
+      "@layer base": baseLayer,
+    },
   }
   const grayItems = Object.entries(grays).map(([name, { label }]) => ({
     name: `gray-${name}`,
@@ -369,6 +392,19 @@ function registryJson(stops) {
     homepage: "https://ui.audreyleepino.com",
     items: [base, ...grayItems, ...accentItems, ...componentItems],
   }
+}
+
+// The same test as the shadcn CLI uses on the light value (see textColor in registry/tokens.mjs).
+function assertCliSeesColors({ items }) {
+  const bad = items.flatMap((item) =>
+    Object.entries(item.cssVars?.light ?? {})
+      .filter(([key, value]) => key !== "radius" && !/^(#|rgb|hsl|oklch)|--color-/.test(value))
+      .map(([key, value]) => `${item.name}: --${key}: ${value}`)
+  )
+  if (!bad.length) return
+  console.error(`tokens: the shadcn CLI does not read these light values as colors, so an app gets no utility for them:\n  ${bad.join("\n  ")}`)
+  console.error("Fix: in registry/tokens.mjs or scripts/tokens.mjs, use textColor or pageColor, or another value that contains var(--color-...).")
+  process.exit(1)
 }
 
 function swatchClass(name, stops) {
@@ -430,10 +466,13 @@ for (const [name, pick] of Object.entries(picked)) {
   }
 }
 
+const registry = registryJson(picked)
+assertCliSeesColors(registry)
+
 const outputs = {
   "registry/base/globals.css": baseCss(picked),
   "app/palettes.css": switchCss(picked),
-  "registry.json": JSON.stringify(registryJson(picked), null, 2) + "\n",
+  "registry.json": JSON.stringify(registry, null, 2) + "\n",
   "lib/palettes.ts": optionsModule(picked),
 }
 

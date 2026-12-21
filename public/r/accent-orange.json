@@ -6,19 +6,21 @@
   "cssVars": {
     "light": {
       "primary": "#FF9800",
-      "primary-foreground": "var(--foreground)",
+      "primary-foreground": "var(--foreground, var(--color-zinc-900))",
+      "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
       "ring": "#E65100",
       "chart-1": "#E65100",
       "sidebar-primary": "#FF9800",
-      "sidebar-primary-foreground": "var(--foreground)",
+      "sidebar-primary-foreground": "var(--foreground, var(--color-zinc-900))",
       "sidebar-ring": "#E65100",
       "sidebar-accent": "#FFF3E0",
-      "sidebar-accent-foreground": "var(--foreground)",
+      "sidebar-accent-foreground": "var(--foreground, var(--color-zinc-900))",
       "primary-text": "#9A3412"
     },
     "dark": {
       "primary": "#FFA726",
       "primary-foreground": "var(--background)",
+      "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
       "ring": "#FFA726",
       "chart-1": "#FFA726",
       "sidebar-primary": "#FFA726",

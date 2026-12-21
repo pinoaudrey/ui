@@ -7,6 +7,7 @@
     "light": {
       "primary": "#C40000",
       "primary-foreground": "#FFFFFF",
+      "primary-hover": "color-mix(in srgb, var(--primary) 85%, var(--color-black))",
       "ring": "#C40000",
       "chart-1": "#C40000",
       "sidebar-primary": "#C40000",
@@ -19,6 +20,7 @@
     "dark": {
       "primary": "#FF8A8A",
       "primary-foreground": "var(--background)",
+      "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
       "ring": "#FF8A8A",
       "chart-1": "#FF8A8A",
       "sidebar-primary": "#FF8A8A",

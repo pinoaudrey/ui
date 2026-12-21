@@ -39,6 +39,7 @@
   --color-info-foreground: var(--info-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -84,8 +85,8 @@
   --sidebar: var(--color-zinc-100);
   --sidebar-foreground: var(--color-zinc-900);
   --sidebar-border: var(--color-zinc-200);
-  --invert: var(--color-zinc-900);
-  --invert-foreground: var(--color-zinc-50);
+  --invert: var(--foreground, var(--color-zinc-900));
+  --invert-foreground: var(--background, var(--color-zinc-50));
   --destructive: var(--color-red-800);
   --destructive-foreground: var(--color-red-900);
   --success: var(--color-green-500);
@@ -96,6 +97,7 @@
   --info-foreground: var(--color-sky-800);
   --primary: var(--color-blue-700);
   --primary-foreground: #FFFFFF;
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--color-black));
   --ring: var(--color-blue-700);
   --chart-1: var(--color-blue-700);
   --sidebar-primary: var(--color-blue-700);
@@ -128,8 +130,8 @@
   --sidebar: var(--color-zinc-900);
   --sidebar-foreground: var(--color-zinc-100);
   --sidebar-border: var(--color-zinc-800);
-  --invert: var(--color-zinc-700);
-  --invert-foreground: var(--color-zinc-50);
+  --invert: color-mix(in srgb, var(--foreground) 25%, var(--background));
+  --invert-foreground: var(--foreground);
   --destructive: var(--color-red-300);
   --destructive-foreground: var(--color-red-300);
   --success: var(--color-green-400);
@@ -140,6 +142,7 @@
   --info-foreground: var(--color-sky-400);
   --primary: var(--color-blue-400);
   --primary-foreground: var(--background);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: var(--color-blue-400);
   --chart-1: var(--color-blue-400);
   --sidebar-primary: var(--color-blue-400);
@@ -154,11 +157,11 @@
   * {
     @apply border-border outline-ring;
   }
-  body {
-    @apply bg-background text-foreground antialiased;
-  }
   html {
     @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

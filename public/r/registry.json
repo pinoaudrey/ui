@@ -40,8 +40,8 @@
           "sidebar": "var(--color-zinc-100)",
           "sidebar-foreground": "var(--color-zinc-900)",
           "sidebar-border": "var(--color-zinc-200)",
-          "invert": "var(--color-zinc-900)",
-          "invert-foreground": "var(--color-zinc-50)",
+          "invert": "var(--foreground, var(--color-zinc-900))",
+          "invert-foreground": "var(--background, var(--color-zinc-50))",
           "destructive": "var(--color-red-800)",
           "destructive-foreground": "var(--color-red-900)",
           "success": "var(--color-green-500)",
@@ -52,6 +52,7 @@
           "info-foreground": "var(--color-sky-800)",
           "primary": "var(--color-blue-700)",
           "primary-foreground": "#FFFFFF",
+          "primary-hover": "color-mix(in srgb, var(--primary) 85%, var(--color-black))",
           "ring": "var(--color-blue-700)",
           "chart-1": "var(--color-blue-700)",
           "sidebar-primary": "var(--color-blue-700)",
@@ -83,8 +84,8 @@
           "sidebar": "var(--color-zinc-900)",
           "sidebar-foreground": "var(--color-zinc-100)",
           "sidebar-border": "var(--color-zinc-800)",
-          "invert": "var(--color-zinc-700)",
-          "invert-foreground": "var(--color-zinc-50)",
+          "invert": "color-mix(in srgb, var(--foreground) 25%, var(--background))",
+          "invert-foreground": "var(--foreground)",
           "destructive": "var(--color-red-300)",
           "destructive-foreground": "var(--color-red-300)",
           "success": "var(--color-green-400)",
@@ -95,6 +96,7 @@
           "info-foreground": "var(--color-sky-400)",
           "primary": "var(--color-blue-400)",
           "primary-foreground": "var(--background)",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "var(--color-blue-400)",
           "chart-1": "var(--color-blue-400)",
           "sidebar-primary": "var(--color-blue-400)",
@@ -105,10 +107,25 @@
           "primary-text": "var(--color-blue-400)"
         }
       },
+      "devDependencies": [
+        "shadcn",
+        "tw-animate-css"
+      ],
       "css": {
+        "@import \"tw-animate-css\"": {},
+        "@import \"shadcn/tailwind.css\"": {},
         "@layer base": {
           "*": {
             "@apply border-border outline-ring": {}
+          },
+          "html": {
+            "@apply font-sans": {}
+          },
+          "body": {
+            "@apply bg-background text-foreground antialiased": {}
+          },
+          "button:not(:disabled),\n  [role=\"button\"]:not(:disabled)": {
+            "cursor": "pointer"
           }
         }
       }
@@ -140,9 +157,7 @@
           "chart-5": "var(--color-zinc-700)",
           "sidebar": "var(--color-zinc-100)",
           "sidebar-foreground": "var(--color-zinc-900)",
-          "sidebar-border": "var(--color-zinc-200)",
-          "invert": "var(--color-zinc-900)",
-          "invert-foreground": "var(--color-zinc-50)"
+          "sidebar-border": "var(--color-zinc-200)"
         },
         "dark": {
           "background": "var(--color-zinc-950)",
@@ -165,9 +180,7 @@
           "chart-5": "var(--color-zinc-300)",
           "sidebar": "var(--color-zinc-900)",
           "sidebar-foreground": "var(--color-zinc-100)",
-          "sidebar-border": "var(--color-zinc-800)",
-          "invert": "var(--color-zinc-700)",
-          "invert-foreground": "var(--color-zinc-50)"
+          "sidebar-border": "var(--color-zinc-800)"
         }
       }
     },
@@ -198,9 +211,7 @@
           "chart-5": "var(--color-neutral-700)",
           "sidebar": "var(--color-neutral-100)",
           "sidebar-foreground": "var(--color-neutral-900)",
-          "sidebar-border": "var(--color-neutral-200)",
-          "invert": "var(--color-neutral-900)",
-          "invert-foreground": "var(--color-neutral-50)"
+          "sidebar-border": "var(--color-neutral-200)"
         },
         "dark": {
           "background": "var(--color-neutral-950)",
@@ -223,9 +234,7 @@
           "chart-5": "var(--color-neutral-300)",
           "sidebar": "var(--color-neutral-900)",
           "sidebar-foreground": "var(--color-neutral-100)",
-          "sidebar-border": "var(--color-neutral-800)",
-          "invert": "var(--color-neutral-700)",
-          "invert-foreground": "var(--color-neutral-50)"
+          "sidebar-border": "var(--color-neutral-800)"
         }
       }
     },
@@ -256,9 +265,7 @@
           "chart-5": "var(--color-slate-700)",
           "sidebar": "var(--color-slate-100)",
           "sidebar-foreground": "var(--color-slate-900)",
-          "sidebar-border": "var(--color-slate-200)",
-          "invert": "var(--color-slate-900)",
-          "invert-foreground": "var(--color-slate-50)"
+          "sidebar-border": "var(--color-slate-200)"
         },
         "dark": {
           "background": "var(--color-slate-950)",
@@ -281,9 +288,7 @@
           "chart-5": "var(--color-slate-300)",
           "sidebar": "var(--color-slate-900)",
           "sidebar-foreground": "var(--color-slate-100)",
-          "sidebar-border": "var(--color-slate-800)",
-          "invert": "var(--color-slate-700)",
-          "invert-foreground": "var(--color-slate-50)"
+          "sidebar-border": "var(--color-slate-800)"
         }
       }
     },
@@ -314,9 +319,7 @@
           "chart-5": "var(--color-gray-700)",
           "sidebar": "var(--color-gray-100)",
           "sidebar-foreground": "var(--color-gray-900)",
-          "sidebar-border": "var(--color-gray-200)",
-          "invert": "var(--color-gray-900)",
-          "invert-foreground": "var(--color-gray-50)"
+          "sidebar-border": "var(--color-gray-200)"
         },
         "dark": {
           "background": "var(--color-gray-950)",
@@ -339,9 +342,7 @@
           "chart-5": "var(--color-gray-300)",
           "sidebar": "var(--color-gray-900)",
           "sidebar-foreground": "var(--color-gray-100)",
-          "sidebar-border": "var(--color-gray-800)",
-          "invert": "var(--color-gray-700)",
-          "invert-foreground": "var(--color-gray-50)"
+          "sidebar-border": "var(--color-gray-800)"
         }
       }
     },
@@ -354,6 +355,7 @@
         "light": {
           "primary": "var(--color-blue-700)",
           "primary-foreground": "#FFFFFF",
+          "primary-hover": "color-mix(in srgb, var(--primary) 85%, var(--color-black))",
           "ring": "var(--color-blue-700)",
           "chart-1": "var(--color-blue-700)",
           "sidebar-primary": "var(--color-blue-700)",
@@ -366,6 +368,7 @@
         "dark": {
           "primary": "var(--color-blue-400)",
           "primary-foreground": "var(--background)",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "var(--color-blue-400)",
           "chart-1": "var(--color-blue-400)",
           "sidebar-primary": "var(--color-blue-400)",
@@ -386,6 +389,7 @@
         "light": {
           "primary": "var(--color-sky-800)",
           "primary-foreground": "#FFFFFF",
+          "primary-hover": "color-mix(in srgb, var(--primary) 85%, var(--color-black))",
           "ring": "var(--color-sky-800)",
           "chart-1": "var(--color-sky-800)",
           "sidebar-primary": "var(--color-sky-800)",
@@ -398,6 +402,7 @@
         "dark": {
           "primary": "var(--color-sky-400)",
           "primary-foreground": "var(--background)",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "var(--color-sky-400)",
           "chart-1": "var(--color-sky-400)",
           "sidebar-primary": "var(--color-sky-400)",
@@ -418,6 +423,7 @@
         "light": {
           "primary": "var(--color-violet-700)",
           "primary-foreground": "#FFFFFF",
+          "primary-hover": "color-mix(in srgb, var(--primary) 85%, var(--color-black))",
           "ring": "var(--color-violet-700)",
           "chart-1": "var(--color-violet-700)",
           "sidebar-primary": "var(--color-violet-700)",
@@ -430,6 +436,7 @@
         "dark": {
           "primary": "var(--color-violet-400)",
           "primary-foreground": "var(--background)",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "var(--color-violet-400)",
           "chart-1": "var(--color-violet-400)",
           "sidebar-primary": "var(--color-violet-400)",
@@ -450,6 +457,7 @@
         "light": {
           "primary": "var(--color-pink-700)",
           "primary-foreground": "#FFFFFF",
+          "primary-hover": "color-mix(in srgb, var(--primary) 85%, var(--color-black))",
           "ring": "var(--color-pink-700)",
           "chart-1": "var(--color-pink-700)",
           "sidebar-primary": "var(--color-pink-700)",
@@ -462,6 +470,7 @@
         "dark": {
           "primary": "var(--color-pink-400)",
           "primary-foreground": "var(--background)",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "var(--color-pink-400)",
           "chart-1": "var(--color-pink-400)",
           "sidebar-primary": "var(--color-pink-400)",
@@ -482,6 +491,7 @@
         "light": {
           "primary": "var(--color-green-800)",
           "primary-foreground": "#FFFFFF",
+          "primary-hover": "color-mix(in srgb, var(--primary) 85%, var(--color-black))",
           "ring": "var(--color-green-800)",
           "chart-1": "var(--color-green-800)",
           "sidebar-primary": "var(--color-green-800)",
@@ -494,6 +504,7 @@
         "dark": {
           "primary": "var(--color-green-400)",
           "primary-foreground": "var(--background)",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "var(--color-green-400)",
           "chart-1": "var(--color-green-400)",
           "sidebar-primary": "var(--color-green-400)",
@@ -514,6 +525,7 @@
         "light": {
           "primary": "#694F40",
           "primary-foreground": "#FFFFFF",
+          "primary-hover": "color-mix(in srgb, var(--primary) 85%, var(--color-black))",
           "ring": "#694F40",
           "chart-1": "#694F40",
           "sidebar-primary": "#694F40",
@@ -526,6 +538,7 @@
         "dark": {
           "primary": "#B9A08F",
           "primary-foreground": "var(--background)",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "#B9A08F",
           "chart-1": "#B9A08F",
           "sidebar-primary": "#B9A08F",
@@ -545,19 +558,21 @@
       "cssVars": {
         "light": {
           "primary": "#FF9800",
-          "primary-foreground": "var(--foreground)",
+          "primary-foreground": "var(--foreground, var(--color-zinc-900))",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "#E65100",
           "chart-1": "#E65100",
           "sidebar-primary": "#FF9800",
-          "sidebar-primary-foreground": "var(--foreground)",
+          "sidebar-primary-foreground": "var(--foreground, var(--color-zinc-900))",
           "sidebar-ring": "#E65100",
           "sidebar-accent": "#FFF3E0",
-          "sidebar-accent-foreground": "var(--foreground)",
+          "sidebar-accent-foreground": "var(--foreground, var(--color-zinc-900))",
           "primary-text": "#9A3412"
         },
         "dark": {
           "primary": "#FFA726",
           "primary-foreground": "var(--background)",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "#FFA726",
           "chart-1": "#FFA726",
           "sidebar-primary": "#FFA726",
@@ -577,19 +592,21 @@
       "cssVars": {
         "light": {
           "primary": "#FFEB3B",
-          "primary-foreground": "var(--foreground)",
-          "ring": "var(--foreground)",
-          "chart-1": "var(--foreground)",
+          "primary-foreground": "var(--foreground, var(--color-zinc-900))",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
+          "ring": "var(--foreground, var(--color-zinc-900))",
+          "chart-1": "var(--foreground, var(--color-zinc-900))",
           "sidebar-primary": "#FFEB3B",
-          "sidebar-primary-foreground": "var(--foreground)",
-          "sidebar-ring": "var(--foreground)",
+          "sidebar-primary-foreground": "var(--foreground, var(--color-zinc-900))",
+          "sidebar-ring": "var(--foreground, var(--color-zinc-900))",
           "sidebar-accent": "#FFFDE7",
-          "sidebar-accent-foreground": "var(--foreground)",
+          "sidebar-accent-foreground": "var(--foreground, var(--color-zinc-900))",
           "primary-text": "#854D0E"
         },
         "dark": {
           "primary": "#FFEE58",
           "primary-foreground": "var(--background)",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "#FFEE58",
           "chart-1": "#FFEE58",
           "sidebar-primary": "#FFEE58",
@@ -610,6 +627,7 @@
         "light": {
           "primary": "#C40000",
           "primary-foreground": "#FFFFFF",
+          "primary-hover": "color-mix(in srgb, var(--primary) 85%, var(--color-black))",
           "ring": "#C40000",
           "chart-1": "#C40000",
           "sidebar-primary": "#C40000",
@@ -622,6 +640,7 @@
         "dark": {
           "primary": "#FF8A8A",
           "primary-foreground": "var(--background)",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
           "ring": "#FF8A8A",
           "chart-1": "#FF8A8A",
           "sidebar-primary": "#FF8A8A",
@@ -640,28 +659,30 @@
       "description": "Sets the accent colors to Ink. Install after @pino/base.",
       "cssVars": {
         "light": {
-          "primary": "var(--foreground)",
-          "primary-foreground": "var(--background)",
-          "ring": "var(--foreground)",
-          "chart-1": "var(--foreground)",
-          "sidebar-primary": "var(--foreground)",
-          "sidebar-primary-foreground": "var(--background)",
-          "sidebar-ring": "var(--foreground)",
-          "sidebar-accent": "color-mix(in srgb, var(--foreground) 8%, var(--sidebar))",
-          "sidebar-accent-foreground": "var(--foreground)",
-          "primary-text": "var(--foreground)"
+          "primary": "var(--foreground, var(--color-zinc-900))",
+          "primary-foreground": "var(--background, var(--color-zinc-50))",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--background, var(--color-zinc-50)))",
+          "ring": "var(--foreground, var(--color-zinc-900))",
+          "chart-1": "var(--foreground, var(--color-zinc-900))",
+          "sidebar-primary": "var(--foreground, var(--color-zinc-900))",
+          "sidebar-primary-foreground": "var(--background, var(--color-zinc-50))",
+          "sidebar-ring": "var(--foreground, var(--color-zinc-900))",
+          "sidebar-accent": "color-mix(in srgb, var(--foreground, var(--color-zinc-900)) 8%, var(--sidebar))",
+          "sidebar-accent-foreground": "var(--foreground, var(--color-zinc-900))",
+          "primary-text": "var(--foreground, var(--color-zinc-900))"
         },
         "dark": {
-          "primary": "var(--foreground)",
-          "primary-foreground": "var(--background)",
-          "ring": "var(--foreground)",
-          "chart-1": "var(--foreground)",
-          "sidebar-primary": "var(--foreground)",
-          "sidebar-primary-foreground": "var(--background)",
-          "sidebar-ring": "var(--foreground)",
-          "sidebar-accent": "color-mix(in srgb, var(--foreground) 12%, var(--sidebar))",
-          "sidebar-accent-foreground": "var(--foreground)",
-          "primary-text": "var(--foreground)"
+          "primary": "var(--foreground, var(--color-zinc-900))",
+          "primary-foreground": "var(--background, var(--color-zinc-50))",
+          "primary-hover": "color-mix(in srgb, var(--primary) 80%, var(--background, var(--color-zinc-50)))",
+          "ring": "var(--foreground, var(--color-zinc-900))",
+          "chart-1": "var(--foreground, var(--color-zinc-900))",
+          "sidebar-primary": "var(--foreground, var(--color-zinc-900))",
+          "sidebar-primary-foreground": "var(--background, var(--color-zinc-50))",
+          "sidebar-ring": "var(--foreground, var(--color-zinc-900))",
+          "sidebar-accent": "color-mix(in srgb, var(--foreground, var(--color-zinc-900)) 12%, var(--sidebar))",
+          "sidebar-accent-foreground": "var(--foreground, var(--color-zinc-900))",
+          "primary-text": "var(--foreground, var(--color-zinc-900))"
         }
       }
     },
@@ -824,6 +845,32 @@
         "card",
         "@reui/badge"
       ],
+      "cssVars": {
+        "light": {
+          "invert": "var(--foreground, var(--color-zinc-900))",
+          "invert-foreground": "var(--background, var(--color-zinc-50))",
+          "destructive": "var(--color-red-800)",
+          "destructive-foreground": "var(--color-red-900)",
+          "success": "var(--color-green-500)",
+          "success-foreground": "var(--color-green-800)",
+          "warning": "var(--color-amber-500)",
+          "warning-foreground": "var(--color-amber-800)",
+          "info": "var(--color-sky-500)",
+          "info-foreground": "var(--color-sky-800)"
+        },
+        "dark": {
+          "invert": "color-mix(in srgb, var(--foreground) 25%, var(--background))",
+          "invert-foreground": "var(--foreground)",
+          "destructive": "var(--color-red-300)",
+          "destructive-foreground": "var(--color-red-300)",
+          "success": "var(--color-green-400)",
+          "success-foreground": "var(--color-green-400)",
+          "warning": "var(--color-amber-400)",
+          "warning-foreground": "var(--color-amber-400)",
+          "info": "var(--color-sky-400)",
+          "info-foreground": "var(--color-sky-400)"
+        }
+      },
       "files": [
         {
           "path": "registry/blocks/stat-card.tsx",

@@ -1,3 +1,8 @@
+// The shadcn CLI makes a color utility only for a light value that starts with a color or contains `--color-`.
+// For any other value it writes a variable that points at itself. The fallback keeps these two on the right side of that test.
+export const textColor = "var(--foreground, var(--color-zinc-900))"
+export const pageColor = "var(--background, var(--color-zinc-50))"
+
 const tw = (hue) => (stop) => `var(--color-${hue}-${stop})`
 
 const ramp = (hexes) => {
@@ -66,6 +71,22 @@ export const darkButtonCandidates = [
   { stop: 300, text: "dark" },
 ]
 
+// The hover of the primary button, as a mix over the live --primary, so an app theme gets a hover of its own color.
+// It moves away from the text color, so the hover never lowers the text contrast.
+export const primaryHover = {
+  light: "color-mix(in srgb, var(--primary) 85%, var(--color-black))",
+  dark: "color-mix(in srgb, var(--primary) 80%, var(--color-white))",
+  mono: `color-mix(in srgb, var(--primary) 80%, ${pageColor})`,
+}
+
+export const baseLayer = {
+  "*": { "@apply border-border outline-ring": {} },
+  html: { "@apply font-sans": {} },
+  body: { "@apply bg-background text-foreground antialiased": {} },
+  // The CLI compares selectors as text. This line break matches the apps that already have the rule.
+  'button:not(:disabled),\n  [role="button"]:not(:disabled)': { cursor: "pointer" },
+}
+
 export const theme = {
   "font-sans": 'var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif',
   "font-heading": 'var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif',
@@ -100,8 +121,6 @@ export function grayVars(name) {
       sidebar: g(100),
       "sidebar-foreground": g(900),
       "sidebar-border": g(200),
-      invert: g(900),
-      "invert-foreground": g(50),
     },
     dark: {
       background: g(950),
@@ -125,14 +144,16 @@ export function grayVars(name) {
       sidebar: g(900),
       "sidebar-foreground": g(100),
       "sidebar-border": g(800),
-      invert: g(700),
-      "invert-foreground": g(50),
     },
   }
 }
 
+// @pino/stat-card carries these too, so they win over the colors that the ReUI badge brings.
+// They must not depend on the gray: `invert` is a mix of the page tokens for that reason.
 export const statusVars = {
   light: {
+    invert: textColor,
+    "invert-foreground": pageColor,
     destructive: tw("red")(800),
     "destructive-foreground": tw("red")(900),
     success: tw("green")(500),
@@ -143,6 +164,8 @@ export const statusVars = {
     "info-foreground": tw("sky")(800),
   },
   dark: {
+    invert: "color-mix(in srgb, var(--foreground) 25%, var(--background))",
+    "invert-foreground": "var(--foreground)",
     destructive: tw("red")(300),
     "destructive-foreground": tw("red")(300),
     success: tw("green")(400),
