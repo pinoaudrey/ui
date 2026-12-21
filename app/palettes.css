@@ -15,6 +15,7 @@ html[data-gray="zinc"]:not(.dark) {
   --accent-foreground: var(--color-zinc-900);
   --border: var(--color-zinc-200);
   --input: var(--color-zinc-200);
+  --field: color-mix(in srgb, var(--color-zinc-400) 50%, var(--color-zinc-500));
   --chart-2: var(--color-zinc-400);
   --chart-3: var(--color-zinc-500);
   --chart-4: var(--color-zinc-600);
@@ -39,6 +40,7 @@ html.dark[data-gray="zinc"] {
   --accent-foreground: var(--color-zinc-100);
   --border: var(--color-zinc-800);
   --input: var(--color-zinc-800);
+  --field: var(--color-zinc-500);
   --chart-2: var(--color-zinc-600);
   --chart-3: var(--color-zinc-500);
   --chart-4: var(--color-zinc-400);
@@ -63,6 +65,7 @@ html[data-gray="neutral"]:not(.dark) {
   --accent-foreground: var(--color-neutral-900);
   --border: var(--color-neutral-200);
   --input: var(--color-neutral-200);
+  --field: color-mix(in srgb, var(--color-neutral-400) 50%, var(--color-neutral-500));
   --chart-2: var(--color-neutral-400);
   --chart-3: var(--color-neutral-500);
   --chart-4: var(--color-neutral-600);
@@ -87,6 +90,7 @@ html.dark[data-gray="neutral"] {
   --accent-foreground: var(--color-neutral-100);
   --border: var(--color-neutral-800);
   --input: var(--color-neutral-800);
+  --field: var(--color-neutral-500);
   --chart-2: var(--color-neutral-600);
   --chart-3: var(--color-neutral-500);
   --chart-4: var(--color-neutral-400);
@@ -111,6 +115,7 @@ html[data-gray="slate"]:not(.dark) {
   --accent-foreground: var(--color-slate-900);
   --border: var(--color-slate-200);
   --input: var(--color-slate-200);
+  --field: color-mix(in srgb, var(--color-slate-400) 50%, var(--color-slate-500));
   --chart-2: var(--color-slate-400);
   --chart-3: var(--color-slate-500);
   --chart-4: var(--color-slate-600);
@@ -135,6 +140,7 @@ html.dark[data-gray="slate"] {
   --accent-foreground: var(--color-slate-100);
   --border: var(--color-slate-800);
   --input: var(--color-slate-800);
+  --field: var(--color-slate-500);
   --chart-2: var(--color-slate-600);
   --chart-3: var(--color-slate-500);
   --chart-4: var(--color-slate-400);
@@ -159,6 +165,7 @@ html[data-gray="gray"]:not(.dark) {
   --accent-foreground: var(--color-gray-900);
   --border: var(--color-gray-200);
   --input: var(--color-gray-200);
+  --field: color-mix(in srgb, var(--color-gray-400) 50%, var(--color-gray-500));
   --chart-2: var(--color-gray-400);
   --chart-3: var(--color-gray-500);
   --chart-4: var(--color-gray-600);
@@ -183,6 +190,7 @@ html.dark[data-gray="gray"] {
   --accent-foreground: var(--color-gray-100);
   --border: var(--color-gray-800);
   --input: var(--color-gray-800);
+  --field: var(--color-gray-500);
   --chart-2: var(--color-gray-600);
   --chart-3: var(--color-gray-500);
   --chart-4: var(--color-gray-400);

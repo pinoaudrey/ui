@@ -20,6 +20,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-field: var(--field);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
@@ -78,6 +79,7 @@
   --accent-foreground: var(--color-zinc-900);
   --border: var(--color-zinc-200);
   --input: var(--color-zinc-200);
+  --field: color-mix(in srgb, var(--color-zinc-400) 50%, var(--color-zinc-500));
   --chart-2: var(--color-zinc-400);
   --chart-3: var(--color-zinc-500);
   --chart-4: var(--color-zinc-600);
@@ -123,6 +125,7 @@
   --accent-foreground: var(--color-zinc-100);
   --border: var(--color-zinc-800);
   --input: var(--color-zinc-800);
+  --field: var(--color-zinc-500);
   --chart-2: var(--color-zinc-600);
   --chart-3: var(--color-zinc-500);
   --chart-4: var(--color-zinc-400);
