@@ -1,6 +1,6 @@
 # pino ui
 
-The base design system for personal projects. It is a shadcn registry with the base tokens, four gray scales, ten accents, a Button, and five layout blocks. A showcase page shows them on real ReUI components.
+The base design system for personal projects. It is a shadcn registry with the base tokens, four gray scales, and ten accents. It also has five form controls with a 3:1 focus outline, an Empty, and five layout blocks. A showcase page shows them on real ReUI components.
 
 ## Start a new app
 
@@ -46,11 +46,13 @@ corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
 
    In another framework, load the Inter font any way you like (for example `@fontsource-variable/inter`). The tokens use `var(--font-inter, "Inter")`, so the family name works with no variable. With no Inter at all, text falls back to the system sans font.
 
-4. Install the pino Button. It replaces the shadcn Button and gives it a solid 2px focus outline (see "Focus outline"):
+4. Install the pino controls. They replace the shadcn Button, Input, Select, Checkbox, and Toggle and give each a solid 2px focus outline (see "Focus outline"). `@pino/empty` replaces the shadcn Empty and draws its link hover in the accent text color:
 
    ```bash
-   pnpm dlx shadcn@latest add @pino/button --overwrite
+   pnpm dlx shadcn@latest add @pino/button @pino/input @pino/select @pino/checkbox @pino/toggle @pino/empty --overwrite
    ```
+
+   A later `shadcn add` of a shadcn part that needs one of these (for example `toggle-group` needs `toggle`) can put the shadcn copy back. Run the command above again after it.
 
 5. Add components from ReUI and shadcn as usual (`shadcn add @reui/badge`, `shadcn add card`). They read the tokens.
 
@@ -61,8 +63,8 @@ corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
 | `@pino/app-shell` | Sidebar nav, header (sidebar toggle, title, actions slot), content area | `sidebar`, `separator`, `@pino/button` |
 | `@pino/page-header` | Page title (`h1`), optional description, actions slot | none |
 | `@pino/stat-card` | Label, value, optional change badge, optional hint, on one card | `card`, `@reui/badge` |
-| `@pino/empty-state` | Icon, title, body, optional action | `empty` |
-| `@pino/error-state` | Icon, title, body, and a required fix action | `empty` |
+| `@pino/empty-state` | Icon, title, body, optional action | `@pino/empty` |
+| `@pino/error-state` | Icon, title, body, and a required fix action | `@pino/empty` |
 
 ```bash
 pnpm dlx shadcn@latest add @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state
@@ -92,12 +94,13 @@ With the Red accent, the danger status is red too. Always give a danger message 
 
 When no stop passes with white text, the picker tries the 500 and 400 stops with dark text (the near-black of the gray). Orange and Yellow take this path. Such an accent is too light to read as text on a light surface, so in light mode the check skips three pairs: `text-primary` on the page and on a card, and the `primary-light` badge. With Orange or Yellow in light mode, these installed parts draw text or marks too faint to read:
 
-- The `primary-light` and `primary-outline` badges.
-- Link hover in `EmptyDescription`.
+- The ReUI `primary-light` and `primary-outline` badges. Pass `className="text-primary-text"` to fix them (`cn` lets the class win over `text-primary`), or use a state badge or an `outline` badge.
 - The data grid: sort and pin check marks, the pinned-row icon, the cell selection outline, and its accent borders and bars.
 - The edge of a checked checkbox (its check mark stays readable).
 
-Use `text-primary-text` in their place (see "Accent text"), or a state badge or an `outline` badge.
+No pino part uses `primary` as text. `@pino/empty` draws its link hover in `text-primary-text`. Use `text-primary-text` in your own code too (see "Accent text").
+
+The ReUI badge stays a ReUI part. A pino copy would fork ReUI's file at ReUI's install path, and each `shadcn add @reui/badge` would overwrite it. The class fixes it in one place.
 
 The checked pairs:
 
@@ -122,7 +125,9 @@ The Material orange and yellow ramps have no stop dark enough for text. So each 
 
 ## Focus outline
 
-The pino Button draws a solid 2px outline in the `ring` color, 2px off the button, when it has keyboard focus. The destructive Button draws it in the `destructive` color. `@pino/base` also sets the default outline color to `ring` at full strength, in place of the shadcn `outline-ring/50`. The shadcn default (a 3px ring at 50% `ring`) measured 2.39:1, below the 3:1 that a focus mark needs. The contrast check holds `ring` and `destructive` at 3:1 on every surface that a button sits on, for every gray and accent.
+The pino Button, Input, Select, Checkbox, and Toggle draw a solid 2px outline in the `ring` color, 2px off the control, when it has keyboard focus. Input, Select, Checkbox, and Toggle also keep the shadcn border change to `ring`. The destructive Button draws its outline in the `destructive` color. The Select draws the outline on its trigger. The shadcn ToggleGroup reads the Toggle variants, so it gets the outline from `@pino/toggle`.
+
+Some shadcn parts draw the focus mark on the parent and turn it off on the control. The pino Input shows no outline inside an `InputGroup`, and so inside a `Combobox`. The pino Checkbox shows no outline inside a `FieldLabel` choice card. The parent then draws the shadcn 3px ring at 50% `ring`, which is below 3:1. Pino has no override for `input-group`, `combobox`, or `field` yet. `@pino/base` also sets the default outline color to `ring` at full strength, in place of the shadcn `outline-ring/50`. The shadcn default (a 3px ring at 50% `ring`) measured 2.39:1, below the 3:1 that a focus mark needs. The contrast check holds `ring` and `destructive` at 3:1 on every surface that a button sits on, for every gray and accent.
 
 The check does not cover the solid ReUI state badges (`success`, `warning` with white text). They fail 4.5:1, so use the `-light` badge variants for states, as the ReUI rules say.
 
