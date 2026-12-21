@@ -19,9 +19,11 @@ corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
    ```json
    "registries": {
      "@pino": "https://raw.githubusercontent.com/pinoaudrey/ui/<commit>/public/r/{name}.json",
-     "@reui": "https://reui.io/r/{style}/{name}.json"
+     "@reui": "https://raw.githubusercontent.com/keenthemes/reui/34c839ca20c576c99b1eb16739509431f1e5e1aa/public/r/styles/{style}/{name}.json"
    }
    ```
+
+   Pin `@reui` to a commit of `keenthemes/reui` too. The URL above names the commit that the Next starter uses.
 
    The blocks name their `@pino` dependencies (such as `@pino/button`) through this namespace, so they install from the same commit. `https://ui.audreyleepino.com/r/{name}.json` serves the latest `main`, for a quick look.
 
@@ -30,6 +32,8 @@ corepack pnpm dlx degit@3.10.1 pinoaudrey/ui/templates/next-starter my-app
    ```bash
    pnpm dlx shadcn@latest add @pino/base @pino/gray-slate @pino/accent-violet
    ```
+
+   `@pino/base` also adds the `tw-animate-css` and `shadcn/tailwind.css` imports, their packages, and the page rules (see "What the base sets"). A second install adds nothing twice. In a new `create-next-app`, first delete everything in `app/globals.css` after the Tailwind import. Its default `body` and dark mode rules win over the tokens.
 
    - Grays: `gray-zinc` (default), `gray-neutral`, `gray-slate`, `gray-gray`. They are the Tailwind scales of the same names.
    - Accents: `accent-blue` (default), `accent-sky`, `accent-violet`, `accent-pink`, `accent-forest` (Tailwind green), `accent-coffee`, `accent-orange`, `accent-yellow`, `accent-red`, `accent-ink`.
@@ -74,23 +78,27 @@ pnpm dlx shadcn@latest add @pino/app-shell @pino/page-header @pino/stat-card @pi
 - `ErrorState` needs `action`, and the type is a `ReactElement`, so `null` and a missing action fail the typecheck. Every problem message carries its fix: give it a Retry button, or a link to the exact setting. `registry/checks/error-state-api.tsx` keeps this rule in the typecheck.
 - `AppShell` takes a `linkComponent` for the nav links. Pass Next's `Link` in a Next app. The default is a plain `a`.
 - A `StatCard` change badge reads only its `label` to a screen reader, so put the direction in the words ("+3 this week"). Its color follows `tone`, which defaults to up = good and down = bad.
+- `@pino/stat-card` carries the pino status colors, because the ReUI badge that it installs sets its own. So one command can hold the tokens and the blocks. Do not put a token item and a `@reui` item that you name yourself in one command, with or without `--overwrite`: the ReUI colors then win.
 - Install `@pino/app-shell` after `@pino/button`, or with `--overwrite`, so the pino Button wins over the shadcn Button that `sidebar` asks for.
 
 ## What the base sets
 
 - Surfaces, text, and borders from one Tailwind gray scale, light and dark (dark mode is the `.dark` class).
 - The Inter font for body and headings.
+- The page background and text color on `body`, and a pointer cursor on buttons.
 - An 8px control radius (`--radius: 0.5rem`) and a 12px card and frame radius (`--radius-xl`).
 - Soft `shadow-xs` and `shadow-sm`.
 - Status colors that do not change with the accent: danger is red, warning is amber, success is green, and info is sky.
-- One accent color. An accent changes only `primary`, `primary-text`, `ring`, `chart-1`, and the sidebar accent. The focus ring and `chart-1` use the button color when it holds 3:1 on the page. If not, they use a darker stop of the accent, or the text color.
+- One accent color. An accent changes only `primary`, `primary-hover`, `primary-text`, `ring`, `chart-1`, and the sidebar accent. The focus ring and `chart-1` use the button color when it holds 3:1 on the page. If not, they use a darker stop of the accent, or the text color.
 - The soft surface of an accent (the selected sidebar item) is its 50 stop in light mode, and a 15% tint of the button color in dark mode.
 
 With the Red accent, the danger status is red too. Always give a danger message its icon and its words, so it does not read as a primary action. Use the `@pino/error-state` block or the ReUI `Alert` with an alert icon. Use a `destructive-light` badge with an icon. The showcase shows the Dropped badge and the Discover error state. Form fields need the same care: with Red, a focused field and an invalid field both show a red border, so always show the error text next to an invalid field.
 
 ## Button shades
 
-`scripts/tokens.mjs` picks the button shade of each accent. In light mode it tries the 600 stop with white text, then 700, then 800. In dark mode it tries 400 with dark text, then 300. It takes the first stop where every checked pair passes on all four grays. The button hover (`bg-primary/80`) is one of the pairs, so some accents need a darker stop than the resting button alone would need. Run `pnpm tokens` to see the stop it picks for each accent.
+`scripts/tokens.mjs` picks the button shade of each accent. In light mode it tries the 600 stop with white text, then 700, then 800. In dark mode it tries 400 with dark text, then 300. It takes the first stop where every checked pair passes on all four grays. The hover of other shadcn parts (`bg-primary/80`) is one of the pairs, so some accents need a darker stop than the resting button alone would need. Run `pnpm tokens` to see the stop it picks for each accent.
+
+The pino Button hovers to `--primary-hover`. It is a mix over the live `--primary`: 15% black under white text, or 20% white under dark text. The hover moves away from the text color, so the text contrast goes up, not down. An app that sets its own `--primary` in `:root` or `.dark` gets a hover of its own color. If such a theme also changes the text from light to dark or back, set `--primary-hover` in it too. Ink is the exception: its button is already near-black or near-white, so its hover fades to the page color and stays above 4.5:1. An app with older pino tokens has no `--primary-hover`, so its Button keeps the old 80% fade. Install `@pino/base` and the accent again to get the new hover.
 
 When no stop passes with white text, the picker tries the 500 and 400 stops with dark text (the near-black of the gray). Orange and Yellow take this path. Such an accent is too light to read as text on a light surface, so in light mode the check skips three pairs: `text-primary` on the page and on a card, and the `primary-light` badge. With Orange or Yellow in light mode, these installed parts draw text or marks too faint to read:
 
@@ -127,6 +135,8 @@ The Material orange and yellow ramps have no stop dark enough for text. So each 
 
 The pino Button, Input, Select, Checkbox, and Toggle draw a solid 2px outline in the `ring` color, 2px off the control, when it has keyboard focus. Input, Select, Checkbox, and Toggle also keep the shadcn border change to `ring`. The destructive Button draws its outline in the `destructive` color. The Select draws the outline on its trigger. The shadcn ToggleGroup reads the Toggle variants, so it gets the outline from `@pino/toggle`.
 
+An invalid control has a red border and a soft red halo. On keyboard focus the halo goes away and the red border stays, so the outline stands on the surface and not on the red.
+
 Some shadcn parts draw the focus mark on the parent and turn it off on the control. The pino Input shows no outline inside an `InputGroup`, and so inside a `Combobox`. The pino Checkbox shows no outline inside a `FieldLabel` choice card. The parent then draws the shadcn 3px ring at 50% `ring`, which is below 3:1. Pino has no override for `input-group`, `combobox`, or `field` yet. `@pino/base` also sets the default outline color to `ring` at full strength, in place of the shadcn `outline-ring/50`. The shadcn default (a 3px ring at 50% `ring`) measured 2.39:1, below the 3:1 that a focus mark needs. The contrast check holds `ring` and `destructive` at 3:1 on every surface that a button sits on, for every gray and accent.
 
 The check does not cover the solid ReUI state badges (`success`, `warning` with white text). They fail 4.5:1, so use the `-light` badge variants for states, as the ReUI rules say.
@@ -134,7 +144,7 @@ The check does not cover the solid ReUI state badges (`success`, `warning` with 
 ## Change the tokens
 
 1. Edit `registry/tokens.mjs`. It is the one source.
-2. Run `pnpm tokens`. It checks contrast, picks the button shades, and writes `registry.json`, `registry/base/globals.css`, `app/palettes.css`, and `lib/palettes.ts`.
+2. Run `pnpm tokens`. It checks contrast, picks the button shades, checks that the shadcn CLI reads each value as a color, and writes `registry.json`, `registry/base/globals.css`, `app/palettes.css`, and `lib/palettes.ts`.
 3. Run `pnpm build`. It fails when a generated file is stale, then builds `public/r/*.json` and the showcase.
 
 Do not edit the generated files by hand.

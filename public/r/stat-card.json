@@ -17,5 +17,31 @@
       "type": "registry:component"
     }
   ],
+  "cssVars": {
+    "light": {
+      "invert": "var(--foreground, var(--color-zinc-900))",
+      "invert-foreground": "var(--background, var(--color-zinc-50))",
+      "destructive": "var(--color-red-800)",
+      "destructive-foreground": "var(--color-red-900)",
+      "success": "var(--color-green-500)",
+      "success-foreground": "var(--color-green-800)",
+      "warning": "var(--color-amber-500)",
+      "warning-foreground": "var(--color-amber-800)",
+      "info": "var(--color-sky-500)",
+      "info-foreground": "var(--color-sky-800)"
+    },
+    "dark": {
+      "invert": "color-mix(in srgb, var(--foreground) 25%, var(--background))",
+      "invert-foreground": "var(--foreground)",
+      "destructive": "var(--color-red-300)",
+      "destructive-foreground": "var(--color-red-300)",
+      "success": "var(--color-green-400)",
+      "success-foreground": "var(--color-green-400)",
+      "warning": "var(--color-amber-400)",
+      "warning-foreground": "var(--color-amber-400)",
+      "info": "var(--color-sky-400)",
+      "info-foreground": "var(--color-sky-400)"
+    }
+  },
   "type": "registry:block"
 }

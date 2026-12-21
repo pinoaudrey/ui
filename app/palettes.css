@@ -22,8 +22,6 @@ html[data-gray="zinc"]:not(.dark) {
   --sidebar: var(--color-zinc-100);
   --sidebar-foreground: var(--color-zinc-900);
   --sidebar-border: var(--color-zinc-200);
-  --invert: var(--color-zinc-900);
-  --invert-foreground: var(--color-zinc-50);
 }
 
 html.dark[data-gray="zinc"] {
@@ -48,8 +46,6 @@ html.dark[data-gray="zinc"] {
   --sidebar: var(--color-zinc-900);
   --sidebar-foreground: var(--color-zinc-100);
   --sidebar-border: var(--color-zinc-800);
-  --invert: var(--color-zinc-700);
-  --invert-foreground: var(--color-zinc-50);
 }
 
 html[data-gray="neutral"]:not(.dark) {
@@ -74,8 +70,6 @@ html[data-gray="neutral"]:not(.dark) {
   --sidebar: var(--color-neutral-100);
   --sidebar-foreground: var(--color-neutral-900);
   --sidebar-border: var(--color-neutral-200);
-  --invert: var(--color-neutral-900);
-  --invert-foreground: var(--color-neutral-50);
 }
 
 html.dark[data-gray="neutral"] {
@@ -100,8 +94,6 @@ html.dark[data-gray="neutral"] {
   --sidebar: var(--color-neutral-900);
   --sidebar-foreground: var(--color-neutral-100);
   --sidebar-border: var(--color-neutral-800);
-  --invert: var(--color-neutral-700);
-  --invert-foreground: var(--color-neutral-50);
 }
 
 html[data-gray="slate"]:not(.dark) {
@@ -126,8 +118,6 @@ html[data-gray="slate"]:not(.dark) {
   --sidebar: var(--color-slate-100);
   --sidebar-foreground: var(--color-slate-900);
   --sidebar-border: var(--color-slate-200);
-  --invert: var(--color-slate-900);
-  --invert-foreground: var(--color-slate-50);
 }
 
 html.dark[data-gray="slate"] {
@@ -152,8 +142,6 @@ html.dark[data-gray="slate"] {
   --sidebar: var(--color-slate-900);
   --sidebar-foreground: var(--color-slate-100);
   --sidebar-border: var(--color-slate-800);
-  --invert: var(--color-slate-700);
-  --invert-foreground: var(--color-slate-50);
 }
 
 html[data-gray="gray"]:not(.dark) {
@@ -178,8 +166,6 @@ html[data-gray="gray"]:not(.dark) {
   --sidebar: var(--color-gray-100);
   --sidebar-foreground: var(--color-gray-900);
   --sidebar-border: var(--color-gray-200);
-  --invert: var(--color-gray-900);
-  --invert-foreground: var(--color-gray-50);
 }
 
 html.dark[data-gray="gray"] {
@@ -204,13 +190,12 @@ html.dark[data-gray="gray"] {
   --sidebar: var(--color-gray-900);
   --sidebar-foreground: var(--color-gray-100);
   --sidebar-border: var(--color-gray-800);
-  --invert: var(--color-gray-700);
-  --invert-foreground: var(--color-gray-50);
 }
 
 html[data-accent="blue"]:not(.dark) {
   --primary: var(--color-blue-700);
   --primary-foreground: #FFFFFF;
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--color-black));
   --ring: var(--color-blue-700);
   --chart-1: var(--color-blue-700);
   --sidebar-primary: var(--color-blue-700);
@@ -224,6 +209,7 @@ html[data-accent="blue"]:not(.dark) {
 html.dark[data-accent="blue"] {
   --primary: var(--color-blue-400);
   --primary-foreground: var(--background);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: var(--color-blue-400);
   --chart-1: var(--color-blue-400);
   --sidebar-primary: var(--color-blue-400);
@@ -237,6 +223,7 @@ html.dark[data-accent="blue"] {
 html[data-accent="sky"]:not(.dark) {
   --primary: var(--color-sky-800);
   --primary-foreground: #FFFFFF;
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--color-black));
   --ring: var(--color-sky-800);
   --chart-1: var(--color-sky-800);
   --sidebar-primary: var(--color-sky-800);
@@ -250,6 +237,7 @@ html[data-accent="sky"]:not(.dark) {
 html.dark[data-accent="sky"] {
   --primary: var(--color-sky-400);
   --primary-foreground: var(--background);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: var(--color-sky-400);
   --chart-1: var(--color-sky-400);
   --sidebar-primary: var(--color-sky-400);
@@ -263,6 +251,7 @@ html.dark[data-accent="sky"] {
 html[data-accent="violet"]:not(.dark) {
   --primary: var(--color-violet-700);
   --primary-foreground: #FFFFFF;
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--color-black));
   --ring: var(--color-violet-700);
   --chart-1: var(--color-violet-700);
   --sidebar-primary: var(--color-violet-700);
@@ -276,6 +265,7 @@ html[data-accent="violet"]:not(.dark) {
 html.dark[data-accent="violet"] {
   --primary: var(--color-violet-400);
   --primary-foreground: var(--background);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: var(--color-violet-400);
   --chart-1: var(--color-violet-400);
   --sidebar-primary: var(--color-violet-400);
@@ -289,6 +279,7 @@ html.dark[data-accent="violet"] {
 html[data-accent="pink"]:not(.dark) {
   --primary: var(--color-pink-700);
   --primary-foreground: #FFFFFF;
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--color-black));
   --ring: var(--color-pink-700);
   --chart-1: var(--color-pink-700);
   --sidebar-primary: var(--color-pink-700);
@@ -302,6 +293,7 @@ html[data-accent="pink"]:not(.dark) {
 html.dark[data-accent="pink"] {
   --primary: var(--color-pink-400);
   --primary-foreground: var(--background);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: var(--color-pink-400);
   --chart-1: var(--color-pink-400);
   --sidebar-primary: var(--color-pink-400);
@@ -315,6 +307,7 @@ html.dark[data-accent="pink"] {
 html[data-accent="forest"]:not(.dark) {
   --primary: var(--color-green-800);
   --primary-foreground: #FFFFFF;
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--color-black));
   --ring: var(--color-green-800);
   --chart-1: var(--color-green-800);
   --sidebar-primary: var(--color-green-800);
@@ -328,6 +321,7 @@ html[data-accent="forest"]:not(.dark) {
 html.dark[data-accent="forest"] {
   --primary: var(--color-green-400);
   --primary-foreground: var(--background);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: var(--color-green-400);
   --chart-1: var(--color-green-400);
   --sidebar-primary: var(--color-green-400);
@@ -341,6 +335,7 @@ html.dark[data-accent="forest"] {
 html[data-accent="coffee"]:not(.dark) {
   --primary: #694F40;
   --primary-foreground: #FFFFFF;
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--color-black));
   --ring: #694F40;
   --chart-1: #694F40;
   --sidebar-primary: #694F40;
@@ -354,6 +349,7 @@ html[data-accent="coffee"]:not(.dark) {
 html.dark[data-accent="coffee"] {
   --primary: #B9A08F;
   --primary-foreground: var(--background);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: #B9A08F;
   --chart-1: #B9A08F;
   --sidebar-primary: #B9A08F;
@@ -366,20 +362,22 @@ html.dark[data-accent="coffee"] {
 
 html[data-accent="orange"]:not(.dark) {
   --primary: #FF9800;
-  --primary-foreground: var(--foreground);
+  --primary-foreground: var(--foreground, var(--color-zinc-900));
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: #E65100;
   --chart-1: #E65100;
   --sidebar-primary: #FF9800;
-  --sidebar-primary-foreground: var(--foreground);
+  --sidebar-primary-foreground: var(--foreground, var(--color-zinc-900));
   --sidebar-ring: #E65100;
   --sidebar-accent: #FFF3E0;
-  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-accent-foreground: var(--foreground, var(--color-zinc-900));
   --primary-text: #9A3412;
 }
 
 html.dark[data-accent="orange"] {
   --primary: #FFA726;
   --primary-foreground: var(--background);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: #FFA726;
   --chart-1: #FFA726;
   --sidebar-primary: #FFA726;
@@ -392,20 +390,22 @@ html.dark[data-accent="orange"] {
 
 html[data-accent="yellow"]:not(.dark) {
   --primary: #FFEB3B;
-  --primary-foreground: var(--foreground);
-  --ring: var(--foreground);
-  --chart-1: var(--foreground);
+  --primary-foreground: var(--foreground, var(--color-zinc-900));
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
+  --ring: var(--foreground, var(--color-zinc-900));
+  --chart-1: var(--foreground, var(--color-zinc-900));
   --sidebar-primary: #FFEB3B;
-  --sidebar-primary-foreground: var(--foreground);
-  --sidebar-ring: var(--foreground);
+  --sidebar-primary-foreground: var(--foreground, var(--color-zinc-900));
+  --sidebar-ring: var(--foreground, var(--color-zinc-900));
   --sidebar-accent: #FFFDE7;
-  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-accent-foreground: var(--foreground, var(--color-zinc-900));
   --primary-text: #854D0E;
 }
 
 html.dark[data-accent="yellow"] {
   --primary: #FFEE58;
   --primary-foreground: var(--background);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: #FFEE58;
   --chart-1: #FFEE58;
   --sidebar-primary: #FFEE58;
@@ -419,6 +419,7 @@ html.dark[data-accent="yellow"] {
 html[data-accent="red"]:not(.dark) {
   --primary: #C40000;
   --primary-foreground: #FFFFFF;
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--color-black));
   --ring: #C40000;
   --chart-1: #C40000;
   --sidebar-primary: #C40000;
@@ -432,6 +433,7 @@ html[data-accent="red"]:not(.dark) {
 html.dark[data-accent="red"] {
   --primary: #FF8A8A;
   --primary-foreground: var(--background);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
   --ring: #FF8A8A;
   --chart-1: #FF8A8A;
   --sidebar-primary: #FF8A8A;
@@ -443,27 +445,29 @@ html.dark[data-accent="red"] {
 }
 
 html[data-accent="ink"]:not(.dark) {
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --ring: var(--foreground);
-  --chart-1: var(--foreground);
-  --sidebar-primary: var(--foreground);
-  --sidebar-primary-foreground: var(--background);
-  --sidebar-ring: var(--foreground);
-  --sidebar-accent: color-mix(in srgb, var(--foreground) 8%, var(--sidebar));
-  --sidebar-accent-foreground: var(--foreground);
-  --primary-text: var(--foreground);
+  --primary: var(--foreground, var(--color-zinc-900));
+  --primary-foreground: var(--background, var(--color-zinc-50));
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--background, var(--color-zinc-50)));
+  --ring: var(--foreground, var(--color-zinc-900));
+  --chart-1: var(--foreground, var(--color-zinc-900));
+  --sidebar-primary: var(--foreground, var(--color-zinc-900));
+  --sidebar-primary-foreground: var(--background, var(--color-zinc-50));
+  --sidebar-ring: var(--foreground, var(--color-zinc-900));
+  --sidebar-accent: color-mix(in srgb, var(--foreground, var(--color-zinc-900)) 8%, var(--sidebar));
+  --sidebar-accent-foreground: var(--foreground, var(--color-zinc-900));
+  --primary-text: var(--foreground, var(--color-zinc-900));
 }
 
 html.dark[data-accent="ink"] {
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --ring: var(--foreground);
-  --chart-1: var(--foreground);
-  --sidebar-primary: var(--foreground);
-  --sidebar-primary-foreground: var(--background);
-  --sidebar-ring: var(--foreground);
-  --sidebar-accent: color-mix(in srgb, var(--foreground) 12%, var(--sidebar));
-  --sidebar-accent-foreground: var(--foreground);
-  --primary-text: var(--foreground);
+  --primary: var(--foreground, var(--color-zinc-900));
+  --primary-foreground: var(--background, var(--color-zinc-50));
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--background, var(--color-zinc-50)));
+  --ring: var(--foreground, var(--color-zinc-900));
+  --chart-1: var(--foreground, var(--color-zinc-900));
+  --sidebar-primary: var(--foreground, var(--color-zinc-900));
+  --sidebar-primary-foreground: var(--background, var(--color-zinc-50));
+  --sidebar-ring: var(--foreground, var(--color-zinc-900));
+  --sidebar-accent: color-mix(in srgb, var(--foreground, var(--color-zinc-900)) 12%, var(--sidebar));
+  --sidebar-accent-foreground: var(--foreground, var(--color-zinc-900));
+  --primary-text: var(--foreground, var(--color-zinc-900));
 }

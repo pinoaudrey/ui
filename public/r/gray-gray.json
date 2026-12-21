@@ -25,9 +25,7 @@
       "chart-5": "var(--color-gray-700)",
       "sidebar": "var(--color-gray-100)",
       "sidebar-foreground": "var(--color-gray-900)",
-      "sidebar-border": "var(--color-gray-200)",
-      "invert": "var(--color-gray-900)",
-      "invert-foreground": "var(--color-gray-50)"
+      "sidebar-border": "var(--color-gray-200)"
     },
     "dark": {
       "background": "var(--color-gray-950)",
@@ -50,9 +48,7 @@
       "chart-5": "var(--color-gray-300)",
       "sidebar": "var(--color-gray-900)",
       "sidebar-foreground": "var(--color-gray-100)",
-      "sidebar-border": "var(--color-gray-800)",
-      "invert": "var(--color-gray-700)",
-      "invert-foreground": "var(--color-gray-50)"
+      "sidebar-border": "var(--color-gray-800)"
     }
   },
   "type": "registry:theme"

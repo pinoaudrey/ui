@@ -1,6 +1,8 @@
 // The component and block items of the registry. scripts/tokens.mjs adds them to registry.json after the theme items.
 // A dependency on another item of this registry uses the @pino namespace. Point @pino at the same pinned URL as the item.
 
+import { statusVars } from "./tokens.mjs"
+
 const file = (path, type = "registry:component") => ({ path, type })
 
 export const items = [
@@ -85,6 +87,8 @@ export const items = [
     description: "A label, a value, an optional change badge, and an optional hint, on one card.",
     dependencies: ["lucide-react"],
     registryDependencies: ["card", "@reui/badge"],
+    // The ReUI badge item sets its own status colors. The CLI merges a dependency first, so these win.
+    cssVars: statusVars,
     files: [file("registry/blocks/stat-card.tsx")],
   },
   {
