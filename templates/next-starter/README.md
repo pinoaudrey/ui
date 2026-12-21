@@ -26,7 +26,7 @@ Open `http://localhost:3000`. The example page is `app/page.tsx`. Light and dark
 pnpm exec shadcn add @pino/accent-violet --overwrite -y
 ```
 
-Accents: `blue`, `sky`, `violet`, `pink`, `forest`, `coffee`, `orange`, `yellow`, `red`, `ink`. The [registry README](https://github.com/pinoaudrey/ui#use-it-in-an-app) says what each one does. Some accents write a variable that points at itself: do item 2 of "Add a block or a component".
+Accents: `blue`, `sky`, `violet`, `pink`, `forest`, `coffee`, `orange`, `yellow`, `red`, `ink`. The [registry README](https://github.com/pinoaudrey/ui#use-it-in-an-app) says what each one does.
 
 ## Change the gray
 
@@ -48,7 +48,7 @@ Then run the check:
 corepack pnpm check
 ```
 
-The shadcn CLI can bring back two problems. The check finds the first one, and you look for the second one:
+Look for two problems:
 
 1. **An import of the npm `cn` package.** Lint fails with "Import cn from @/lib/utils". Change each `from "cn"` import to `from "@/lib/utils"`. If `lib/utils.ts` now holds `export { cn } from "cn"`, write it back as:
 
@@ -62,9 +62,19 @@ The shadcn CLI can bring back two problems. The check finds the first one, and y
    ```
 
    Then run `corepack pnpm remove cn`.
-2. **A CSS variable that points at itself**, such as `--color-primary: var(--color-primary)` in the `@theme inline` block of `app/globals.css`. Find one with `git diff app/globals.css`, and delete that line.
+2. **A component file that the CLI did not write.** `-y` does not answer the question "The file card.tsx already exists. Would you like to overwrite?". With no terminal (an agent or a script), the CLI stops there and exits 0. It writes no more files and no CSS variables. A run that finishes prints how many files it created, updated, or skipped. If there is no such count, commit your work and run the same command with `--overwrite`:
 
-Do not add `--overwrite` to a `@reui` or shadcn item. It can put back the shadcn copy of a pino control. Do not put a token item (`@pino/base`, a gray, or an accent) in the same command as a block or a `@reui` item, with or without `--overwrite`. The ReUI badge then replaces the pino status colors.
+   ```bash
+   pnpm exec shadcn add @reui/alert --overwrite -y
+   ```
+
+   This can put back the shadcn copy of a pino control. So install the controls again after it, and read `git diff` for your own edits. Name each pino control that the app has:
+
+   ```bash
+   pnpm exec shadcn add @pino/button @pino/input @pino/empty --overwrite -y
+   ```
+
+Do not name a token item (`@pino/base`, a gray, or an accent) and a `@reui` item in one command, with or without `--overwrite`. The ReUI colors then replace the pino status colors. A token item and a `@pino` block in one command are safe.
 
 ## Bump the registry pin
 
@@ -77,19 +87,14 @@ Do not add `--overwrite` to a `@reui` or shadcn item. It can put back the shadcn
    ```
 
 2. Replace the SHA in the `@pino` URL in `components.json`.
-3. Install the controls and the blocks again from the new commit:
+3. Install the tokens, the controls, and the blocks again from the new commit. Put your own gray and accent in place of `gray-zinc` and `accent-blue`:
 
    ```bash
-   pnpm exec shadcn add @pino/button @pino/input @pino/empty @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state --overwrite -y
+   pnpm exec shadcn add @pino/base @pino/gray-zinc @pino/accent-blue @pino/button @pino/input @pino/empty @pino/app-shell @pino/page-header @pino/stat-card @pino/empty-state @pino/error-state --overwrite -y
    ```
 
-4. Install the tokens in a separate command. In one command with `stat-card`, the ReUI badge replaces the pino status colors. Put your own gray and accent in place of `gray-zinc` and `accent-blue`:
-
-   ```bash
-   pnpm exec shadcn add @pino/base @pino/gray-zinc @pino/accent-blue --overwrite -y
-   ```
-
-5. Run `corepack pnpm check`, and do the two fixes in "Add a block or a component".
+4. If the app took an accent before the pin `cdcb1eb`, `app/globals.css` can have lines such as `--primary-foreground: var(--primary-foreground)` in `@theme inline`. Delete them once.
+5. Run `corepack pnpm check`, and fix the `cn` imports as in "Add a block or a component".
 
 ## Check
 

@@ -58,6 +58,7 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --color-primary-hover: var(--primary-hover);
 }
 
 :root {
@@ -83,8 +84,8 @@
     --sidebar: var(--color-zinc-100);
     --sidebar-foreground: var(--color-zinc-900);
     --sidebar-border: var(--color-zinc-200);
-    --invert: var(--color-zinc-900);
-    --invert-foreground: var(--color-zinc-50);
+    --invert: var(--foreground, var(--color-zinc-900));
+    --invert-foreground: var(--background, var(--color-zinc-50));
     --destructive: var(--color-red-800);
     --destructive-foreground: var(--color-red-900);
     --success: var(--color-green-500);
@@ -103,6 +104,7 @@
     --sidebar-accent: var(--color-blue-50);
     --sidebar-accent-foreground: var(--color-blue-800);
     --primary-text: var(--color-blue-700);
+    --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--color-black));
 }
 
 .dark {
@@ -127,8 +129,8 @@
     --sidebar: var(--color-zinc-900);
     --sidebar-foreground: var(--color-zinc-100);
     --sidebar-border: var(--color-zinc-800);
-    --invert: var(--color-zinc-700);
-    --invert-foreground: var(--color-zinc-50);
+    --invert: color-mix(in srgb, var(--foreground) 25%, var(--background));
+    --invert-foreground: var(--foreground);
     --destructive: var(--color-red-300);
     --destructive-foreground: var(--color-red-300);
     --success: var(--color-green-400);
@@ -147,6 +149,7 @@
     --sidebar-accent: color-mix(in srgb, var(--color-blue-400) 15%, var(--sidebar));
     --sidebar-accent-foreground: var(--color-blue-400);
     --primary-text: var(--color-blue-400);
+    --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
 }
 
 @layer base {
