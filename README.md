@@ -90,7 +90,7 @@ pnpm dlx shadcn@4.24.1 add @pino/app-shell @pino/page-header @pino/stat-card @pi
 - An 8px control radius (`--radius: 0.5rem`) and a 12px card and frame radius (`--radius-xl`).
 - Soft `shadow-xs` and `shadow-sm`.
 - Status colors that do not change with the accent: danger is red, warning is amber, success is green, and info is sky.
-- One accent color. An accent changes only `primary`, `primary-hover`, `primary-text`, `ring`, `chart-1`, and the sidebar accent. The focus ring and `chart-1` use the button color when it holds 3:1 on the page. If not, they use a darker stop of the accent, or the text color.
+- One accent color. An accent changes only `primary`, `primary-hover`, `primary-text`, `ring`, `chart-1`, and the sidebar accent. The focus ring and `chart-1` use the button color when it holds 3:1 on the page. If not, they use a darker stop of the accent, or the text color. Forest in dark mode uses its own `mark` color for both.
 - The soft surface of an accent (the selected sidebar item) is its 50 stop in light mode. In dark mode it is a 15% tint of the accent text color.
 
 With the Red accent, the danger status is red too. Always give a danger message its icon and its words, so it does not read as a primary action. Use the `@pino/error-state` block or the ReUI `Alert` with an alert icon. Use a `destructive-light` badge with an icon. The showcase shows the Dropped badge and the Discover error state. Form fields need the same care: with Red, a focused field and an invalid field both show a red border, so always show the error text next to an invalid field.

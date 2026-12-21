@@ -265,7 +265,7 @@ function primaryIsText(mode, pick) {
 function failuresFor(accentName, mode, pick) {
   const failures = []
   let count = 0
-  const picks = mode === "dark" && pick?.own ? { light: lightButtonCandidates[0], dark: pick } : { light: pick, dark: pick }
+  const picks = { light: lightButtonCandidates[0], dark: darkButtonCandidates[0], [mode]: pick }
   for (const gray of Object.keys(grays)) {
     for (const [label, fg, bg, min = MIN_CONTRAST] of contrastPairs(mode, modeVars(mode, gray, accentName, picks))) {
       if (!primaryIsText(mode, pick) && PRIMARY_TEXT_PAIRS.includes(label)) continue
@@ -451,10 +451,13 @@ if (failures.length) {
     console.error(`tokens: ${accent} in ${mode} mode fails at every allowed button stop (${tried.join("; ")}).`)
     console.error(`  At ${tried.at(-1)}, ${list.length} pair(s) fail:`)
     for (const f of [...new Set(list)]) console.error(`    ${f}`)
+    console.error(
+      mode === "dark" && accents[accent].dark
+        ? `  Fix: change dark.button or dark.mark of ${accent} in registry/tokens.mjs.`
+        : `  Fix: change the color of ${accent} in registry/tokens.mjs, or add a candidate to ${mode}ButtonCandidates there.`
+    )
   }
-  console.error(
-    "Fix: change the color in registry/tokens.mjs, or add a candidate to lightButtonCandidates or darkButtonCandidates there. Then run `pnpm tokens` again."
-  )
+  console.error("Then run `pnpm tokens` again.")
   process.exit(1)
 }
 console.log(`tokens: every accent passes on every gray, light and dark (${count} checks: ${MIN_CONTRAST}:1 for text, ${MIN_NON_TEXT_CONTRAST}:1 for the focus rings and chart-1).`)
