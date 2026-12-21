@@ -15,6 +15,53 @@ export const items = [
     files: [file("components/ui/button.tsx", "registry:ui")],
   },
   {
+    name: "input",
+    type: "registry:ui",
+    title: "Input",
+    description: "The shadcn Input with a solid 2px focus outline in the ring color, which holds 3:1 on every gray and accent. Replaces the shadcn input.",
+    dependencies: ["@base-ui/react"],
+    registryDependencies: ["utils"],
+    files: [file("components/ui/input.tsx", "registry:ui")],
+  },
+  {
+    name: "select",
+    type: "registry:ui",
+    title: "Select",
+    description: "The shadcn Select with a solid 2px focus outline in the ring color, which holds 3:1 on every gray and accent on the trigger. Replaces the shadcn select.",
+    dependencies: ["@base-ui/react", "lucide-react"],
+    registryDependencies: ["utils"],
+    files: [file("components/ui/select.tsx", "registry:ui")],
+  },
+  {
+    name: "checkbox",
+    type: "registry:ui",
+    title: "Checkbox",
+    description: "The shadcn Checkbox with a solid 2px focus outline in the ring color, which holds 3:1 on every gray and accent. Replaces the shadcn checkbox.",
+    dependencies: ["@base-ui/react", "lucide-react"],
+    registryDependencies: ["utils"],
+    files: [file("components/ui/checkbox.tsx", "registry:ui")],
+  },
+  {
+    name: "toggle",
+    type: "registry:ui",
+    title: "Toggle",
+    description:
+      "The shadcn Toggle with a solid 2px focus outline in the ring color, which holds 3:1 on every gray and accent. Replaces the shadcn toggle, and the shadcn toggle-group reads its variants.",
+    dependencies: ["@base-ui/react", "class-variance-authority"],
+    registryDependencies: ["utils"],
+    files: [file("components/ui/toggle.tsx", "registry:ui")],
+  },
+  {
+    name: "empty",
+    type: "registry:ui",
+    title: "Empty",
+    description:
+      "The shadcn Empty with the link hover in primary-text, which holds 4.5:1 on every accent. Replaces the shadcn empty.",
+    dependencies: ["class-variance-authority"],
+    registryDependencies: ["utils"],
+    files: [file("components/ui/empty.tsx", "registry:ui")],
+  },
+  {
     name: "app-shell",
     type: "registry:block",
     title: "App shell",
@@ -46,7 +93,7 @@ export const items = [
     title: "Empty state",
     description: "An icon, a title, a body, and an optional action, for a list with nothing in it yet.",
     dependencies: ["lucide-react"],
-    registryDependencies: ["empty"],
+    registryDependencies: ["@pino/empty"],
     files: [file("registry/blocks/empty-state.tsx")],
   },
   {
@@ -56,7 +103,7 @@ export const items = [
     description:
       "An icon, a title, a body, and a required fix action such as Retry. The type does not allow an error with no action.",
     dependencies: ["lucide-react"],
-    registryDependencies: ["empty"],
+    registryDependencies: ["@pino/empty"],
     files: [file("registry/blocks/error-state.tsx")],
   },
 ]
