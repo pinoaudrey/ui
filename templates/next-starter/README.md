@@ -64,7 +64,7 @@ The shadcn CLI can bring back two problems. The check finds the first one, and y
    Then run `corepack pnpm remove cn`.
 2. **A CSS variable that points at itself**, such as `--color-primary: var(--color-primary)` in the `@theme inline` block of `app/globals.css`. Find one with `git diff app/globals.css`, and delete that line.
 
-Do not add `--overwrite` to a `@reui` or shadcn item. It can put back the shadcn copy of a pino control. Do not put a token item (`@pino/base`, a gray, or an accent) in the same `--overwrite` command as a block or a `@reui` item. The ReUI badge then replaces the pino status colors.
+Do not add `--overwrite` to a `@reui` or shadcn item. It can put back the shadcn copy of a pino control. Do not put a token item (`@pino/base`, a gray, or an accent) in the same command as a block or a `@reui` item, with or without `--overwrite`. The ReUI badge then replaces the pino status colors.
 
 ## Bump the registry pin
 
