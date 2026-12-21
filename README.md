@@ -85,6 +85,7 @@ pnpm dlx shadcn@4.24.1 add @pino/app-shell @pino/page-header @pino/stat-card @pi
 ## What the base sets
 
 - Surfaces, text, and borders from one Tailwind gray scale, light and dark (dark mode is the `.dark` class).
+- A `field` color for the edge of a field, a select, a checkbox, a toggle, and an outline button. It holds 3:1 on the page, a card, and a popover, on every gray. `--input` stays a light fill tint. A pino control falls back to `--input` when an app has no `--field` yet.
 - The Inter font for body and headings.
 - The page background and text color on `body`, and a pointer cursor on buttons.
 - An 8px control radius (`--radius: 0.5rem`) and a 12px card and frame radius (`--radius-xl`).

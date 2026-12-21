@@ -235,6 +235,9 @@ function contrastPairs(mode, vars) {
     pairs.push([`destructive focus ring on ${surface}`, c("destructive"), c(surface), MIN_NON_TEXT_CONTRAST])
   }
   pairs.push(["sidebar focus ring on sidebar", c("sidebar-ring"), c("sidebar"), MIN_NON_TEXT_CONTRAST])
+  for (const surface of ["background", "card", "popover"]) {
+    pairs.push([`field edge on ${surface}`, c("field"), c(surface), MIN_NON_TEXT_CONTRAST])
+  }
   for (const [label, bg] of primaryTextSurfaces(mode, vars)) {
     pairs.push([`primary-text on ${label}`, c("primary-text"), bg])
   }

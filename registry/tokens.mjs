@@ -122,6 +122,8 @@ export function grayVars(name) {
       "accent-foreground": g(900),
       border: g(200),
       input: g(200),
+      // The edge of a field, a select, a checkbox, and an outline control. --input stays a fill tint, so it can stay light.
+      field: `color-mix(in srgb, ${g(400)} 50%, ${g(500)})`,
       "chart-2": g(400),
       "chart-3": g(500),
       "chart-4": g(600),
@@ -145,6 +147,7 @@ export function grayVars(name) {
       "accent-foreground": g(100),
       border: g(800),
       input: g(800),
+      field: g(500),
       "chart-2": g(600),
       "chart-3": g(500),
       "chart-4": g(400),
