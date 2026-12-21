@@ -22,7 +22,7 @@
   "menuColor": "default",
   "menuAccent": "subtle",
   "registries": {
-    "@pino": "https://raw.githubusercontent.com/pinoaudrey/ui/cdcb1eb6751d86adc5f608d8f72d50d37c7a501a/public/r/{name}.json",
+    "@pino": "https://raw.githubusercontent.com/pinoaudrey/ui/bd77fa61c46f77bdb55060ccabd10cd5386a89e6/public/r/{name}.json",
     "@reui": "https://raw.githubusercontent.com/keenthemes/reui/34c839ca20c576c99b1eb16739509431f1e5e1aa/public/r/styles/{style}/{name}.json"
   }
 }
