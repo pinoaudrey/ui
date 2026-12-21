@@ -91,7 +91,7 @@ pnpm dlx shadcn@4.24.1 add @pino/app-shell @pino/page-header @pino/stat-card @pi
 - Soft `shadow-xs` and `shadow-sm`.
 - Status colors that do not change with the accent: danger is red, warning is amber, success is green, and info is sky.
 - One accent color. An accent changes only `primary`, `primary-hover`, `primary-text`, `ring`, `chart-1`, and the sidebar accent. The focus ring and `chart-1` use the button color when it holds 3:1 on the page. If not, they use a darker stop of the accent, or the text color.
-- The soft surface of an accent (the selected sidebar item) is its 50 stop in light mode, and a 15% tint of the button color in dark mode.
+- The soft surface of an accent (the selected sidebar item) is its 50 stop in light mode. In dark mode it is a 15% tint of the accent text color.
 
 With the Red accent, the danger status is red too. Always give a danger message its icon and its words, so it does not read as a primary action. Use the `@pino/error-state` block or the ReUI `Alert` with an alert icon. Use a `destructive-light` badge with an icon. The showcase shows the Dropped badge and the Discover error state. Form fields need the same care: with Red, a focused field and an invalid field both show a red border, so always show the error text next to an invalid field.
 
@@ -99,11 +99,13 @@ With the Red accent, the danger status is red too. Always give a danger message 
 
 `scripts/tokens.mjs` picks the button shade of each accent. In light mode it tries the 600 stop with white text, then 700, then 800. In dark mode it tries 400 with dark text, then 300. It takes the first stop where every checked pair passes on all four grays. The hover of other shadcn parts (`bg-primary/80`) is one of the pairs, so some accents need a darker stop than the resting button alone would need. Run `pnpm tokens` to see the stop it picks for each accent.
 
-The pino Button hovers to `--primary-hover`. It is a mix over the live `--primary`: 15% black under white text, or 20% white under dark text. The hover moves away from the text color, so the text contrast goes up, not down. An app that sets its own `--primary` in `:root` or `.dark` gets a hover of its own color. If such a theme also changes the text from light to dark or back, set `--primary-hover` in it too. Ink is the exception: its button is already near-black or near-white, so its hover fades to the page color and stays above 4.5:1. An app with older pino tokens has no `--primary-hover`, so its Button keeps the old 80% fade. Install `@pino/base` and the accent again to get the new hover.
+Forest sets its own dark mode colors in `registry/tokens.mjs`, because the green 400 stop is too bright on a dark page. Its button is `#15803D` with white text. Its text, focus ring, `chart-1`, and soft surface use `#4CC381`.
 
-When no stop passes with white text, the picker tries the 500 and 400 stops with dark text (the near-black of the gray). Orange and Yellow take this path. Such an accent is too light to read as text on a light surface, so in light mode the check skips three pairs: `text-primary` on the page and on a card, and the `primary-light` badge. With Orange or Yellow in light mode, these installed parts draw text or marks too faint to read:
+The pino Button hovers to `--primary-hover`. It is a mix over the live `--primary`: 15% black under white text, or 20% white under dark text, in both modes. The hover moves away from the text color, so the text contrast goes up, not down. An app that sets its own `--primary` in `:root` or `.dark` gets a hover of its own color. If such a theme also changes the text from light to dark or back, set `--primary-hover` in it too. Ink is the exception: its button is already near-black or near-white, so its hover fades to the page color and stays above 4.5:1. An app with older pino tokens has no `--primary-hover`, so its Button keeps the old 80% fade. Install `@pino/base` and the accent again to get the new hover.
 
-- The ReUI `primary-light` and `primary-outline` badges. Pass `className="text-primary-text"` to fix them (`cn` lets the class win over `text-primary`), or use a state badge or an `outline` badge.
+When no stop passes with white text, the picker tries the 500 and 400 stops with dark text (the near-black of the gray). Orange and Yellow take this path. Such an accent is too light to read as text on a light surface, so in light mode the check skips three pairs: `text-primary` on the page and on a card, and the `primary-light` badge. Forest in dark mode skips the same three pairs, because its button color is too dark to read as text on a dark surface. In those modes, these installed parts draw text or marks too faint to read:
+
+- The ReUI `primary-light` and `primary-outline` badges. Pass `className="text-primary-text dark:text-primary-text"` to fix them (`cn` lets each class win over the badge's own), or use a state badge or an `outline` badge.
 - The data grid: sort and pin check marks, the pinned-row icon, the cell selection outline, and its accent borders and bars.
 - The edge of a checked checkbox (its check mark stays readable).
 
@@ -120,14 +122,15 @@ The checked pairs:
 
 ## Accent text
 
-`--primary-text` (`text-primary-text`) is the accent color for text: links, an accent label, a `primary-light` badge. Use it, not `text-primary`, whenever an accent color is text. `primary` is a fill, and on Orange and Yellow in light mode it fails 4.5:1 as text.
+`--primary-text` (`text-primary-text`) is the accent color for text: links, an accent label, a `primary-light` badge. Use it, not `text-primary`, whenever an accent color is text. `primary` is a fill. On Orange and Yellow in light mode, and on Forest in dark mode, it fails 4.5:1 as text.
 
-The picker keeps the first color that holds 4.5:1 on every surface above, on all four grays. In light mode it tries the button color (when the button has white text), then the 600 to 900 stops. Last, it tries the accent's own `text` list in `registry/tokens.mjs`. In dark mode it tries the button color, then 300 and 200. Run `pnpm tokens` to see each pick and its lowest ratio.
+The picker keeps the first color that holds 4.5:1 on every surface above, on all four grays. In light mode it tries the button color (when the button has white text), then the 600 to 900 stops. Last, it tries the accent's own `text` list in `registry/tokens.mjs`. In dark mode it tries the button color (or the `mark` color of an accent with its own dark colors), then 400, 300, and 200. Run `pnpm tokens` to see each pick and its lowest ratio.
 
 | Accent | Light | Dark |
 |---|---|---|
 | Orange | `#9A3412`, 6.64:1 lowest | `#FFA726` (its 400 stop), 6.84:1 lowest |
 | Yellow | `#854D0E`, 6.23:1 lowest | `#FFEE58` (its 400 stop), 9.92:1 lowest |
+| Forest | the button color | `#4CC381`, 6.08:1 lowest |
 | Every other accent | the button color, or a darker stop of the accent | the button color |
 
 The Material orange and yellow ramps have no stop dark enough for text. So each has a `text` color: the Tailwind v3 800 stop, as a fixed hex value. Orange matches the text color of challenge-42. Tailwind v4 changed its 800 stops, so the hex value keeps the match.
