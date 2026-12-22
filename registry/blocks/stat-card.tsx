@@ -29,7 +29,7 @@ const toneVariant = { positive: "success-light", negative: "destructive-light", 
 function ChangeBadge({ change }: { change: StatCardChange }) {
   const Icon = directionIcon[change.direction]
   return (
-    <Badge variant={toneVariant[change.tone ?? defaultTone[change.direction]]}>
+    <Badge radius="full" variant={toneVariant[change.tone ?? defaultTone[change.direction]]}>
       <Icon aria-hidden />
       {change.label}
     </Badge>

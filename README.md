@@ -90,13 +90,25 @@ pnpm dlx shadcn@4.24.1 add @pino/app-shell @pino/page-header @pino/stat-card @pi
 - A `field` color for the edge of a field, a select, a checkbox, a toggle, and an outline button. It holds 3:1 on the page, a card, and a popover, on every gray. `--input` stays a light fill tint. A pino control falls back to `--input` when an app has no `--field` yet.
 - The Inter font for body and headings.
 - The page background and text color on `body`, and a pointer cursor on buttons.
-- An 8px control radius (`--radius: 0.5rem`) and a 12px card and frame radius (`--radius-xl`).
+- Square corners (`--radius: 0rem`). Only a pill is round (see "Corners").
 - Soft `shadow-xs` and `shadow-sm`.
 - Status colors that do not change with the accent: danger is red, warning is amber, success is green, and info is sky.
 - One accent color. An accent changes only `primary`, `primary-hover`, `primary-text`, `ring`, `chart-1`, and the sidebar accent. The focus ring and `chart-1` use the button color when it holds 3:1 on the page. If not, they use a darker stop of the accent, or the text color. Forest in dark mode uses its own `mark` color for both.
 - The soft surface of an accent (the selected sidebar item) is its 50 stop in light mode. In dark mode it is a 15% tint of the accent text color.
 
 With the Red accent, the danger status is red too. Always give a danger message its icon and its words, so it does not read as a primary action. Use the `@pino/error-state` block or the ReUI `Alert` with an alert icon. Use a `destructive-light` badge with an icon. The showcase shows the Dropped badge and the Discover error state. Form fields need the same care: with Red, a focused field and an invalid field both show a red border, so always show the error text next to an invalid field.
+
+## Corners
+
+Only pills have round corners. Buttons, fields, cards, menus, and every other part are square.
+
+- A pill is a badge with `radius="full"`: `<Badge radius="full">`. The ReUI badge has square corners without it. `@pino/stat-card` sets it on its change badge.
+- A dot, such as a status mark or a color swatch, stays a circle.
+- To round one part, give it a fixed class such as `rounded-[6px]`. A class such as `rounded-md` reads `--radius`, so it stays square.
+- To round a whole app, put `:root:root { --radius: 0.5rem }` in its own theme file. Every `rounded-*` size follows it. A plain `:root` can lose to the base, and the next `@pino/base` install writes over a value in `globals.css`.
+- The shadcn Badge goes square, and it has no `radius` option. Use the ReUI badge, or add `className="rounded-full"`.
+- The bare `rounded` class is a fixed 4px in Tailwind. Use `rounded-sm`, which reads the token.
+- Some shadcn and ReUI parts set a fixed radius, and the token does not change them. For example, the shadcn tooltip arrow has 2px: change its `rounded-[2px]` to `rounded-xs`. Parts that are round by design, such as a switch, a radio, an avatar, or a slider thumb, stay round.
 
 ## Button shades
 

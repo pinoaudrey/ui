@@ -374,7 +374,7 @@ function registryJson(stops) {
     name: "base",
     type: "registry:theme",
     title: "Base tokens",
-    description: `Inter, an 8px control radius, a 12px card radius, soft shadows, status colors, light and dark. Ships the ${grays[defaultGray].label} grays and the ${accents[defaultAccent].label} accent.`,
+    description: `Inter, square corners, soft shadows, status colors, light and dark. Ships the ${grays[defaultGray].label} grays and the ${accents[defaultAccent].label} accent.`,
     cssVars: {
       theme,
       light: modeVars("light", defaultGray, defaultAccent, stops[defaultAccent]),

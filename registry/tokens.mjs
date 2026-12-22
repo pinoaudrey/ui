@@ -99,7 +99,9 @@ export const theme = {
   "font-sans": 'var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif',
   "font-heading": 'var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif',
   "font-mono": 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
-  "radius-xl": "0.75rem",
+  // Both follow --radius, so an app that sets it rounds every size.
+  "radius-xs": "calc(var(--radius) * 0.25)",
+  "radius-xl": "calc(var(--radius) * 1.5)",
   "shadow-xs": "0 1px 2px 0 rgb(0 0 0 / 0.04)",
   "shadow-sm": "0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06)",
 }
@@ -189,6 +191,7 @@ export const statusVars = {
 }
 
 export const shared = {
-  light: { radius: "0.5rem" },
+  // The unit is needed: min(0, 10px) is not valid CSS, and the small controls use it.
+  light: { radius: "0rem" },
   dark: {},
 }
