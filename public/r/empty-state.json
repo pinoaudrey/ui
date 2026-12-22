@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "empty-state",
   "title": "Empty state",
-  "description": "An icon, a title, a body, and an optional action, for a list with nothing in it yet.",
+  "description": "An icon, a title, and an optional action, for a list with nothing in it yet. It takes no explaining body.",
   "dependencies": [
     "lucide-react"
   ],

@@ -832,7 +832,7 @@
       "name": "page-header",
       "type": "registry:block",
       "title": "Page header",
-      "description": "The page title, an optional description, and an actions slot.",
+      "description": "The page title and an actions slot. It takes no description.",
       "registryDependencies": [
         "utils"
       ],
@@ -847,7 +847,7 @@
       "name": "stat-card",
       "type": "registry:block",
       "title": "Stat card",
-      "description": "A label, a value, an optional change badge, and an optional hint, on one card.",
+      "description": "A label, a value, and an optional change badge, on one card. It takes no hint.",
       "dependencies": [
         "lucide-react"
       ],
@@ -892,7 +892,7 @@
       "name": "empty-state",
       "type": "registry:block",
       "title": "Empty state",
-      "description": "An icon, a title, a body, and an optional action, for a list with nothing in it yet.",
+      "description": "An icon, a title, and an optional action, for a list with nothing in it yet. It takes no explaining body.",
       "dependencies": [
         "lucide-react"
       ],

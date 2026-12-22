@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stat-card",
   "title": "Stat card",
-  "description": "A label, a value, an optional change badge, and an optional hint, on one card.",
+  "description": "A label, a value, and an optional change badge, on one card. It takes no hint.",
   "dependencies": [
     "lucide-react"
   ],

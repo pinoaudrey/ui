@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-header",
   "title": "Page header",
-  "description": "The page title, an optional description, and an actions slot.",
+  "description": "The page title and an actions slot. It takes no description.",
   "registryDependencies": [
     "utils"
   ],
