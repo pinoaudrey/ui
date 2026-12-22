@@ -64,11 +64,6 @@ const stats: StatCardProps[] = [
     label: "Finished this year",
     value: "31",
     change: { label: "-2 vs last year", direction: "down" },
-    hint: (
-      <a href="#diary" className="font-medium text-primary-text underline-offset-4 hover:underline">
-        Open the diary
-      </a>
-    ),
   },
 ]
 
