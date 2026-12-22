@@ -59,6 +59,7 @@
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
     --color-primary-hover: var(--primary-hover);
+    --color-field: var(--field);
 }
 
 :root {
@@ -105,6 +106,7 @@
     --sidebar-accent-foreground: var(--color-blue-800);
     --primary-text: var(--color-blue-700);
     --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--color-black));
+    --field: color-mix(in srgb, var(--color-zinc-400) 50%, var(--color-zinc-500));
 }
 
 .dark {
@@ -150,6 +152,7 @@
     --sidebar-accent-foreground: var(--color-blue-400);
     --primary-text: var(--color-blue-400);
     --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--color-white));
+    --field: var(--color-zinc-500);
 }
 
 @layer base {
