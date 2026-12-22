@@ -8,9 +8,9 @@ const VENDOR = ["components/ui/", "components/reui/"]
 const PROBLEM_TEXT = ["components/error-state.tsx"]
 const FIX = "Remove the hint text. A problem message and its fix go in ErrorState."
 const EMOJI_FIX = "Remove the emoji, or use a lucide icon."
-const EDGE_FIX = "Remove the colored edge or bar. Mark the item with font weight, a tint, or a dot."
-const SIDE_BORDER = /\bborder-[ls](?:-[\w./[\]#-]+)?(?=[\s"'`]|$)|\bborder-left\b|\bborderLeft\b|\b(?:before|after):w-(?:px|0\.5|1|1\.5)\b/
-const THIN_BAR = /\bw-(?:0\.5|1|1\.5)\b[^"'`]*\bbg-(?!muted|border|transparent)|\bbg-(?!muted|border|transparent)[^"'`]*\bw-(?:0\.5|1|1\.5)\b/
+const EDGE_FIX = "Remove the colored edge or bar. Mark the item with font weight, a tint, or a dot drawn with size-*."
+const SIDE_BORDER = /\bborder-[ls](?:-[\w./[\]#-]+)?(?=[\s"'`]|$)|\bborderLeft\w*|\bborderInlineStart\w*|\bborder-left\b|\bshadow-\[inset_[1-9]|\b(?:before|after):w-(?:px|0\.5|1|1\.5)\b/
+const THIN_BAR = /(?<![\w-])w-(?:px|0\.5|1|1\.5|\[[1-6]px\])(?![\w./])[^"'`]*\bbg-(?!muted|border|transparent)|\bbg-(?!muted|border|transparent)[^"'`]*(?<![\w-])w-(?:px|0\.5|1|1\.5|\[[1-6]px\])(?![\w./])/
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
