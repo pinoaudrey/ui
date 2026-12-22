@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs"
-import { join, relative } from "node:path"
+import { join, relative, sep } from "node:path"
 import { describe, expect, it } from "vitest"
 
 const ROOT = join(__dirname, "..")
@@ -7,6 +7,7 @@ const SCANNED = ["app", "components", "lib"]
 const VENDOR = ["components/ui/", "components/reui/"]
 const PROBLEM_TEXT = ["components/error-state.tsx"]
 const FIX = "Remove the hint text. A problem message and its fix go in ErrorState."
+const EMOJI_FIX = "Remove the emoji, or use a lucide icon."
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -17,7 +18,7 @@ function sourceFiles(dir: string): string[] {
 }
 
 const files = SCANNED.flatMap((dir) => sourceFiles(join(ROOT, dir)))
-  .map((path) => ({ path: relative(ROOT, path), text: readFileSync(path, "utf8") }))
+  .map((path) => ({ path: relative(ROOT, path).split(sep).join("/"), text: readFileSync(path, "utf8") }))
   .filter(({ path }) => !VENDOR.some((dir) => path.startsWith(dir)))
 
 function offenders(pattern: RegExp, skip: string[] = []) {
@@ -41,7 +42,7 @@ describe("no hint text", () => {
   })
 
   it("uses no subtitle or field hint", () => {
-    expect(offenders(/\bsubtitle[=:]|\bhint[=:?]/), FIX).toEqual([])
+    expect(offenders(/\bsubtitle\s*[=:]|\bhint\s*[=:?]/), FIX).toEqual([])
   })
 
   it("points no field at a hint or a description", () => {
@@ -49,6 +50,6 @@ describe("no hint text", () => {
   })
 
   it("shows no emoji", () => {
-    expect(offenders(/\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u), FIX).toEqual([])
+    expect(offenders(/\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u), EMOJI_FIX).toEqual([])
   })
 })
