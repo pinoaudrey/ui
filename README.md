@@ -105,8 +105,9 @@ Only pills have round corners. Buttons, fields, cards, menus, and every other pa
 - A pill is a badge with `radius="full"`: `<Badge radius="full">`. The ReUI badge has square corners without it. `@pino/stat-card` sets it on its change badge.
 - A dot, such as a status mark or a color swatch, stays a circle.
 - To round one part, give it a fixed class such as `rounded-[6px]`. A class such as `rounded-md` reads `--radius`, so it stays square.
-- To round a whole app, set `--radius` in its own theme file. Every `rounded-*` size follows it.
-- Some shadcn parts set a fixed radius, and the token does not change them. The tooltip arrow has 2px: change its `rounded-[2px]` to `rounded-xs`. The shadcn switch, radio, and avatar stay round.
+- To round a whole app, put `:root:root { --radius: 0.5rem }` in its own theme file. Every `rounded-*` size follows it. A plain `:root` can lose to the base, and the next `@pino/base` install writes over a value in `globals.css`.
+- The shadcn Badge goes square, and it has no `radius` option. Use the ReUI badge, or add `className="rounded-full"`.
+- Some shadcn and ReUI parts set a fixed radius, and the token does not change them. For example, the shadcn tooltip arrow has 2px: change its `rounded-[2px]` to `rounded-xs`. Parts that are round by design, such as a switch, a radio, an avatar, or a slider thumb, stay round.
 
 ## Button shades
 
