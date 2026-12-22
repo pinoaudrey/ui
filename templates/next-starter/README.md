@@ -94,7 +94,7 @@ Do not name a token item (`@pino/base`, a gray, or an accent) and a `@reui` item
    ```
 
 4. If the app took an accent before the pin `cdcb1eb`, `app/globals.css` can have lines such as `--primary-foreground: var(--primary-foreground)` in `@theme inline`. Delete them once.
-5. Run `corepack pnpm check`, and fix the `cn` imports as in "Add a block or a component".
+5. Run `corepack pnpm check`, and fix the `cn` imports as in "Add a block or a component". In `components/ui/tooltip.tsx`, change `rounded-[2px]` back to `rounded-xs`.
 
 ## Check
 
