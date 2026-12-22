@@ -107,6 +107,7 @@ Only pills have round corners. Buttons, fields, cards, menus, and every other pa
 - To round one part, give it a fixed class such as `rounded-[6px]`. A class such as `rounded-md` reads `--radius`, so it stays square.
 - To round a whole app, put `:root:root { --radius: 0.5rem }` in its own theme file. Every `rounded-*` size follows it. A plain `:root` can lose to the base, and the next `@pino/base` install writes over a value in `globals.css`.
 - The shadcn Badge goes square, and it has no `radius` option. Use the ReUI badge, or add `className="rounded-full"`.
+- The bare `rounded` class is a fixed 4px in Tailwind. Use `rounded-sm`, which reads the token.
 - Some shadcn and ReUI parts set a fixed radius, and the token does not change them. For example, the shadcn tooltip arrow has 2px: change its `rounded-[2px]` to `rounded-xs`. Parts that are round by design, such as a switch, a radio, an avatar, or a slider thumb, stay round.
 
 ## Button shades
