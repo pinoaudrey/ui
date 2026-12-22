@@ -77,7 +77,7 @@ const columns: ColumnDef<DataGridFeatures, Show>[] = [
     cell: ({ row }) => {
       const badge = statusBadge[row.original.status]
       return (
-        <Badge variant={badge.variant}>
+        <Badge radius="full" variant={badge.variant}>
           {badge.icon && <badge.icon aria-hidden />}
           {badge.label}
         </Badge>

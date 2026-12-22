@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "base",
   "title": "Base tokens",
-  "description": "Inter, an 8px control radius, a 12px card radius, soft shadows, status colors, light and dark. Ships the Zinc grays and the Blue accent.",
+  "description": "Inter, square corners, soft shadows, status colors, light and dark. Ships the Zinc grays and the Blue accent.",
   "devDependencies": [
     "shadcn",
     "tw-animate-css"
@@ -12,12 +12,13 @@
       "font-sans": "var(--font-inter, \"Inter\"), ui-sans-serif, system-ui, sans-serif",
       "font-heading": "var(--font-inter, \"Inter\"), ui-sans-serif, system-ui, sans-serif",
       "font-mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
-      "radius-xl": "0.75rem",
+      "radius-xs": "calc(var(--radius) * 0.25)",
+      "radius-xl": "calc(var(--radius) * 1.5)",
       "shadow-xs": "0 1px 2px 0 rgb(0 0 0 / 0.04)",
       "shadow-sm": "0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06)"
     },
     "light": {
-      "radius": "0.5rem",
+      "radius": "0rem",
       "background": "var(--color-zinc-50)",
       "foreground": "var(--color-zinc-900)",
       "card": "#FFFFFF",
