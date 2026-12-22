@@ -102,7 +102,7 @@ Do not name a token item (`@pino/base`, a gray, or an accent) and a `@reui` item
 corepack pnpm check
 ```
 
-It runs the typecheck, lint, and the production build, and stops at the first failure. It needs no CI.
+It runs the typecheck, lint, the tests, and the production build, and stops at the first failure. It needs no CI.
 
 ## What the template sets
 
@@ -111,4 +111,5 @@ It runs the typecheck, lint, and the production build, and stops at the first fa
 - `app/layout.tsx` loads Inter and sets the `.dark` class from the system setting before the first paint. A strict Content Security Policy must allow that script by its hash.
 - `next.config.ts` sends `nosniff`, `DENY` framing, and a strict referrer policy on every response, and drops the `X-Powered-By` header.
 - `app/icon.svg` is a placeholder favicon. Replace it.
+- `lib/no-hints.test.ts` fails on hint text in `app`, `components`, and `lib`: a card, empty, or sheet description, a `subtitle` or `hint` prop, an id that ends in `-hint` or `-description`, or an emoji. It skips `components/ui`, `components/reui`, and the problem text in `components/error-state.tsx`. Each failure names the file, the line, and the match.
 - Lint turns off two React Compiler rules in `components/ui`, `components/reui`, and `hooks/use-mobile.ts`, because each `shadcn add` writes those files again.
