@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { MinusIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react"
 
 import { Badge } from "@/components/reui/badge"
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 
 type Direction = "up" | "down" | "flat"
 type Tone = "positive" | "negative" | "neutral"
@@ -19,7 +19,6 @@ export interface StatCardProps {
   label: ReactNode
   value: ReactNode
   change?: StatCardChange
-  hint?: ReactNode
   className?: string
 }
 
@@ -37,18 +36,15 @@ function ChangeBadge({ change }: { change: StatCardChange }) {
   )
 }
 
-export function StatCard({ label, value, change, hint, className }: StatCardProps) {
+export function StatCard({ label, value, change, className }: StatCardProps) {
   return (
     <Card size="sm" className={className}>
       <CardHeader>
-        <CardDescription>{label}</CardDescription>
+        <p className="text-sm text-muted-foreground">{label}</p>
       </CardHeader>
-      <CardContent className="flex flex-col gap-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
-          {change && <ChangeBadge change={change} />}
-        </div>
-        {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+      <CardContent className="flex flex-wrap items-center gap-2">
+        <p className="text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
+        {change && <ChangeBadge change={change} />}
       </CardContent>
     </Card>
   )
