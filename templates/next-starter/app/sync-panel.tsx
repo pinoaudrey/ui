@@ -39,7 +39,6 @@ export function SyncPanel() {
         <EmptyState
           icon={CheckCircle2Icon}
           title="Synced"
-          description="Your data is up to date."
           className="border"
         />
       </div>

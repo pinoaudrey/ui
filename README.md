@@ -75,6 +75,7 @@ pnpm dlx shadcn@4.24.1 add @pino/app-shell @pino/page-header @pino/stat-card @pi
 ```
 
 - With no terminal (an agent or a script), `shadcn add ... -y` can stop at "The file card.tsx already exists" and exit 0. `-y` does not answer that question, and the CLI then writes no more files and no CSS variables. A run that finishes prints how many files it created, updated, or skipped. If there is no such count, commit your work and run the command again with `--overwrite`. Then run the command of step 4 above again, so that the pino controls win. In a terminal, answer `n` for each pino control, such as `input.tsx`.
+- Leave out hint text: no `PageHeader` description, no `StatCard` hint, no `CardDescription`, and no `EmptyState` body that only explains the empty view. A title and an action are enough. A problem message is not hint text: an `ErrorState` body says what went wrong and how to fix it.
 - The CLI writes each block to `components/<name>.tsx` (for example `components/app-shell.tsx`). Import it from there.
 - `ErrorState` needs `action`, and the type is a `ReactElement`, so `null` and a missing action fail the typecheck. Every problem message carries its fix: give it a Retry button, or a link to the exact setting. `registry/checks/error-state-api.tsx` keeps this rule in the typecheck.
 - `AppShell` takes a `linkComponent` for the nav links. Pass Next's `Link` in a Next app. The default is a plain `a`.

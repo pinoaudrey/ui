@@ -18,7 +18,7 @@ import { DataGridPagination } from "@/components/reui/data-grid/data-grid-pagina
 import { DataGridScrollArea } from "@/components/reui/data-grid/data-grid-scroll-area"
 import { DataGridTable } from "@/components/reui/data-grid/data-grid-table"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { EmptyState } from "@/registry/blocks/empty-state"
@@ -131,7 +131,6 @@ export function Watchlist() {
     <div id="watchlist" className="flex flex-col gap-8">
       <PageHeader
         title="Watchlist"
-        description="Shows you plan to start next."
         actions={
           <>
             <Button variant="outline">
@@ -217,13 +216,11 @@ export function Watchlist() {
         <Card id="diary">
           <CardHeader>
             <CardTitle>Diary</CardTitle>
-            <CardDescription>Empty state</CardDescription>
           </CardHeader>
           <CardContent>
             <EmptyState
               icon={TvIcon}
               title="Start your diary"
-              description="Log an episode to see it here."
               action={<Button variant="outline">Log an episode</Button>}
             />
           </CardContent>
@@ -231,7 +228,6 @@ export function Watchlist() {
         <Card id="discover">
           <CardHeader>
             <CardTitle>Discover</CardTitle>
-            <CardDescription>Error state</CardDescription>
           </CardHeader>
           <CardContent>
             <ErrorState
