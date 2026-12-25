@@ -2801,7 +2801,8 @@ function DataGridTableRowExpand<TData extends object>({
  * read the latest props when they fire. The rest is read while rendering but
  * published late or never, so it joins the comparison: `meta`, the status
  * getters, the boolean table options, and what the row-level option callbacks
- * return, since those are often written inline.
+ * return, since those are often written inline. A status getter that reads
+ * mutable state must therefore change identity when its answers change.
  */
 const MemoizedRenderedRow = memo(DataGridTableRenderedRow) as <
   TData extends object,
