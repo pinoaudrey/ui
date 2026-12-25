@@ -102,7 +102,7 @@ Do not name a token item (`@pino/base`, a gray, or an accent) and a `@reui` item
 corepack pnpm check
 ```
 
-It runs the typecheck, lint, the tests, and the production build, and stops at the first failure. It needs no CI.
+It runs lint, the tests, and the production build, and stops at the first failure. The production build does the typecheck of every file, so do not set `typescript.ignoreBuildErrors`. For the typecheck alone, run `corepack pnpm typecheck`. It needs no CI.
 
 ## What the template sets
 

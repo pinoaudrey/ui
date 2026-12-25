@@ -180,9 +180,10 @@ The showcase is at `http://localhost:3000`, and the registry items are at `http:
 ## Checks
 
 ```bash
-corepack pnpm typecheck
 corepack pnpm lint
 corepack pnpm build
 ```
+
+The build does the typecheck of every file, `registry/checks` included. For the typecheck alone, run `corepack pnpm typecheck`.
 
 In `components/ui`, `components/reui`, and `hooks/use-mobile.ts`, lint turns off two React Compiler rules (`react-hooks/refs`, `react-hooks/set-state-in-effect`). The shadcn CLI writes those files, the upstream code breaks those rules, and each `shadcn add` overwrites a local fix. Every other rule stays on.
