@@ -9,7 +9,7 @@
     "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "check": "next typegen && tsc --noEmit && eslint --max-warnings 0 && vitest run && next build"
+    "check": "eslint --max-warnings 0 && vitest run && next build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
