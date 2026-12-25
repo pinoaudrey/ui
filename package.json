@@ -9,7 +9,7 @@
     "registry:build": "shadcn build",
     "build": "node scripts/tokens.mjs --check && shadcn build && next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
