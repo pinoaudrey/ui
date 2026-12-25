@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Each template is its own app with its own lint config.
     "templates/**",
+    // Each agent worktree is a full copy of this repo.
+    ".claude/worktrees/**",
   ]),
   {
     // The shadcn CLI writes these files and overwrites them on each `shadcn add`.
