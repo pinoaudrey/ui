@@ -6,13 +6,15 @@
 import {
   Fragment,
   memo,
+  useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react"
-import type { CSSProperties, ReactNode } from "react"
+import type { CSSProperties, ReactNode, RefObject } from "react"
 import {
   getDataGridHeaderSpans,
   useDataGrid,
@@ -50,6 +52,7 @@ import {
   KeyboardSensor,
   MouseSensor,
   TouchSensor,
+  useDndMonitor,
   useSensor,
   useSensors,
   type DndContextProps,
@@ -65,7 +68,7 @@ import {
 } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import { flexRender } from "@tanstack/react-table"
-import type { Cell, Header, Row } from "@tanstack/react-table"
+import type { Cell, Column, Header, Row } from "@tanstack/react-table"
 
 import { Button } from "@/components/ui/button"
 import { GripVerticalIcon } from "lucide-react"
@@ -163,40 +166,117 @@ function DataGridTableDndHeader<TData extends object>({
   )
 }
 
-function DataGridTableDndCell<TData extends object>({
-  cell,
+/** A column's mounted body cells, and the drag styles they carry right now. */
+type DataGridDndColumn = {
+  cells: Set<HTMLTableCellElement>
+  dragStyle: Partial<CSSStyleDeclaration> | null
+}
+
+type DataGridDndColumns = Map<string, DataGridDndColumn>
+
+function getDataGridDndColumn(columns: DataGridDndColumns, id: string) {
+  let entry = columns.get(id)
+  if (!entry) columns.set(id, (entry = { cells: new Set(), dragStyle: null }))
+  return entry
+}
+
+/**
+ * The one sortable behind all body cells of a column. It writes the drag
+ * styles onto the cells itself: a sortable in every cell re-rendered the whole
+ * body at pick-up and at every change of drop target. Not the header's
+ * sortable, because a leaf covered by a header span has no header cell.
+ */
+function DataGridTableDndColumn<TData extends object>({
+  column,
+  dndColumns,
 }: {
-  cell: Cell<DataGridFeatures, TData, unknown>
+  column: Column<DataGridFeatures, TData, unknown>
+  dndColumns: DataGridDndColumns
 }) {
   const { props } = useDataGrid()
+  const isPinned = !!column.getIsPinned()
   const { isDragging, setNodeRef, transform, transition } = useSortable({
-    id: cell.column.id,
-    disabled: !!cell.column.getIsPinned(),
+    id: column.id,
+    disabled: isPinned,
   })
 
   // Same rule as the header: a sticky pinned cell keeps its pinning styles.
   const isSticky =
-    !!props.tableLayout?.columnsPinnable &&
-    cell.column.getCanPin() &&
-    !!cell.column.getIsPinned()
+    !!props.tableLayout?.columnsPinnable && column.getCanPin() && isPinned
+  // Pick-up gives every column a zero offset. Written out, it would start a
+  // transition, and a layer, on every cell of the table.
+  const offset =
+    !isSticky && transform && (transform.x !== 0 || transform.y !== 0)
+      ? (CSS.Translate.toString(transform) ?? "")
+      : ""
 
+  // dnd-kit measures one node per column. Rows come and go, so look again
+  // after every render of the body.
+  useLayoutEffect(() => {
+    const { cells } = getDataGridDndColumn(dndColumns, column.id)
+    setNodeRef([...cells].at(-1) ?? null)
+  })
+
+  useLayoutEffect(() => {
+    const entry = getDataGridDndColumn(dndColumns, column.id)
+    const isResting = !isDragging && !offset
+    if (isResting && !entry.dragStyle) return
+    const dragStyle: Partial<CSSStyleDeclaration> = {
+      opacity: isDragging ? "0.8" : "1",
+      ...(!isSticky && { transform: offset, zIndex: isDragging ? "1" : "0" }),
+      transition: transition ?? "",
+      cursor: isDragging ? "grabbing" : "",
+    }
+    for (const cell of entry.cells) Object.assign(cell.style, dragStyle)
+    entry.dragStyle = isResting && !transition ? null : dragStyle
+  }, [dndColumns, column.id, isDragging, isSticky, offset, transition])
+
+  return null
+}
+
+function DataGridTableDndCell<TData extends object>({
+  cell,
+  dndColumns,
+}: {
+  cell: Cell<DataGridFeatures, TData, unknown>
+  dndColumns: DataGridDndColumns
+}) {
+  const { props } = useDataGrid()
+  const { column } = cell
+
+  // Same rule as the header: a sticky pinned cell keeps its pinning styles.
+  const isSticky =
+    !!props.tableLayout?.columnsPinnable &&
+    column.getCanPin() &&
+    !!column.getIsPinned()
+
+  const cellRef = useCallback(
+    (node: HTMLTableCellElement | null) => {
+      if (!node) return
+      const { cells, dragStyle } = getDataGridDndColumn(dndColumns, column.id)
+      cells.add(node)
+      // A row that mounts during a drag joins its column where it is.
+      if (dragStyle && !isSticky) Object.assign(node.style, dragStyle)
+      return () => {
+        cells.delete(node)
+      }
+    },
+    [dndColumns, column.id, isSticky]
+  )
+
+  // The resting values. They stay the same during a drag, so a re-render does
+  // not write them over the drag styles DataGridTableDndColumn put on the node.
   const style: CSSProperties = {
-    opacity: isDragging ? 0.8 : 1,
-    ...(!isSticky && {
-      position: "relative",
-      transform: CSS.Translate.toString(transform),
-      zIndex: isDragging ? 1 : 0,
-    }),
-    transition,
-    cursor: isDragging ? "grabbing" : undefined,
+    opacity: 1,
+    ...(!isSticky && { position: "relative", zIndex: 0 }),
     width: props.tableLayout?.columnsResizable
-      ? `calc(var(--col-${cell.column.id}-size) * 1px)`
-      : cell.column.getSize(),
+      ? `calc(var(--col-${column.id}-size) * 1px)`
+      : column.getSize(),
   }
 
   return (
-    <DataGridTableBodyRowCell cell={cell} dndStyle={style} dndRef={setNodeRef}>
-      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+    <DataGridTableBodyRowCell cell={cell} dndStyle={style} dndRef={cellRef}>
+      {flexRender(column.columnDef.cell, cell.getContext())}
     </DataGridTableBodyRowCell>
   )
 }
@@ -206,6 +286,7 @@ function DataGridTableDndBodyRows<TData extends object>({
 }: {
   table: DataGridTableInstance<TData>
 }) {
+  const [dndColumns] = useState<DataGridDndColumns>(() => new Map())
   const { isLoading, props } = useDataGrid()
   const pagination = table.state.pagination
 
@@ -250,32 +331,52 @@ function DataGridTableDndBodyRows<TData extends object>({
         return (
           <Fragment key={row.id}>
             <DataGridTableBodyRow row={row}>
-              <SortableContext
-                items={table.state.columnOrder}
-                strategy={horizontalListSortingStrategy}
-              >
-                {/* One keyed list with the fill in the middle, as in the
-                    head row below. */}
-                {[
-                  ...[
-                    ...row.getStartVisibleCells(),
-                    ...row.getCenterVisibleCells(),
-                  ].map((cell: Cell<DataGridFeatures, TData, unknown>) => (
-                    <DataGridTableDndCell cell={cell} key={cell.id} />
+              {/* One keyed list with the fill in the middle, as in the
+                  head row below. */}
+              {[
+                ...[
+                  ...row.getStartVisibleCells(),
+                  ...row.getCenterVisibleCells(),
+                ].map((cell: Cell<DataGridFeatures, TData, unknown>) => (
+                  <DataGridTableDndCell
+                    cell={cell}
+                    dndColumns={dndColumns}
+                    key={cell.id}
+                  />
+                )),
+                <DataGridTableFillBodyCell key="__data-grid-fill" />,
+                ...row
+                  .getEndVisibleCells()
+                  .map((cell: Cell<DataGridFeatures, TData, unknown>) => (
+                    <DataGridTableDndCell
+                      cell={cell}
+                      dndColumns={dndColumns}
+                      key={cell.id}
+                    />
                   )),
-                  <DataGridTableFillBodyCell key="__data-grid-fill" />,
-                  ...row
-                    .getEndVisibleCells()
-                    .map((cell: Cell<DataGridFeatures, TData, unknown>) => (
-                      <DataGridTableDndCell cell={cell} key={cell.id} />
-                    )),
-                ]}
-              </SortableContext>
+              ]}
             </DataGridTableBodyRow>
             {row.getIsExpanded() && <DataGridTableBodyRowExpandded row={row} />}
           </Fragment>
         )
       })}
+      {/* After the rows, so its effects find their cells mounted. */}
+      <SortableContext
+        items={table.state.columnOrder}
+        strategy={horizontalListSortingStrategy}
+      >
+        {[
+          ...table.getStartVisibleLeafColumns(),
+          ...table.getCenterVisibleLeafColumns(),
+          ...table.getEndVisibleLeafColumns(),
+        ].map((column) => (
+          <DataGridTableDndColumn
+            column={column}
+            dndColumns={dndColumns}
+            key={column.id}
+          />
+        ))}
+      </SortableContext>
     </>
   )
 }
@@ -384,33 +485,21 @@ class DataGridKeyboardSensor extends KeyboardSensor {
   }
 }
 
-function DataGridTableDnd<TData extends object>({
-  handleDragEnd,
-  footerContent,
-  accessibility,
+/** Holds the drag state apart, so that a drag does not re-render the table. */
+function DataGridTableDndViewport({
+  viewportRef,
+  children,
 }: {
-  handleDragEnd: (event: DragEndEvent) => void
-  footerContent?: ReactNode
-  /**
-   * Forwarded to dnd-kit's `DndContext`: its screen-reader instructions and
-   * live-region announcements, which default to dnd-kit's English strings.
-   */
-  accessibility?: DndContextProps["accessibility"]
+  viewportRef: RefObject<HTMLDivElement | null>
+  children: ReactNode
 }) {
-  const { table, props } = useDataGrid()
-  const mergedHeaderGroups = getDataGridTableMergedHeaderGroups(table)
-  const containerRef = useRef<HTMLDivElement>(null)
   const [isDraggingColumn, setIsDraggingColumn] = useState(false)
 
-  const sensors = useSensors(
-    useSensor(MouseSensor, {}),
-    useSensor(TouchSensor, {}),
-    // Keyboard reordering moves one sortable position per keypress instead
-    // of the sensor's raw 25px default.
-    useSensor(DataGridKeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    })
-  )
+  useDndMonitor({
+    onDragStart: () => setIsDraggingColumn(true),
+    onDragEnd: () => setIsDraggingColumn(false),
+    onDragCancel: () => setIsDraggingColumn(false),
+  })
 
   useEffect(() => {
     if (!isDraggingColumn) return
@@ -427,6 +516,47 @@ function DataGridTableDnd<TData extends object>({
       documentElement.style.cursor = previousDocumentCursor
     }
   }, [isDraggingColumn])
+
+  return (
+    <DataGridTableViewport
+      viewportRef={viewportRef}
+      className={
+        isDraggingColumn
+          ? "relative cursor-grabbing [&_*]:cursor-grabbing!"
+          : "relative"
+      }
+    >
+      {children}
+    </DataGridTableViewport>
+  )
+}
+
+function DataGridTableDnd<TData extends object>({
+  handleDragEnd,
+  footerContent,
+  accessibility,
+}: {
+  handleDragEnd: (event: DragEndEvent) => void
+  footerContent?: ReactNode
+  /**
+   * Forwarded to dnd-kit's `DndContext`: its screen-reader instructions and
+   * live-region announcements, which default to dnd-kit's English strings.
+   */
+  accessibility?: DndContextProps["accessibility"]
+}) {
+  const { table, props } = useDataGrid()
+  const mergedHeaderGroups = getDataGridTableMergedHeaderGroups(table)
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  const sensors = useSensors(
+    useSensor(MouseSensor, {}),
+    useSensor(TouchSensor, {}),
+    // Keyboard reordering moves one sortable position per keypress instead
+    // of the sensor's raw 25px default.
+    useSensor(DataGridKeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  )
 
   // Custom modifier to restrict dragging within table bounds with edge offset
   const modifiers = useMemo(() => {
@@ -464,22 +594,12 @@ function DataGridTableDnd<TData extends object>({
       collisionDetection={closestCenter}
       id={useId()}
       modifiers={modifiers}
-      onDragCancel={() => setIsDraggingColumn(false)}
-      onDragEnd={(event) => {
-        setIsDraggingColumn(false)
+      onDragEnd={(event) =>
         handleDragEnd(getDataGridDropBesideSpans(table, event))
-      }}
-      onDragStart={() => setIsDraggingColumn(true)}
+      }
       sensors={sensors}
     >
-      <DataGridTableViewport
-        viewportRef={containerRef}
-        className={
-          isDraggingColumn
-            ? "relative cursor-grabbing [&_*]:cursor-grabbing!"
-            : "relative"
-        }
-      >
+      <DataGridTableDndViewport viewportRef={containerRef}>
         <DataGridTableBase>
           <DataGridTableHead>
             {mergedHeaderGroups.map((headerGroup, index) => {
@@ -546,7 +666,7 @@ function DataGridTableDnd<TData extends object>({
             <DataGridTableFoot>{footerContent}</DataGridTableFoot>
           )}
         </DataGridTableBase>
-      </DataGridTableViewport>
+      </DataGridTableDndViewport>
     </DndContext>
   )
 }
