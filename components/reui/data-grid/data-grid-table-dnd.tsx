@@ -244,25 +244,25 @@ function DataGridTableDndCell<TData extends object>({
   const { props } = useDataGrid()
   const { column } = cell
 
+  // Same rule as the header: a sticky pinned cell keeps its pinning styles.
+  const isSticky =
+    !!props.tableLayout?.columnsPinnable &&
+    column.getCanPin() &&
+    !!column.getIsPinned()
+
   const cellRef = useCallback(
     (node: HTMLTableCellElement | null) => {
       if (!node) return
       const { cells, dragStyle } = getDataGridDndColumn(dndColumns, column.id)
       cells.add(node)
       // A row that mounts during a drag joins its column where it is.
-      if (dragStyle) Object.assign(node.style, dragStyle)
+      if (dragStyle && !isSticky) Object.assign(node.style, dragStyle)
       return () => {
         cells.delete(node)
       }
     },
-    [dndColumns, column.id]
+    [dndColumns, column.id, isSticky]
   )
-
-  // Same rule as the header: a sticky pinned cell keeps its pinning styles.
-  const isSticky =
-    !!props.tableLayout?.columnsPinnable &&
-    column.getCanPin() &&
-    !!column.getIsPinned()
 
   // The resting values. They stay the same during a drag, so a re-render does
   // not write them over the drag styles DataGridTableDndColumn put on the node.
