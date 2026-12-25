@@ -2676,7 +2676,14 @@ function DataGridTableRowSelect<TData extends object>({
 }) {
   const { i18n } = useDataGrid()
   return (
-    <Subscribe source={row.table.atoms.rowSelection}>
+    <Subscribe
+      source={row.table.atoms.rowSelection}
+      // Without a selector, every mounted checkbox compares the whole
+      // selection map on each write.
+      selector={() =>
+        row.getIsSelected() ? "all" : row.getIsSomeSelected() ? "some" : "none"
+      }
+    >
       {() => (
         <>
           <Checkbox
@@ -2703,10 +2710,20 @@ function DataGridTableRowSelectAll() {
   // "some but not all", so the all-selected case has to be excluded explicitly
   // or the header checkbox stays indeterminate once every row is checked.
   return (
-    <Subscribe source={table.atoms.rowSelection}>
-      {() => {
-        const isAllSelected = table.getIsAllPageRowsSelected()
-        const isSomeSelected = table.getIsSomePageRowsSelected()
+    <Subscribe
+      source={table.atoms.rowSelection}
+      // Projected for the same reason as DataGridTableRowSelect.
+      selector={() =>
+        table.getIsAllPageRowsSelected()
+          ? "all"
+          : table.getIsSomePageRowsSelected()
+            ? "some"
+            : "none"
+      }
+    >
+      {(selection) => {
+        const isAllSelected = selection === "all"
+        const isSomeSelected = selection !== "none"
 
         return (
           <Checkbox
