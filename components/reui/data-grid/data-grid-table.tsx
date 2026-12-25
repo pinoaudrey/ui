@@ -2795,6 +2795,27 @@ function DataGridTableRowExpand<TData extends object>({
   )
 }
 
+/**
+ * One body row, skipped while nothing it draws from changed. State, data,
+ * columns and layout reach it through the grid context, and event handlers
+ * read the latest props when they fire. The rest is read while rendering but
+ * published late or never, so it joins the comparison: `meta`, the status
+ * getters, the boolean table options, and what the row-level option callbacks
+ * return, since those are often written inline.
+ */
+const MemoizedRenderedRow = memo(DataGridTableRenderedRow) as <
+  TData extends object,
+>(props: {
+  row: Row<DataGridFeatures, TData>
+  pinnedBoundary?: DataGridTablePinnedBoundary
+  meta: unknown
+  getRowStatus: unknown
+  getCellStatus: unknown
+  flags: string
+  canExpand: boolean
+  canSelect: boolean | undefined
+}) => ReactNode
+
 function DataGridTableBodyRows<TData extends object>({
   table,
 }: {
@@ -2881,13 +2902,25 @@ function DataGridTableBodyRows<TData extends object>({
 
   if (!resolvedRows.length) return <DataGridTableEmpty />
 
+  const flags = Object.entries(table.options)
+    .filter(([, value]) => typeof value === "boolean")
+    .join()
+
   return (
     <>
       {resolvedRows.map(({ row, pinnedBoundary }) => (
-        <DataGridTableRenderedRow
+        <MemoizedRenderedRow
           key={row.id}
           row={row}
           pinnedBoundary={pinnedBoundary}
+          meta={table.options.meta}
+          getRowStatus={props.getRowStatus}
+          getCellStatus={props.getCellStatus}
+          flags={flags}
+          canExpand={row.getCanExpand()}
+          canSelect={
+            table.options.enableRowSelection ? row.getCanSelect() : undefined
+          }
         />
       ))}
     </>
