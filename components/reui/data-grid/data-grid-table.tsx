@@ -2800,9 +2800,12 @@ function DataGridTableRowExpand<TData extends object>({
  * columns and layout reach it through the grid context, and event handlers
  * read the latest props when they fire. The rest is read while rendering but
  * published late or never, so it joins the comparison: `meta`, the status
- * getters, the boolean table options, and what the row-level option callbacks
- * return, since those are often written inline. A status getter that reads
- * mutable state must therefore change identity when its answers change.
+ * getters, the boolean table options, the row's own expanded and selected
+ * state, and what the row-level option callbacks return, since those are often
+ * written inline. A status getter that reads mutable state must therefore
+ * change identity when its answers change. A cell template that reads the
+ * clock, a ref, or the cell selection does not repaint with the parent: give it
+ * a hook, a Subscribe, or a `meta` value.
  */
 const MemoizedRenderedRow = memo(DataGridTableRenderedRow) as <
   TData extends object,
@@ -2813,6 +2816,8 @@ const MemoizedRenderedRow = memo(DataGridTableRenderedRow) as <
   getRowStatus: unknown
   getCellStatus: unknown
   flags: string
+  isExpanded: boolean
+  isSelected: boolean
   canExpand: boolean
   canSelect: boolean | undefined
 }) => ReactNode
@@ -2918,6 +2923,8 @@ function DataGridTableBodyRows<TData extends object>({
           getRowStatus={props.getRowStatus}
           getCellStatus={props.getCellStatus}
           flags={flags}
+          isExpanded={row.getIsExpanded()}
+          isSelected={row.getIsSelected()}
           canExpand={row.getCanExpand()}
           canSelect={
             table.options.enableRowSelection ? row.getCanSelect() : undefined
