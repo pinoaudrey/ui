@@ -1,10 +1,20 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
+const lockfile = readFileSync(new URL("./pnpm-lock.yaml", import.meta.url));
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // The lint cache clears when this config changes, but most plugins put no version in it.
+    // The hash clears the cache after an upgrade too.
+    settings: { lockfile: createHash("sha256").update(lockfile).digest("hex") },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
