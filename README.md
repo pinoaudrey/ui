@@ -186,3 +186,5 @@ corepack pnpm build
 ```
 
 In `components/ui`, `components/reui`, and `hooks/use-mobile.ts`, lint turns off two React Compiler rules (`react-hooks/refs`, `react-hooks/set-state-in-effect`). The shadcn CLI writes those files, the upstream code breaks those rules, and each `shadcn add` overwrites a local fix. Every other rule stays on.
+
+Vercel skips the build of a commit that changes only `templates/` or this README (`scripts/vercel-ignore.sh`). To build such a commit anyway, redeploy it from Vercel and clear "Use project's Ignore Build Step".

@@ -1,2 +1,6 @@
 @import "../registry/base/globals.css";
 @import "./palettes.css";
+
+/* The template and the README are not part of the showcase. scripts/vercel-ignore.sh skips a build that changes only them. */
+@source not "../templates";
+@source not "../README.md";
